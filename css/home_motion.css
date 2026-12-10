@@ -1,0 +1,165 @@
+/* home_motion.css : the home page's motion layer (December 2026).
+   What it does: the intro loader, the states the GSAP timeline starts from, the sticky smart header, the scroll progress
+   line, and the hover and press micro-interactions (text roll, pill sweep, underline draw, pointer spotlight, nav pill).
+   Every rule is scoped to html.m-on, which the head script sets only when motion is allowed (no reduced-motion request).
+   With scripts off, a failed CDN, or reduced motion, none of this applies and the page reads exactly as before.
+   What reads it: index.html only, after css/home.css. Times and curves come from css/motion.css where they fit. */
+
+:root {
+  --m-ease: cubic-bezier(0.19, 1, 0.22, 1);       /* expo out: reveals and hovers settle long and soft */
+  --m-ease-io: cubic-bezier(0.87, 0, 0.13, 1);    /* expo in-out: curtains */
+  --m-hover: 0.55s;
+}
+
+/* ---------- Lenis smooth scroll (its own stylesheet, inlined) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ---------- The intro loader ---------- */
+.m-loader { display: none; }
+.m-load .m-loader { display: block; position: fixed; inset: 0; z-index: 1000; pointer-events: all; }
+.m-load body { overflow: hidden; }
+.ml-curtain, .ml-panel { position: absolute; inset: 0; will-change: transform; }
+.ml-curtain { background: var(--go); }
+.ml-panel { display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+.ml-center { display: grid; justify-items: center; gap: 28px; }
+.ml-logo { width: 168px; height: auto; }
+.ml-track { position: relative; width: 240px; height: 2px; border-radius: 2px; background: var(--line); }
+.ml-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--ink); transform: scaleX(0); transform-origin: left center; }
+.ml-truck { position: absolute; left: 0; bottom: 2px; width: 30px; height: 16px; margin-left: -15px; color: var(--ink); }
+.ml-words { position: relative; height: 1.4em; overflow: hidden; margin: 0; font: 600 15px/1.4 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--quiet); text-align: center; min-width: 22ch; }
+.ml-words span { position: absolute; inset: 0; transform: translateY(110%); }
+.ml-meta { position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; font: 500 14px/1.3 var(--font); color: var(--quiet); }
+.ml-count { font: 600 clamp(48px, 7vw, 88px)/0.9 var(--font); letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ml-count small { font-size: 0.35em; letter-spacing: 0; margin-left: 4px; color: var(--quiet); }
+@media (max-width: 600px) { .ml-meta { left: 20px; right: 20px; bottom: 20px; } .ml-place { max-width: 16ch; } }
+
+/* ---------- Start states, held only until the script takes over (no flash before the intro) ---------- */
+.m-on:not(.m-ready) .hero-words,
+.m-on:not(.m-ready) .hero-card,
+.m-on:not(.m-ready) .bar-in > * { visibility: hidden; }
+/* The one line under the headline (css/one_line.css) waits, paused, until the headline has risen. */
+.m-on:not(.m-hero-done) .ol, .m-on:not(.m-hero-done) .ol * { animation-play-state: paused !important; }
+/* The slow CSS drift of the dawn road is replaced by a scroll-linked scale. */
+.m-on .peace-space .cb-photo { animation: none; }
+/* GSAP owns these transforms, so their CSS transitions on transform would fight it. */
+.m-on a.hero-card, .m-on .btn, .m-on .bar-go { transition-property: background-color, box-shadow, border-color, color; }
+.m-on a.hero-card:hover { transform: none; }
+.m-on .btn:active, .m-on .bar-go:active { transform: none; }
+
+/* Heading lines split by SplitText, and the first screen's words lifting as it scrolls away */
+.m-line, .m-line-mask { display: block; }
+.m-on .hero-words > * { translate: 0 var(--py, 0px); }
+
+/* Media frames that clip their own reveal */
+.m-on .proof-figure, .m-on .why-photo, .m-on .faq-photo { overflow: hidden; border-radius: var(--r); }
+.m-on .proof-figure img, .m-on .why-photo img, .m-on .faq-photo img { border-radius: 0; }
+
+/* ---------- The header: sticky, hides on the way down, returns on the way up ---------- */
+.m-on .bar { position: sticky; top: 0; transition: transform 0.6s var(--m-ease), box-shadow 0.4s ease, background-color 0.4s ease; }
+.m-on .bar.is-scrolled { background: rgba(247, 245, 240, 0.86); box-shadow: 0 1px 0 rgba(35, 31, 32, 0.04), 0 10px 30px -18px rgba(35, 31, 32, 0.25); }
+.m-on .bar.is-hidden { transform: translateY(calc(-100% - 2px)); box-shadow: none; }
+.m-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--go); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+
+/* Nav pills grow in from the centre instead of switching on */
+.m-on .menu a, .m-on .menu-btn { position: relative; isolation: isolate; background: none !important; }
+.m-on .menu a::before, .m-on .menu-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ground-2); opacity: 0; transform: scale(0.82); transition: opacity 0.3s ease, transform 0.45s var(--m-ease); }
+.m-on .menu a:hover::before, .m-on .menu-btn:hover::before, .m-on .menu-btn[aria-expanded="true"]::before, .m-on .menu a[aria-current="page"]::before { opacity: 1; transform: none; }
+.m-on .chev { transition: transform 0.45s var(--m-ease); }
+.m-on .panel { transform-origin: 50% 0; }
+.m-on .panel a { transition: background-color 0.25s ease; }
+.m-on .panel a:hover { background: var(--ground); }
+.m-on .panel a .p-name { transition: transform 0.45s var(--m-ease); }
+.m-on .panel a:hover .p-name { transform: translateX(4px); }
+
+/* ---------- Text roll: the label slides up and its twin rises from below ---------- */
+.roll { position: relative; display: inline-flex; overflow: hidden; padding: 0.12em 0; margin: -0.12em 0; vertical-align: top; }
+.roll-a, .roll-b { display: block; transition: transform var(--m-hover) var(--m-ease); }
+.roll-b { position: absolute; left: 0; top: 0.12em; transform: translateY(115%); }
+@media (hover: hover) and (pointer: fine) {
+  .m-on .has-roll:hover .roll-a, .m-on a.hero-card:hover .hc-go .roll-a { transform: translateY(-115%); }
+  .m-on .has-roll:hover .roll-b, .m-on a.hero-card:hover .hc-go .roll-b { transform: none; }
+}
+
+/* The small door: yellow sweeps in from the left, and out to the right */
+.m-on .pill { position: relative; isolation: isolate; overflow: hidden; background: var(--card) !important; }
+.m-on .pill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--go); transform: scaleX(0); transform-origin: right center; transition: transform 0.6s var(--m-ease); }
+.m-on .pill:hover { border-color: var(--go); }
+.m-on .pill:hover::before { transform: scaleX(1); transform-origin: left center; }
+
+/* Standalone links: the underline draws in from the left and leaves to the right */
+.m-on .foot-menu a, .m-on .foot address a, .m-on .sheet-reach a {
+  text-decoration: none !important;
+  background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1.5px;
+  transition: background-size 0.5s var(--m-ease);
+}
+.m-on .foot-menu a:hover, .m-on .foot address a:hover, .m-on .sheet-reach a:hover { background-position: left bottom; background-size: 100% 1.5px; }
+.m-on .foot-menu a:focus-visible, .m-on .foot address a:focus-visible { background-size: 100% 1.5px; }
+
+/* ---------- Pointer spotlight on tiles and plans: a soft warm light follows the pointer ---------- */
+.m-spot { position: relative; isolation: isolate; }
+.m-spot::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(246, 203, 21, 0.16), transparent 62%); }
+.m-spot > * { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .m-spot:hover::after { opacity: 1; }
+  .m-on .three-tile, .m-on .plan, .m-on .hw-tiles li { transition: box-shadow 0.6s var(--m-ease), border-color 0.4s ease; }
+  .m-on .three-tile:hover, .m-on .plan:hover, .m-on .hw-tiles li:hover { box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05), 0 22px 48px -20px rgba(35, 31, 32, 0.22), inset 0 0 0 1px rgba(246, 203, 21, 0.35); }
+  .m-on .three-art svg { transition: transform 0.8s var(--m-ease); }
+  .m-on .three-tile:hover .three-art svg { transform: translateY(-6px) scale(1.03); }
+}
+/* the white cards keep their own background under the light */
+.m-on .three-tile { background: #fff; }
+
+/* ---------- The How drawing: each department box lifts a little under the pointer ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .m-on .how--story .how-box, .m-on .how--story .how-layer { transform-box: fill-box; transform-origin: center; transition: transform 0.6s var(--m-ease); }
+  .m-on .how--story .how-door:hover .how-box { transform: translateY(-6px); }
+  .m-on .how--story .how-door:hover .how-layer { transform: scale(1.012); }
+}
+
+/* ---------- The Greenlight window: rows answer the pointer ---------- */
+.m-on .gl-stage { perspective: 1400px; }
+.m-on .gl-window { transform-style: preserve-3d; will-change: transform; }
+@media (hover: hover) and (pointer: fine) {
+  .m-on .gl-rows .row.lit { transition: opacity 0.5s ease, background-color 0.3s ease; }
+  .m-on .gl-rows .row.lit:hover { background: var(--ground); }
+}
+
+/* ---------- The weekly circle: a yellow mark travels the loop ---------- */
+.m-cycle-dot { fill: var(--go); stroke: var(--ink); stroke-width: 2; }
+
+/* ---------- Why: the ruled lines draw themselves ---------- */
+.m-on .ruled li { position: relative; border-color: transparent !important; }
+.m-on .ruled li::before, .m-on .ruled li:last-child::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line); transform: scaleX(var(--s, 1)); transform-origin: left center; }
+.m-on .ruled li::before { top: -1px; }
+.m-on .ruled li:last-child::after { bottom: -1px; }
+
+/* ---------- Open and close: details move with their height ---------- */
+.d-body { display: flow-root; }
+.d-body.is-moving { overflow: hidden; }
+.more > .d-body > p, .more > .d-body > .cols, .more > .d-body > .list { margin-top: 16px; font-size: 16px; max-width: 68ch; }
+.more > .d-body > p + p { margin-top: 10px; }
+.centre > .d-body > .cols { text-align: left; margin: 20px auto 0; max-width: 980px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; }
+details.is-closing > summary::after { transform: none !important; }
+.m-on .q summary { transition: color 0.3s ease; }
+.m-on .q summary::after, .m-on .more summary::after { transition: transform 0.5s var(--m-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .m-on .q:not([open]) summary:hover::after, .m-on .more:not([open]) summary:hover::after { transform: rotate(90deg); }
+}
+
+/* ---------- The fleet picker: one ink thumb slides between the three sizes (computer width) ---------- */
+.fp-thumb { display: none; }
+@media (min-width: 900px) {
+  .m-on .fp-row.has-thumb { position: relative; }
+  .m-on .fp-row.has-thumb .fp-thumb { display: block; position: absolute; top: 3px; left: 0; height: 48px; width: 172px; border-radius: 999px; background: var(--ink); opacity: 0; pointer-events: none; }
+  .m-on .fp-row.has-thumb .fp-ans { z-index: 1; transition: color 0.35s ease 0.12s, transform var(--t-press) var(--ease-out); }
+  .m-on .fp-row.has-thumb .fp-ans:has(:checked) { background: transparent; }
+}
+
+/* ---------- The hero card: lifts in 3D under the pointer ---------- */
+.m-on .hero { perspective: 1600px; }
+.m-on a.hero-card { transform-style: preserve-3d; will-change: transform; }
+.m-on a.hero-card .hc-go { transition: background-color 0.3s ease; }

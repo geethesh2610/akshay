@@ -1,0 +1,159 @@
+/* home_sections.css : the two redesigned bands of the home page (December 2026): "Days every owner knows." and
+   "How it starts.". Only the site's own tokens (css/site.css): ground, card, ink, line, quiet and the road yellow.
+   The days: without scripts, seven cards in a grid; with js/home_days.js (.dy-on), a road of seven stops over one card.
+   What reads it: index.html only, after css/home.css. */
+
+/* ============================== Days every owner knows ============================== */
+.dy-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
+.dy-head .hook h2 { margin-bottom: 14px; }
+.dy-head .hook { max-width: 640px; }
+
+/* the stage: one white card that holds the road and the day */
+.dy-stage { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow); padding: 36px 40px 28px; }
+
+/* scripts off: the road and the controls step aside, and every day is a card of its own */
+.dy-road { display: none; }
+.dy-panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.dy-panel { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-content: start; padding: 22px; border-radius: 18px; background: var(--ground); }
+.dy-panel .dy-art { display: none; }
+
+/* the parts of one day */
+.dy-num { align-self: start; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); font-variant-numeric: tabular-nums; position: relative; padding-bottom: 12px; }
+.dy-num::after { content: ""; position: absolute; left: 2px; bottom: 0; width: 28px; height: 4px; border-radius: 2px; background: var(--go); }
+.dy-words h3 { font-size: 21px; line-height: 1.25; margin: 8px 0 8px; }
+.dy-words p { font-size: 16px; line-height: 1.6; color: var(--body); max-width: 56ch; }
+.dy-who { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--ground-2); color: var(--ink); font-size: 13px; font-weight: 600; }
+.dy-who::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 2px rgba(35, 31, 32, 0.12); }
+.dy-art { color: var(--ink); }
+
+.dy-foot { margin-top: 22px !important; padding-top: 18px; border-top: 1px solid var(--line); }
+.dy-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.dy-more svg, .st-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1); }
+.dy-more:hover svg, .st-go:hover svg { transform: translateX(5px); }
+.dy-more:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- with scripts: the road of seven stops over the one open day ---------- */
+.dy-on .dy-road { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 0 30px; --p: 0; }
+.dy-track { position: absolute; top: 21px; left: calc(100% / 14); right: calc(100% / 14); height: 4px; border-radius: 2px; background: var(--ground-2); }
+.dy-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(100% * var(--p)); border-radius: inherit; background: var(--go); }
+.dy-tab { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; padding: 0 4px 6px; border: 0; background: none; font: inherit; color: var(--quiet); cursor: pointer; }
+.dy-dot { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.35s ease; }
+.dy-name { font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; transition: color 0.3s ease; }
+.dy-tab.is-past .dy-dot { border-color: var(--ink); }
+.dy-tab[aria-selected="true"] .dy-dot { background: var(--go); border-color: var(--ink); transform: scale(1.12); box-shadow: 0 0 0 6px rgba(246, 203, 21, 0.22); }
+.dy-tab[aria-selected="true"] .dy-name { color: var(--ink); }
+.dy-tab:focus-visible { outline: none; }
+.dy-tab:focus-visible .dy-dot { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .dy-tab:hover .dy-dot { border-color: var(--ink); transform: scale(1.06); }
+  .dy-tab[aria-selected="true"]:hover .dy-dot { transform: scale(1.12); }
+  .dy-tab:hover .dy-name { color: var(--ink); }
+}
+
+.dy-on .dy-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.dy-on .dy-panel { grid-area: 1 / 1; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 36px; align-items: center; padding: 34px 36px; background: var(--ground); border-radius: 22px; min-height: 236px; }
+.dy-on .dy-panel[hidden] { display: none; }
+.dy-on .dy-num { font-size: clamp(64px, 7vw, 104px); align-self: start; }
+.dy-on .dy-num::after { width: 40px; height: 5px; }
+.dy-on .dy-words h3 { font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em; margin: 14px 0 10px; }
+.dy-on .dy-words p { font-size: 18px; }
+.dy-on .dy-panel .dy-art { display: block; width: clamp(120px, 14vw, 176px); height: auto; padding: 26px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05), 0 16px 36px -14px rgba(35, 31, 32, 0.25); overflow: visible; }
+
+/* the controls: the count, pause and the two arrows */
+.dy-controls:not([hidden]) { display: flex; align-items: center; gap: 8px; flex: none; }
+.dy-count { margin-right: 10px; font-size: 15px; font-weight: 600; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.dy-count b { color: var(--ink); font-size: 22px; }
+.dy-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; }
+.dy-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dy-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.dy-play .i-play { display: none; fill: currentColor; stroke: none; }
+.dy-play[aria-pressed="true"] .i-pause { display: none; }
+.dy-play[aria-pressed="true"] .i-play { display: block; }
+
+@media (max-width: 900px) {
+  .dy-head { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 24px; }
+  .dy-stage { padding: 24px 18px 18px; border-radius: 22px; }
+  .dy-on .dy-panel { grid-template-columns: minmax(0, 1fr) auto; gap: 0 18px; padding: 24px 22px; }
+  .dy-on .dy-num { grid-row: 1; grid-column: 1; font-size: 56px; }
+  .dy-on .dy-panel .dy-art { grid-row: 1; grid-column: 2; width: 92px; padding: 16px; align-self: start; }
+  .dy-on .dy-words { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .dy-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the stops show their numbers; the name stays for screen readers */
+  .dy-dot { width: 36px; height: 36px; font-size: 14px; }
+  .dy-track { top: 16px; height: 3px; }
+  .dy-on .dy-road { margin-bottom: 20px; }
+  .dy-on .dy-words p { font-size: 16px; }
+  .dy-btn { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .dy-dot, .dy-name, .dy-btn, .dy-more svg { transition: none; } }
+
+/* ============================== How it starts ============================== */
+.st-steps { --gap: 28px; position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+/* the line that joins the three stops, from the first centre to the last */
+.st-steps::before { content: ""; position: absolute; top: 25px; left: calc((100% - 2 * var(--gap)) / 6); right: calc((100% - 2 * var(--gap)) / 6); height: 2px; background: var(--line); }
+.st-steps::after { content: ""; position: absolute; top: 25px; left: calc((100% - 2 * var(--gap)) / 6); right: calc((100% - 2 * var(--gap)) / 6); height: 2px; background: var(--ink); transform: scaleX(var(--line-p, 1)); transform-origin: left center; }
+.st-step { display: flex; flex-direction: column; align-items: center; }
+.st-node { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 26px; border-radius: 50%; border: 2px solid var(--ink); background: var(--ground); color: var(--ink); font-size: 18px; font-weight: 700; }
+.st-step--go .st-node { background: var(--go); box-shadow: 0 0 0 7px rgba(246, 203, 21, 0.25); }
+.st-card { align-self: stretch; flex: 1; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; transition: box-shadow 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+.st-step--go .st-card { border-color: var(--ink); }
+.st-photo { position: relative; margin: 0; aspect-ratio: 5 / 4; overflow: hidden; background: var(--ground-2); }
+.st-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1); }
+.st-photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(0deg, rgba(14, 22, 34, 0.45), rgba(14, 22, 34, 0)); pointer-events: none; }
+.st-tag { position: absolute; z-index: 1; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(13, 13, 17, 0.18); }
+.st-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--go); box-shadow: 0 0 0 2px rgba(35, 31, 32, 0.15); }
+.st-words { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 22px 24px 26px; }
+.st-k { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--quiet); }
+.st-words h3 { font-size: 23px; line-height: 1.2; }
+.st-words p { font-size: 16px; color: var(--body); }
+.st-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 0 20px; border-radius: 999px; background: var(--go); color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; transition: background-color 0.25s ease; }
+.st-step--go .st-words p { margin-bottom: 14px; }
+.st-go:hover { background: var(--go-press); }
+@media (hover: hover) and (pointer: fine) {
+  .st-step:hover .st-photo img { transform: scale(1.06); }
+  .st-step:hover .st-card { box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05), 0 26px 50px -22px rgba(35, 31, 32, 0.3); }
+}
+@media (max-width: 900px) {
+  .st-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* on a phone the line runs down the left, one piece from each stop to the next, and ends at the last stop */
+  .st-steps::before, .st-steps::after { content: none; }
+  .st-step { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-items: start; padding-bottom: 22px; }
+  .st-step:not(:last-child)::before, .st-step:not(:last-child)::after { content: ""; position: absolute; left: 25px; top: 26px; width: 2px; height: 100%; background: var(--line); }
+  .st-step:not(:last-child)::after { background: var(--ink); transform: scaleY(var(--line-p, 1)); transform-origin: center top; }
+  .st-step:last-child { padding-bottom: 0; }
+  .st-node { margin: 0; }
+  .st-photo { aspect-ratio: 16 / 10; }
+  .st-words { padding: 18px 18px 20px; }
+  .st-words h3 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-photo img, .st-card, .st-go svg { transition: none; } }
+
+/* while the motion layer plays a part's entrance, its own transform transitions stand aside (js/home_motion.js) */
+[data-entering] .dy-dot, [data-entering] .st-photo img, [data-entering] .st-node { transition: none !important; }
+
+/* ============================== The fail line and the daily game, centred (home only) ============================== */
+/* One block under the How drawing: the fail line with a short yellow bar, the daily game heading, the three places in
+   round badges, then How it works as a button. Scoped to the home page's .how-home; the How page keeps its own look. */
+.how-home .fail-line { margin: clamp(56px, 7vw, 88px) auto 0; text-align: center; font-size: clamp(26px, 3.2vw, 40px); }
+.how-home .fail-line::after { content: ""; display: block; width: 48px; height: 4px; margin: 22px auto 0; border-radius: 2px; background: var(--go); }
+.how-home .how-game { margin-top: 26px; text-align: center; }
+.how-home .how-game .game-line { margin: 0 auto; max-width: 24ch; }
+.how-home .hw-tiles { margin-top: 36px; max-width: 820px; gap: 20px; }
+.how-home .hw-tiles li { gap: 16px; padding: 30px 16px 26px; border: 1px solid var(--line); border-radius: 24px; }
+.how-home .hw-tiles svg { box-sizing: content-box; width: 46px; height: 46px; padding: 20px; border-radius: 50%; background: var(--ground); transition: background-color 0.45s ease; }
+.how-home .hw-tiles b { font-size: 18px; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .how-home .hw-tiles li:hover svg { background: rgba(246, 203, 21, 0.28); } }
+.how-home .hw-links { margin-top: 34px !important; }
+.how-home .hw-links .btn { min-height: 48px; padding: 0 26px; font-size: 16px; }
+.how-home .hw-links .btn-ink:hover { background: var(--ink); color: var(--card); }
+.how-home .more.centre { margin-top: 20px; }
+@media (max-width: 600px) {
+  .how-home .fail-line { font-size: 26px; }
+  .how-home .hw-tiles { gap: 10px; margin-top: 26px; }
+  .how-home .hw-tiles li { gap: 10px; padding: 18px 6px 16px; border-radius: 18px; }
+  .how-home .hw-tiles svg { width: 32px; height: 32px; padding: 14px; }
+  .how-home .hw-tiles b { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .how-home .hw-tiles svg { transition: none; } }

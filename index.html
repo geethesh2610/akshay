@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <script>/* Step 1: the fleet size and the welcome back are set before the first paint. On a main site page this reads only the kept fleet size; on The Audit, the size kept beside the result. */(function(d,area,st,home){d.setAttribute("data-js","");d.setAttribute("data-area",area);if(st)d.setAttribute("data-station-page",st);var ids=["5-15","15-up","1-4"],f=null,frag=false;try{var h=location.hash;if(/(^#|&)(fleet|station)=/.test(h)){frag=true;var m=/(?:^#|&)fleet=([^&]+)/.exec(h);if(m){var v=decodeURIComponent(m[1]);if(ids.indexOf(v)>=0)f=v;else if(/^\d+$/.test(v)){var n=+v;f=n<1?null:n<=4?"1-4":n<=14?"5-15":"15-up"}}}var o=JSON.parse(localStorage.getItem("prime.memory.v1")||"null")||{};if(!f){if(area==="audit"&&o.result&&ids.indexOf(o.result.fleet)>=0)f=o.result.fleet;else if(o.fleet&&(o.fleet.by==="site"||o.fleet.by==="link")&&ids.indexOf(o.fleet.id)>=0)f=o.fleet.id}if(home&&!frag&&o.fleet&&o.fleet.by==="site"&&ids.indexOf(o.fleet.id)>=0)d.setAttribute("data-return","")}catch(e){}if(f)d.setAttribute("data-fleet",f)})(document.documentElement,"site","door",1)</script>
+<script>/* The motion layer (December 2026; css/home_motion.css, js/home_motion.js). Set before the first paint: motion runs only
+   when the reader has not asked for less motion. A fresh arrival sees the short loader (m-load); a step from another page
+   of this site sees only the opening (m-quick). If the motion scripts fail or have not started within six seconds, the
+   classes come off and the page shows exactly as it was built. Reads the referrer's host only; keeps nothing. */(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}var r="";try{r=document.referrer?new URL(document.referrer).host:""}catch(e){}d.classList.add("m-on",r&&r===location.host?"m-quick":"m-load");window.__primeMotionOff=function(){d.classList.remove("m-on","m-load","m-quick")};setTimeout(function(){if(!window.__primeMotion)window.__primeMotionOff()},6000)})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F5F0">
 <meta name="robots" content="noindex, nofollow">
@@ -22,6 +26,7 @@
 <link rel="stylesheet" href="css/how.css">
 <link rel="stylesheet" href="css/one_line.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/home_sections.css?v=7">
 <link rel="stylesheet" href="css/pages/how-it-works.css">
 <link rel="stylesheet" href="css/three.css">
 <link rel="preload" as="image" href="photos/hero_highway_1600.webp">
@@ -32,8 +37,33 @@
 <script src="js/fleet.js"></script>
 <link rel="stylesheet" href="css/say_yes.css">
 <script src="js/say_yes.js" defer></script>
+<!-- The motion layer: GSAP 3.13 (every plugin is free since 3.13) and Lenis, pinned with integrity hashes. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/home_motion.css?v=3">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer onerror="window.__primeMotionOff&&__primeMotionOff()"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer onerror="window.__primeMotionOff&&__primeMotionOff()"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" crossorigin="anonymous" defer onerror="window.__primeMotionOff&&__primeMotionOff()"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js" integrity="sha384-hk4mr+NXgJSfCJFF+LKzt26e6ZekZmmXAesF9r58nbaoAqB/VAlvY4T8k2plkXf+" crossorigin="anonymous" defer onerror="window.__primeMotionOff&&__primeMotionOff()"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js" integrity="sha384-ZdcNM4JVCcTz+LG7hy3tkzchm/ljdYJcwthjW8G4vqAXApMm4ve+3ByX+RfrAlFt" crossorigin="anonymous" defer onerror="window.__primeMotionOff&&__primeMotionOff()"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js" integrity="sha384-JCMGAgtMgo/19ttIm8BSnUFxOA5KAxaKT7jZdTDtaL0df8+CHKRo9XFCmhsvUlXG" crossorigin="anonymous" defer onerror="window.__primeMotionOff&&__primeMotionOff()"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous" defer></script>
+<script src="js/home_days.js?v=1" defer></script>
+<script src="js/home_motion.js?v=7" defer></script>
 </head>
 <body>
+<!-- The intro loader (js/home_motion.js). It shows only when the head set m-load, is hidden from screen readers, and is
+     removed from the page once the first screen opens. -->
+<div class="m-loader" aria-hidden="true">
+  <div class="ml-curtain"></div>
+  <div class="ml-panel">
+    <div class="ml-center">
+      <img class="ml-logo" src="logo/prime_primary.svg" alt="" width="168" height="66" fetchpriority="high">
+      <div class="ml-track"><i class="ml-fill"></i><svg class="ml-truck" viewBox="0 0 30 16"><path d="M1 3h17v9H1zM18.6 6h5.6l4.3 4.2V12h-9.9z" fill="currentColor"/><circle cx="6" cy="13" r="2.2" fill="#F7F5F0" stroke="currentColor" stroke-width="1.6"/><circle cx="23.5" cy="13" r="2.2" fill="#F7F5F0" stroke="currentColor" stroke-width="1.6"/></svg></div>
+      <p class="ml-words"><span>Trucks rolling.</span><span>Papers in order.</span><span>Peace of mind.</span></p>
+    </div>
+    <div class="ml-meta"><span class="ml-place">Prime Trucking Compliance<br>Edmonton, Alberta</span><span class="ml-count"><b>0</b><small>%</small></span></div>
+  </div>
+</div>
 <!-- header:start -->
 <!-- The shared header of look C: the skip link, the bar of four lines and one yellow button, and the phone menu.
      Source of truth: partials/header.html. Do not edit it inside a page: edit this file and run
@@ -329,7 +359,7 @@
         <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 33V15h22v18"/><path d="M26 21h9l7 7v5H26"/><circle cx="12" cy="36" r="4"/><circle cx="34" cy="36" r="4"/></svg><b>Yard</b></li>
         <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h40M4 34h40"/><path d="M6 24h7M20 24h8M35 24h7"/></svg><b>Road</b></li>
       </ul>
-      <p class="links hw-links"><a href="how-it-works/">How it works</a></p>
+      <p class="links hw-links"><a class="btn btn-ink" href="how-it-works/">How it works</a></p>
     </div>
     <details class="more centre"><summary>What each department holds</summary>
       <div class="cols">
@@ -360,70 +390,155 @@
 })();
 </script>
 
-<!-- Screen 6. The days every owner knows, drawn as one year. -->
+<!-- Screen 6. The days every owner knows (December 2026 redesign): one year drawn as a road of seven stops. With
+     scripts on, js/home_days.js turns it into tabs: a stop opens its day in the card below, and the days step on by
+     themselves while the card is in view (a Pause button stops them; any choice of his stops them for good). With
+     scripts off, the road is hidden and the seven days stand as a grid of cards, every word in the page. -->
 <section class="band days" id="days" aria-labelledby="dy-h">
   <div class="wrap">
-    <div class="hook narrow">
-      <h2 id="dy-h">Days every owner knows.</h2>
-      <p>A new driver starts. A ticket comes. The audit date comes.</p>
-      <p>Your office is ready for each one.</p>
-    </div>
-    <figure class="drawing timeline" aria-label="Seven days in an owner's year, in order: a new driver, a shipper asks, a date ends, a ticket, a letter, the first audit, a driver lesson.">
-      <svg class="tl-wide" viewBox="0 0 1100 200" aria-hidden="true">
-        <line x1="40" y1="100" x2="1060" y2="100" stroke="#DDD3C2" stroke-width="3" stroke-linecap="round"/>
-        <g class="tl">
-          <circle cx="70" cy="100" r="16"/><text x="70" y="60">New driver</text>
-          <circle cx="225" cy="100" r="16"/><text x="225" y="150">Shipper asks</text>
-          <circle cx="380" cy="100" r="16"/><text x="380" y="60">A date ends</text>
-          <circle cx="550" cy="100" r="16"/><text x="550" y="150">A ticket</text>
-          <circle cx="715" cy="100" r="16"/><text x="715" y="60">A letter</text>
-          <circle cx="875" cy="100" r="16"/><text x="875" y="150">First audit</text>
-          <circle cx="1030" cy="100" r="16"/><text x="1030" y="60">A lesson</text>
-        </g>
-      </svg>
-      <svg class="tl-tall" viewBox="0 0 340 560" aria-hidden="true">
-        <line x1="60" y1="30" x2="60" y2="530" stroke="#DDD3C2" stroke-width="3" stroke-linecap="round"/>
-        <g class="tl tl-left">
-          <circle cx="60" cy="40" r="14"/><text x="96" y="47">New driver</text>
-          <circle cx="60" cy="120" r="14"/><text x="96" y="127">Shipper asks</text>
-          <circle cx="60" cy="200" r="14"/><text x="96" y="207">A date ends</text>
-          <circle cx="60" cy="280" r="14"/><text x="96" y="287">A ticket</text>
-          <circle cx="60" cy="360" r="14"/><text x="96" y="367">A letter</text>
-          <circle cx="60" cy="440" r="14"/><text x="96" y="447">First audit</text>
-          <circle cx="60" cy="520" r="14"/><text x="96" y="527">A lesson</text>
-        </g>
-      </svg>
-    </figure>
-    <details class="more centre"><summary>All seven days</summary>
-      <div class="cols">
-        <p><b class="lead">A new driver starts.</b> Your office person follows one list in Greenlight for each new driver. You see that the driver file is complete before the first trip.</p>
-        <p><b class="lead">A shipper asks for your carrier package.</b> Greenlight makes it from your papers in a few clicks, with your current papers.</p>
-        <p><b class="lead">A date will end soon.</b> Greenlight tracks the end date of each paper. Your office gets a reminder before the date.</p>
-        <p><b class="lead">A driver gets a ticket.</b> We go through it with you: why it happened, what your options are, and which habit stops it next time. The decision stays with you.</p>
-        <p><b class="lead">A letter comes from the government.</b> We read it with your office and guide the reply, so it is clear and on time. Your office sends the reply.</p>
-        <p><b class="lead">Your first audit has a date.</b> Your office person prepares the papers. We go through them together before the day. Your office person meets the auditor with the papers in order.</p>
-        <p><b class="lead">A driver needs to learn a rule.</b> Each lesson is a short video for the driver's phone. When a driver needs more, your office sets up a call and we explain the rule in plain words.</p>
+    <div class="dy-head">
+      <div class="hook">
+        <h2 id="dy-h">Days every owner knows.</h2>
+        <p>A new driver starts. A ticket comes. The audit date comes.</p>
+        <p>Your office is ready for each one.</p>
       </div>
-    </details>
+      <div class="dy-controls" hidden>
+        <span class="dy-count" aria-hidden="true"><b>01</b> / 07</span>
+        <button type="button" class="dy-btn dy-play" aria-pressed="false" aria-label="Pause the days"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <button type="button" class="dy-btn dy-prev" aria-label="The day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="dy-btn dy-next" aria-label="The next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="dy-stage">
+      <div class="dy-road" role="tablist" aria-label="Seven days in an owner's year">
+        <span class="dy-track" aria-hidden="true"><span class="dy-fill"></span></span>
+        <button type="button" class="dy-tab" role="tab" id="dy-t1" aria-controls="dy-p1" aria-selected="true" tabindex="0"><span class="dy-dot" aria-hidden="true">1</span><span class="dy-name">New driver</span></button>
+        <button type="button" class="dy-tab" role="tab" id="dy-t2" aria-controls="dy-p2" aria-selected="false" tabindex="-1"><span class="dy-dot" aria-hidden="true">2</span><span class="dy-name">Shipper asks</span></button>
+        <button type="button" class="dy-tab" role="tab" id="dy-t3" aria-controls="dy-p3" aria-selected="false" tabindex="-1"><span class="dy-dot" aria-hidden="true">3</span><span class="dy-name">A date ends</span></button>
+        <button type="button" class="dy-tab" role="tab" id="dy-t4" aria-controls="dy-p4" aria-selected="false" tabindex="-1"><span class="dy-dot" aria-hidden="true">4</span><span class="dy-name">A ticket</span></button>
+        <button type="button" class="dy-tab" role="tab" id="dy-t5" aria-controls="dy-p5" aria-selected="false" tabindex="-1"><span class="dy-dot" aria-hidden="true">5</span><span class="dy-name">A letter</span></button>
+        <button type="button" class="dy-tab" role="tab" id="dy-t6" aria-controls="dy-p6" aria-selected="false" tabindex="-1"><span class="dy-dot" aria-hidden="true">6</span><span class="dy-name">First audit</span></button>
+        <button type="button" class="dy-tab" role="tab" id="dy-t7" aria-controls="dy-p7" aria-selected="false" tabindex="-1"><span class="dy-dot" aria-hidden="true">7</span><span class="dy-name">A lesson</span></button>
+      </div>
+      <div class="dy-panels">
+      <article class="dy-panel" id="dy-p1" role="tabpanel" aria-labelledby="dy-t1">
+        <span class="dy-num" aria-hidden="true">01</span>
+        <div class="dy-words">
+          <span class="dy-who">Greenlight</span>
+          <h3>A new driver starts.</h3>
+          <p>Your office person follows one list in Greenlight for each new driver. You see that the driver file is complete before the first trip.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="28" r="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 43c2-6 14-6 16 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 26h13M35 33h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="35" y="39" width="13" height="5" rx="2.5" fill="#F6CB15"/></svg>
+      </article>
+      <article class="dy-panel" id="dy-p2" role="tabpanel" aria-labelledby="dy-t2">
+        <span class="dy-num" aria-hidden="true">02</span>
+        <div class="dy-words">
+          <span class="dy-who">Greenlight</span>
+          <h3>A shipper asks for your carrier package.</h3>
+          <p>Greenlight makes it from your papers in a few clicks, with your current papers.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22 32 12l22 10v24L32 56 10 46z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22l22 10 22-10M32 32v24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 17.5 42 27.5v7l-5-2.2v-7L15 15.3z" fill="#F6CB15"/></svg>
+      </article>
+      <article class="dy-panel" id="dy-p3" role="tabpanel" aria-labelledby="dy-t3">
+        <span class="dy-num" aria-hidden="true">03</span>
+        <div class="dy-words">
+          <span class="dy-who">Greenlight</span>
+          <h3>A date will end soon.</h3>
+          <p>Greenlight tracks the end date of each paper. Your office gets a reminder before the date.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 24h44M22 9v9M42 9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="40" r="6" fill="#F6CB15"/><path d="M20 33h2M30 33h2M20 43h2M30 43h2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </article>
+      <article class="dy-panel" id="dy-p4" role="tabpanel" aria-labelledby="dy-t4">
+        <span class="dy-num" aria-hidden="true">04</span>
+        <div class="dy-words">
+          <span class="dy-who">Our team</span>
+          <h3>A driver gets a ticket.</h3>
+          <p>We go through it with you: why it happened, what your options are, and which habit stops it next time. The decision stays with you.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 20h44v8a4 4 0 0 0 0 8v8H10v-8a4 4 0 0 0 0-8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 4"/><rect x="31" y="27" width="16" height="4" rx="2" fill="#F6CB15"/><path d="M31 36h11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </article>
+      <article class="dy-panel" id="dy-p5" role="tabpanel" aria-labelledby="dy-t5">
+        <span class="dy-num" aria-hidden="true">05</span>
+        <div class="dy-words">
+          <span class="dy-who">Our team</span>
+          <h3>A letter comes from the government.</h3>
+          <p>We read it with your office and guide the reply, so it is clear and on time. Your office sends the reply.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 18l24 18 24-18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="36" r="5" fill="#F6CB15"/></svg>
+      </article>
+      <article class="dy-panel" id="dy-p6" role="tabpanel" aria-labelledby="dy-t6">
+        <span class="dy-num" aria-hidden="true">06</span>
+        <div class="dy-words">
+          <span class="dy-who">Our team</span>
+          <h3>Your first audit has a date.</h3>
+          <p>Your office person prepares the papers. We go through them together before the day. Your office person meets the auditor with the papers in order.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="12" width="36" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="8" width="16" height="8" rx="3" fill="#F6CB15"/><path d="M24 36l6 6 12-14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </article>
+      <article class="dy-panel" id="dy-p7" role="tabpanel" aria-labelledby="dy-t7">
+        <span class="dy-num" aria-hidden="true">07</span>
+        <div class="dy-words">
+          <span class="dy-who">Driver lessons</span>
+          <h3>A driver needs to learn a rule.</h3>
+          <p>Each lesson is a short video for the driver's phone. When a driver needs more, your office sets up a call and we explain the rule in plain words.</p>
+        </div>
+        <svg class="dy-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 26l10 6-10 6z" fill="#F6CB15"/><path d="M28 49h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </article>
+      </div>
+      <p class="dy-foot"><a class="dy-more" href="when-it-happens/">See what happens on each day<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
   </div>
 </section>
 
-<!-- Screen 7. How it starts, three photo steps. -->
+<!-- Screen 7. How it starts (December 2026 redesign): three steps on one line. A numbered stop for each step sits on
+     the line that joins them, and each step is a card: its photograph with one short fact on it, the step, its words.
+     The first step is The Audit, marked in yellow, with its own way in. -->
 <section class="band starts" id="starts" aria-labelledby="st-h">
   <div class="wrap">
     <div class="hook narrow"><h2 id="st-h">How it starts.</h2></div>
-    <ol class="cards three steps">
-      <li class="card photo-card">
-        <img src="photos/hands_tablet_800.webp" alt="Two hands type on a tablet with a blue keyboard at a round white table." width="800" height="534">
-        <div class="card-words"><span class="step-n" aria-hidden="true">1</span><h3>First, The Audit.</h3><p>Eight questions, free.</p></div>
+    <ol class="st-steps">
+      <li class="st-step st-step--go">
+        <span class="st-node" aria-hidden="true">1</span>
+        <div class="st-card">
+          <figure class="st-photo">
+            <img src="photos/hands_tablet_800.webp" srcset="photos/hands_tablet_800.webp 800w, photos/hands_tablet_1600.webp 1600w" sizes="(min-width: 900px) 400px, 100vw" alt="Two hands type on a tablet with a blue keyboard at a round white table." width="800" height="534" loading="lazy" decoding="async" style="object-position: 50% 50%">
+            <span class="st-tag">Free, about a minute</span>
+          </figure>
+          <div class="st-words">
+            <span class="st-k">Step 1</span>
+            <h3>First, The Audit.</h3>
+            <p>Eight questions, free.</p>
+            <a class="st-go" href="audit/">Start The Audit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
       </li>
-      <li class="card photo-card">
-        <img src="photos/meeting_800.webp" alt="A bright meeting room with a long white table, black chairs and tall windows." width="800" height="534">
-        <div class="card-words"><span class="step-n" aria-hidden="true">2</span><h3>Then one meeting.</h3><p>We go through your gaps with you.</p></div>
+      <li class="st-step">
+        <span class="st-node" aria-hidden="true">2</span>
+        <div class="st-card">
+          <figure class="st-photo">
+            <img src="photos/meeting_800.webp" srcset="photos/meeting_800.webp 800w, photos/meeting_1600.webp 1600w" sizes="(min-width: 900px) 400px, 100vw" alt="A bright meeting room with a long white table, black chairs and tall windows." width="800" height="534" loading="lazy" decoding="async" style="object-position: 50% 50%">
+            <span class="st-tag">One meeting</span>
+          </figure>
+          <div class="st-words">
+            <span class="st-k">Step 2</span>
+            <h3>Then one meeting.</h3>
+            <p>We go through your gaps with you.</p>
+          </div>
+        </div>
       </li>
-      <li class="card photo-card">
-        <img class="top" src="photos/yard_dawn_800.webp" alt="Trucks stand in a row in a gravel yard at first light under a wide cloudy sky." width="800" height="600">
-        <div class="card-words"><span class="step-n" aria-hidden="true">3</span><h3>Then your office begins.</h3><p>With our weekly check behind it.</p></div>
+      <li class="st-step">
+        <span class="st-node" aria-hidden="true">3</span>
+        <div class="st-card">
+          <figure class="st-photo">
+            <img src="photos/yard_dawn_800.webp" srcset="photos/yard_dawn_800.webp 800w, photos/yard_dawn_1600.webp 1600w" sizes="(min-width: 900px) 400px, 100vw" alt="Trucks stand in a row in a gravel yard at first light under a wide cloudy sky." width="800" height="600" loading="lazy" decoding="async" style="object-position: 50% 20%">
+            <span class="st-tag">Every week</span>
+          </figure>
+          <div class="st-words">
+            <span class="st-k">Step 3</span>
+            <h3>Then your office begins.</h3>
+            <p>With our weekly check behind it.</p>
+          </div>
+        </div>
       </li>
     </ol>
   </div>

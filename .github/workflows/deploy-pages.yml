@@ -1,0 +1,72 @@
+# Deploys the static site to GitHub Pages on every push to main (and on demand from the Actions tab).
+# The site needs no build step: the job copies the folder into _site, leaving out what must never be published
+# (the same list the project's .vercelignore keeps off Vercel: notes, scripts, review files, and room/, which
+# "goes on no address until its lock runs on a server"), then uploads it and deploys it.
+#
+# One-time setup in the repository: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits for the running one instead of cancelling it mid-way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '_site/' \
+            --exclude 'room/' \
+            --exclude 'shots/' \
+            --exclude 'review_shots/' \
+            --exclude 'proof_whole_site/' \
+            --exclude '*.md' \
+            --exclude '*.py' \
+            --exclude '*.tsv' \
+            --exclude 'CHECKS_*.txt' \
+            --exclude 'picture_share.json' \
+            --exclude 'vercel.json' \
+            --exclude '.vercelignore'
+          # serve every file as it is (no Jekyll processing)
+          touch _site/.nojekyll
+          echo "Files to publish: $(find _site -type f | wc -l)"
+          test -f _site/index.html
+          test ! -e _site/room
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
