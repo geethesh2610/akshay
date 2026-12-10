@@ -1,0 +1,15 @@
+# What an upload of this folder must never publish: our own notes, memory, checks and review pictures.
+# Added November 26, 2026, after a goldfish reading of the build handover found that MEMORY.md and the
+# review files would go public with the folder. No page of the site reads any of these.
+*.md
+*.py
+*.tsv
+CHECKS_*.txt
+picture_share.json
+shots/
+review_shots/
+proof_whole_site/
+room/edge/
+room/_build/
+# the room goes on no address until its lock runs on a server (step 4)
+room/

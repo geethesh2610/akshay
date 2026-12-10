@@ -1,0 +1,106 @@
+/* fleet.css : the size picker, the way line, the welcome back strip, the chips and The Audit's fleet card (step 1,
+   November 26, 2026). Reads the site's tokens with the site's own values as fallbacks (The Audit's pages name their
+   colours differently); every fallback equals css/site.css :root. Every time and curve comes from css/motion.css. */
+html:not([data-js]) .fleet-pick, html:not([data-js]) .fp-privacy, html:not([data-js]) .fp-forget, html:not([data-js]) .fp-way { display: none; }
+.fleet-block { text-align: center; }
+.fleet-pick { border: 0; margin: 0 auto; padding: 0; min-width: 0; max-width: 524px; }
+.fleet-pick legend { display: block; width: 100%; padding: 0; margin: 0 0 12px; color: var(--ink, #231F20); font-size: 16px; line-height: 24px; font-weight: 500; text-align: center; }
+.fp-row { display: grid; gap: 12px; margin: 0 8px; }
+.fp-ans { position: relative; display: flex; align-items: center; justify-content: center; height: 56px; border: 1px solid var(--line, #DDD3C2); border-radius: 999px; background: var(--card, #FFFFFF); color: var(--ink, #231F20); font-size: 17px; line-height: 24px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; user-select: none;
+  transition: background-color var(--t-quick) var(--ease-out), border-color var(--t-quick) var(--ease-out), color var(--t-quick) var(--ease-out), transform var(--t-press) var(--ease-out); }
+.fp-ans input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.fp-icon { position: absolute; left: 20px; top: 50%; width: 36px; height: 20px; margin-top: -10px; }
+.fp-check { position: absolute; right: 20px; top: 50%; width: 16px; height: 16px; margin-top: -8px; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset var(--t-off) var(--ease-out); }
+.fp-ans:has(:checked) { background: var(--ink, #231F20); border-color: var(--ink, #231F20); color: var(--card, #FFFFFF); }
+.fp-ans:has(:checked) .fp-check { stroke-dashoffset: 0; transition-duration: var(--t-quick); }
+.fp-ans:active { transform: scale(0.97); }
+.fp-ans:has(:focus-visible) { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .fp-ans:not(:has(:checked)):hover { background: var(--ground-2, #EFECE5); } }
+.fp-way { min-height: 24px; margin: 12px 8px 4px; color: var(--body, #3D3936); font-size: 16px; line-height: 24px; transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-out); }
+.fp-way a { color: var(--ink, #231F20); font-weight: 600; }
+.fp-way:focus-visible { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; }
+.fp-out { opacity: 0; transition: opacity var(--t-quick) var(--ease-out); }
+.fp-in { opacity: 0; transform: translateY(6px); transition: none; }
+.fp-privacy { margin: 0 8px 4px; color: var(--quiet, #6B655F); font-size: 15px; line-height: 24px; }
+.fp-privacy a { color: var(--ink, #231F20); font-weight: 600; display: inline-block; padding: 10px 2px; margin: -10px 0; }
+.fp-privacy .fp-off { display: none; }
+html[data-store="off"] .fp-privacy .fp-on { display: none; }
+html[data-store="off"] .fp-privacy .fp-off { display: inline; }
+.fp-forget { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--t-quick) var(--ease-out), opacity var(--t-quick) var(--ease-out); }
+.fp-forget > div { overflow: hidden; }
+html[data-fleet] .fleet-block[data-ctx="site"] .fp-forget, .fleet-block.has-mem .fp-forget { grid-template-rows: 1fr; opacity: 1; transition-duration: var(--t-open); }
+html[data-store="off"] .fp-forget { display: none; }
+.text-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 250px; padding: 0 12px; border: 0; background: none; color: var(--ink, #231F20); font: 600 15px/24px var(--font, "Plus Jakarta Sans", "Liberation Sans", Arial, sans-serif); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; transition: transform var(--t-press) var(--ease-out); }
+.text-btn:active { transform: scale(0.97); }
+.text-btn:focus-visible { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; border-radius: 999px; }
+@media (min-width: 900px) {
+  .fleet-pick legend { font-size: 17px; line-height: 27px; }
+  .fp-row { grid-template-columns: repeat(3, 172px); gap: 0; width: 524px; height: 56px; margin: 0 auto; padding: 3px; border: 1px solid var(--line, #DDD3C2); border-radius: 999px; background: var(--ground, #F7F5F0); }
+  .fp-ans { height: 48px; border: 0; background: none; color: var(--body, #3D3936); gap: 8px; }
+  .fp-ans:has(:checked) { background: var(--ink, #231F20); color: var(--card, #FFFFFF); }
+  .fp-icon { position: static; margin: 0; }
+  .fp-check { display: none; }
+  .fp-way { font-size: 17px; line-height: 27px; min-height: 27px; }
+}
+/* The chosen size on the cards, the road and the ways bands: drawn from data-fleet at first paint, so no flash. */
+.fleet-chip { display: none; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--ink, #231F20); border-radius: 999px; background: var(--card, #FFFFFF); color: var(--ink, #231F20); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+html[data-fleet="5-15"] [data-size="5-15"] .fleet-chip, html[data-fleet="15-up"] [data-size="15-up"] .fleet-chip, html[data-fleet="1-4"] [data-size="1-4"] .fleet-chip { display: inline-flex; animation: fp-fade var(--t-quick) var(--ease-out); }
+html[data-fleet="5-15"] .card[data-size="5-15"], html[data-fleet="15-up"] .card[data-size="15-up"], html[data-fleet="1-4"] .card[data-size="1-4"] { border: 2px solid var(--ink, #231F20); transition: border-color var(--t-quick) var(--ease-out); }
+html[data-fleet="1-4"] .pill[data-size="1-4"] { border-width: 2px; }
+.road-stops circle { transition: fill var(--t-quick) var(--ease-out); }
+html[data-fleet="5-15"] .road-stops circle[data-size="5-15"], html[data-fleet="15-up"] .road-stops circle[data-size="15-up"], html[data-fleet="1-4"] .road-stops circle[data-size="1-4"] { fill: var(--ink, #231F20); stroke: var(--ink, #231F20); r: 11px; }
+@keyframes fp-fade { from { opacity: 0; } to { opacity: 1; } }
+/* The welcome back strip, home only, on a return with a size he picked on the site. */
+.fleet-back { display: none; background: var(--ground-2, #EFECE5); border-bottom: 1px solid var(--line, #DDD3C2); overflow: hidden; }
+html[data-return] .fleet-back { display: block; }
+.fleet-back.fb-moving { transition: height var(--t-enter) var(--ease-out); } /* motion-ok: layout the strip moves between two measured heights, the skill's one way of a content swap */
+.fb-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 1232px; margin: 0 auto; padding: 12px 16px; transition: opacity var(--t-quick) var(--ease-out); }
+.fb-line { display: flex; align-items: center; gap: 8px; flex: 1 0 100%; color: var(--ink, #231F20); font-size: 16px; line-height: 24px; font-weight: 600; }
+.fb-line svg { flex: none; width: 24px; height: 24px; }
+.fb-go { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border: 1px solid var(--ink, #231F20); border-radius: 999px; background: var(--card, #FFFFFF); color: var(--ink, #231F20); font-size: 15px; font-weight: 600; text-decoration: none; transition: transform var(--t-press) var(--ease-out); }
+.fb-go:active { transform: scale(0.97); }
+.fb-go:focus-visible, .fb-again:focus-visible { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; }
+.fb-again { min-width: 0; }
+.fb-done { max-width: 1232px; margin: 0 auto; padding: 12px 16px; color: var(--body, #3D3936); font-size: 16px; line-height: 24px; transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-out); }
+.fb-done:focus-visible { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; }
+@media (min-width: 601px) {
+  .fb-body { flex-wrap: nowrap; padding: 10px 16px; height: 64px; }
+  .fb-line { flex: 1 1 auto; }
+  .fb-done { padding: 12px 16px; }
+}
+@media (max-width: 600px) {
+  .fb-body { height: 100px; align-content: center; flex-wrap: wrap; row-gap: 8px; }
+  .fb-go { padding: 0 16px; }
+  .fb-again { padding: 0 8px; }
+}
+/* The Audit's fleet card, beside his result. */
+/* The Audit's pages name their colours differently, so the card sets the main site's own values for its insides. */
+.fleet-card { --card: #FFFFFF; --ink: #231F20; --body: #3D3936; --quiet: #6B655F; --line: #DDD3C2; --ground: #F7F5F0; --ground-2: #EFECE5; margin: 28px 0; padding: 16px; background: var(--card, #FFFFFF); border: 1px solid var(--line, #DDD3C2); border-radius: 20px; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.06), 0 12px 32px rgba(35, 31, 32, 0.08); text-align: center; }
+.fleet-card .fc-label { margin: 0 0 4px; color: var(--quiet, #6B655F); font-size: 14px; line-height: 20px; font-weight: 600; }
+.fleet-card .fleet-pick legend { margin-bottom: 8px; }
+.fleet-card .fp-row { margin: 0; }
+.fleet-card .fc-line { margin: 8px 0 0; color: var(--quiet, #6B655F); font-size: 15px; line-height: 24px; }
+@media (min-width: 900px) { .fleet-card { padding: 28px; } .fleet-card .fleet-pick legend { margin-bottom: 12px; } }
+.kept-forget { display: block; margin: 4px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fp-ans, .text-btn, .fb-go { transition: background-color var(--t-quick) var(--ease-out), border-color var(--t-quick) var(--ease-out), color var(--t-quick) var(--ease-out); }
+  .fp-ans:active, .text-btn:active, .fb-go:active { transform: none; }
+  .fp-check { transition: none; }
+  .fp-in { transform: none; }
+  .fp-forget { transition: none; }
+  .fleet-back.fb-moving { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-open); animation-timing-function: var(--ease-out); }
+}
+/* The privacy page: the Forget button (ink outline), the state line and the drawing. */
+.btn-quiet { border: 1px solid var(--ink, #231F20); background: var(--card, #FFFFFF); color: var(--ink, #231F20); cursor: pointer; transition: transform var(--t-press) var(--ease-out); }
+.btn-quiet:active { transform: scale(0.97); }
+.btn-quiet:focus-visible { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; }
+.privacy-act { margin-top: 28px; }
+.privacy-state { min-height: 27px; margin-top: 16px; color: var(--body, #3D3936); }
+.privacy-state:focus-visible { outline: 3px solid var(--ink, #231F20); outline-offset: 3px; }
+.privacy-draw svg { width: 100%; height: auto; }
+@media (max-width: 600px) { .privacy-act .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .btn-quiet:active { transform: none; } }

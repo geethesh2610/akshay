@@ -1,0 +1,83 @@
+/* look_c.css : The Audit's questions and result inside the look C campaign (November 26, 2026; campaign contract,
+   parts 3 and 4; BRIEF_campaign.md, points 3 and 4).
+   What it does: (1) look C's type family on every word; (2) room under the slim bar (css/cbar.css), and the engine's
+   own old logo bar put away, since the slim bar carries the final logo; (3) the result screen on look C's light warm
+   ground, so the way back in feels like coming home: white cards, dark words, the ring in ink, and yellow only on the
+   one thing to tap, "Request your audit readiness review"; (4) the parts the result gains: the areas to look at first
+   and the three buttons. The question screens keep their approved dark room and photographs. The engine, its words,
+   its scoring and its bands are untouched.
+   What it reads: nothing. What calls it: audit/check/index.html and audit/check/end/index.html, after css/crisp_clock.css. */
+
+body, button, input, select, textarea { font-family: "Plus Jakarta Sans", "Liberation Sans", Arial, sans-serif; }
+main#page { padding-top: var(--c-bar, 64px); }
+.topbar { display: none; }
+
+/* ---------- the result, on look C's light ground ---------- */
+.result {
+  --text: #231F20; --body: #3D3936; --muted: #6B655F; --hairline: #DDD3C2; --m-hair: #DDD3C2;
+  --ring-track: rgba(35, 31, 32, 0.12); --ring-fill: #231F20; --ring-text: #231F20; --ring-cap: #6B655F;
+  background: #F7F5F0 !important; color: #3D3936; color-scheme: light;
+}
+.result .result-aurora, .result .result-scrim { display: none; }
+.result .glass { background: #fff; border: 1px solid #DDD3C2; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.06), 0 12px 32px rgba(35, 31, 32, 0.08); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.result .wrap { padding-top: 40px; }
+.result .band { color: #231F20; font-weight: 700; letter-spacing: -0.02em; }
+.result .weak { color: #231F20; font-size: 18px; font-weight: 600; text-wrap: balance; }
+/* typeset (the five design steps, November 25): every number is read in tabular figures, never in the quiet colour */
+.result .ring-num, .result .step, .lf-pct, .rp-date { font-variant-numeric: tabular-nums; }
+.result .look-first h2, .result .rp-band { text-wrap: balance; }
+.result p { text-wrap: pretty; }
+.result .self-check-note { color: #6B655F; }
+
+/* the ladder, calm: ink for "You are here", no glow */
+.result .step { background: #FBFAF7; border-color: #DDD3C2; box-shadow: none; color: #3D3936; }
+.result .step.here { background: #EFECE5; border: 2px solid #231F20; box-shadow: none; }
+.result .marker { color: #231F20; }
+.result .up-arrow { border-bottom-color: #231F20; filter: none; }
+
+/* the contact step: a white card, dark words, an ink button */
+.result .field input { background: #fff; color: #231F20; border-color: #CFC6B6; }
+.result .field input::placeholder { color: #6B655F; }
+.result .swap { color: #231F20; }
+.result .consent input { accent-color: #231F20; }
+.result .send, .result .send:not(:disabled):hover { background: #231F20; color: #fff; box-shadow: none; filter: none; }
+.result .sent { color: #231F20; }
+/* the engine's own WhatsApp button stays in the page for the engine, out of sight: the one WhatsApp ask on the result is
+   "Request your audit readiness review", which now carries his result in its message (js/remember.js) */
+.result #waBtn { display: none; }
+
+/* the call and site rows under the result */
+.result .peace, .result .peace.peace-rows { background: transparent; }
+.result .row { background: #fff; border: 1px solid #DDD3C2; color: #231F20; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.result .row:hover { border-color: #231F20; }
+.result .row svg { color: #231F20; }
+
+/* ---------- the areas to look at first ---------- */
+.look-first { margin-top: 28px; padding: 24px 22px 10px; border-radius: 16px; }
+.look-first h2 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: #231F20; }
+.look-first .lf-sub { margin: 0 0 6px; font-size: 15px; color: #6B655F; }
+.lf-list { list-style: none; margin: 0; padding: 0; }
+.lf-item { padding: 14px 0; border-top: 1px solid #EFECE5; }
+.lf-item:first-child { border-top: 0; }
+.lf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.lf-name { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #231F20; font-size: 18px; font-weight: 700; text-underline-offset: 4px; }
+.lf-name::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-left: 2px; }
+.lf-pct { flex: none; font-size: 16px; font-weight: 600; color: #3D3936; font-variant-numeric: tabular-nums; }
+.lf-lines { margin: 2px 0 0; padding: 0; list-style: none; }
+.lf-lines li { font-size: 15px; line-height: 1.5; color: #3D3936; padding-left: 16px; position: relative; }
+.lf-lines li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: #8F857B; }
+.lf-all { margin: 8px 0 14px; font-size: 16px; line-height: 1.55; color: #3D3936; }
+
+/* ---------- the three buttons: one yellow, two quiet ---------- */
+.r-acts { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.result .r-acts .review-btn { margin: 0; background: #F6CB15; color: #231F20; border: 0; font-weight: 700; box-shadow: none; }
+.result .r-acts .review-btn:hover { background: #E2B800; }
+.r-line { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid #231F20; color: #231F20; font-size: 17px; font-weight: 600; text-decoration: none; text-align: center; transition: background-color 0.15s ease; }
+.r-line:hover { background: #fff; }
+.r-line:focus-visible, .lf-name:focus-visible, .result .r-acts .review-btn:focus-visible { outline: 3px solid #231F20; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .r-line, .result .r-acts .review-btn { transition: none; } }
+
+/* the films' end page keeps a peace block under its result: on the light ground it loses its dark shade */
+.result .peace-scrim { display: none; }
+.result .peace-title { color: #231F20; text-shadow: none; }
+.result .approved { color: #3D3936; }

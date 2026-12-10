@@ -1,0 +1,161 @@
+/* say_yes.css : the say yes part, every rule (step 3, November 26, 2026; step_3_say_yes/PIXEL_PLAN.md 3.0). Loaded by every page
+   that carries the part, the three result screens of The Audit included. It sets the site tokens and the motion tokens on .sy,
+   so one file lays itself out in every place by its own width (a container query). */
+.sy { container-type: inline-size;
+  /* the site tokens, copied once from css/site.css :root (The Audit's pages do not load site.css) */
+  --ground: #F7F5F0; --ground-2: #EFECE5; --card: #FFFFFF; --ink: #231F20; --body: #3D3936; --quiet: #6B655F; --line: #DDD3C2;
+  --go: #F6CB15; --go-press: #E2B800; --soon: #8C5A12; --soon-bg: #FBF0D9; --miss: #8F857B;
+  --shadow: 0 1px 2px rgba(35, 31, 32, 0.06), 0 12px 32px rgba(35, 31, 32, 0.08); --r: 20px;
+  --font: "Plus Jakarta Sans", "Liberation Sans", Arial, sans-serif;
+  /* the motion tokens of .claude/skills/emil-motion/SKILL.md, by their exact names (audit/css/modern.css has its own --ease-out) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --t-off: 100ms; --t-quick: 150ms; --t-press: 160ms; --t-open: 200ms; --t-enter: 250ms;
+  font-family: var(--font); color: var(--body); text-align: left; }
+.sy *, .sy *::before, .sy *::after { box-sizing: border-box; }
+:where(.sy) p { margin: 0; }
+.sy [hidden] { display: none !important; }
+.sy-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "state" "live" "ask" "soon"; }
+.sy-h { grid-area: h; font: 600 21px/28px var(--font); letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; }
+.sy-state { grid-area: state; margin: 0 0 12px; }
+.sy-line { font: 600 16px/24px var(--font); color: var(--ink); transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-out); }
+.sy-rec { margin: 4px 0 0; font-size: 14px; line-height: 21px; color: var(--quiet); }
+.sy-up { display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; color: var(--ink); text-underline-offset: 4px; }
+.sy-live { grid-area: live; display: grid; gap: 12px; }
+.sy-way { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; min-height: 72px;
+  padding: 12px 40px 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--body); text-decoration: none; }
+.sy-ico { grid-row: span 3; width: 44px; height: 44px; border-radius: 50%; background: var(--ground-2); display: grid; place-items: center; color: var(--ink); }
+.sy-way:not([aria-disabled="true"]) .sy-ico { background: var(--go); }
+.sy-ico svg { width: 24px; height: 24px; }
+.sy-lock { position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; color: var(--quiet); }
+.sy-way:not([aria-disabled="true"]) .sy-lock { opacity: 0; }
+.sy-way b { font: 600 16px/21px var(--font); color: var(--ink); }
+.sy-num { font: 700 17px/22px var(--font); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sy-sub { font-size: 14px; line-height: 20px; color: var(--quiet); }
+.sy-ask { grid-area: ask; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sy-tick { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 14px; cursor: pointer; }
+.sy-tick input { position: absolute; left: -8px; top: -8px; width: 44px; height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+.sy-box { width: 28px; height: 28px; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); display: grid; place-items: center; }
+.sy-box svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.sy-tick input:checked + .sy-box { background: var(--go); }
+.sy-tick input:checked + .sy-box svg { stroke-dashoffset: 0; }
+.sy-words { font-size: 16px; line-height: 24px; color: var(--ink); text-wrap: pretty; }
+.sy-firm { margin: 12px 0 0; font-size: 14px; line-height: 21px; color: var(--quiet); }
+.sy-nb { white-space: nowrap; } /* "201 - 9258", "+1 780-209-1000" and "theprimecompliance.com/contact-us" never break */
+.sy-pill { display: inline-block; padding: 4px 10px; border: 1px dashed var(--soon); border-radius: 999px; background: var(--soon-bg); color: var(--soon); font: 600 14px/20px var(--font); }
+.sy-ask .sy-pill { margin-top: 12px; }
+.sy-more { margin: 4px 0 0; }
+.sy-more summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1 var(--font); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sy-more > div { font-size: 15px; line-height: 23px; color: var(--body); padding: 4px 0; max-width: 60ch; }
+.sy-confirm { grid-column: 1 / -1; margin-top: 12px; padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.sy-confirm p { font-size: 15px; line-height: 23px; color: var(--body); }
+.sy-confirm .sy-nomail { color: var(--quiet); margin-top: -4px; }
+.sy-soon { grid-area: soon; display: grid; gap: 12px; margin-top: 20px; }
+.sy-wait { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; border: 1px dashed var(--miss); border-radius: 16px; color: var(--quiet); }
+.sy-wait svg { grid-row: span 2; width: 24px; height: 24px; color: var(--miss); }
+.sy-wait b { font: 600 15px/20px var(--font); color: var(--quiet); }
+.sy-wait span { font-size: 14px; line-height: 20px; }
+@container (min-width: 560px) {
+  .sy-card { padding: 32px; }
+  .sy-live, .sy-soon { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sy-soon { margin-top: 12px; }
+  .sy-way { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 4px; min-height: 188px; padding: 24px 16px; align-content: center; }
+  .sy-ico { grid-row: auto; width: 48px; height: 48px; margin-bottom: 8px; }
+  .sy-lock { top: 16px; right: 16px; }
+  .sy-way b { font-size: 18px; line-height: 24px; }
+  .sy-num { font-size: 22px; line-height: 28px; }
+  .sy-words { font-size: 17px; line-height: 27px; }
+  .sy-firm, .sy-ask .sy-pill, .sy-more { margin-left: 42px; }
+  .sy-ask .sy-pill { display: table; }
+  .sy-confirm .sy-btn { justify-self: end; }
+}
+@container (min-width: 1000px) {
+  .sy-card { padding: 40px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 56px; align-items: start;
+    grid-template-areas: "h h" "state ask" "live ask" "soon ask"; grid-template-rows: auto auto auto 1fr; }
+  .sy-ask { margin: 0 0 0 -28px; padding: 0 0 0 56px; border-top: 0; border-left: 1px solid var(--line); grid-row: 2 / span 3; }
+}
+/* The Audit's result: the box before the result (place result-box) */
+.sy-pre { margin: 0 0 12px; }
+@media (max-width: 600px) { .sy-pre { margin: 0 -8px 12px; } }
+.sy-pre-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px; }
+.sy-pre .sy-tick { grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; }
+.sy-pre .sy-box { width: 24px; height: 24px; border-radius: 6px; }
+.sy-pre .sy-tick input { left: -10px; top: -10px; }
+.sy-pre .sy-words { font-size: 15px; line-height: 22px; }
+.sy-pre .sy-firm { margin: 8px 0 0; font-size: 14px; line-height: 20px; }
+.sy-more-link { color: var(--ink); font-weight: 600; text-underline-offset: 3px; padding: 12px 0; } /* inline: the padding grows its tap height to 44 without moving a line */
+.sy-pre-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.sy-below { font-size: 14px; line-height: 20px; color: var(--quiet); }
+@container (min-width: 560px) {
+  .sy-pre-card { padding: 24px; }
+  .sy-pre .sy-words { font-size: 16px; line-height: 24px; }
+  .sy-pre .sy-firm, .sy-pre-foot { margin-left: 34px; }
+}
+/* The Audit's result: the ways after the result (place result-ways) */
+.sy-post { margin: 24px 0 0; }
+.sy-post .sy-card { grid-template-areas: "h" "state" "live" "soon" "more"; }
+.sy-post .sy-more { grid-area: more; margin: 8px 0 0; }
+/* The end of a page (place end) */
+.sy-endsec { width: min(1200px, 100% - 64px); margin: 48px auto 64px; }
+@media (max-width: 600px) { .sy-endsec { width: calc(100% - 32px); margin: 32px auto 48px; } }
+.sy-end { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.sy-end-row { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 20px; }
+.sy-end-icons { display: flex; gap: 8px; }
+.sy-end-icons span { width: 44px; height: 44px; border-radius: 50%; background: var(--ground-2); display: grid; place-items: center; color: var(--ink); }
+.sy-end-words b { display: block; font: 600 21px/28px var(--font); letter-spacing: -0.02em; color: var(--ink); }
+.sy-end-words span { display: block; font-size: 16px; line-height: 24px; color: var(--body); margin-top: 4px; }
+.sy-end .sy-card { border: 0; box-shadow: none; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); }
+@container (min-width: 560px) { .sy-end-row { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 20px; align-items: center; padding: 24px 32px; } }
+@container (min-width: 1000px) { .sy-end-row { padding: 28px 40px; } }
+
+/* states, keys and motion (PIXEL_PLAN 3.5 and 3.6) */
+.sy-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sy-way[aria-disabled="true"] { cursor: default; }
+.sy-way:not([aria-disabled="true"]) { cursor: pointer; transition: transform var(--t-press) var(--ease-out), border-color var(--t-quick) var(--ease-out); }
+.sy-ico { transition: background-color var(--t-off) var(--ease-out); }
+.sy-way:not([aria-disabled="true"]) .sy-ico { transition-duration: var(--t-quick); }
+.sy-lock { transition: opacity var(--t-off) var(--ease-out); }
+.sy-way:not([aria-disabled="true"]):active, .sy-btn:active, .sy-more summary:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .sy-way:not([aria-disabled="true"]):hover { transform: translateY(-2px); border-color: var(--ink); }
+  .sy-btn:hover { background: var(--ground-2); }
+}
+.sy-way:focus-visible, .sy-btn:focus-visible, .sy-up:focus-visible, .sy-more summary:focus-visible, .sy-more-link:focus-visible, .sy-more a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 16px; }
+.sy-tick input:focus-visible + .sy-box { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sy-box { transition: background-color var(--t-off) var(--ease-out); }
+.sy-box svg { transition: stroke-dashoffset var(--t-off) var(--ease-out); }
+.sy-tick input:checked + .sy-box, .sy-tick input:checked + .sy-box svg { transition-duration: var(--t-quick); }
+.sy-sub { transition: opacity var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-out); }
+.sy-out { opacity: 0 !important; transition: opacity var(--t-quick) var(--ease-out) !important; }
+.sy-in { opacity: 0; transform: translateY(6px); transition: none !important; }
+.sy-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 1px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); font: 600 17px/1 var(--font); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform var(--t-press) var(--ease-out), background-color var(--t-quick) var(--ease-out); }
+.sy-confirm .sy-btn { width: 100%; }
+.sy-more summary::-webkit-details-marker { display: none; }
+.sy-more > div { display: grid; gap: 8px; }
+.sy-more a { color: var(--ink); font-weight: 600; display: inline-block; padding: 12px 0; }
+.sy-more[open] > div { animation: sy-open var(--t-open) var(--ease-out); }
+.sy-confirm:not([hidden]) { animation: sy-open var(--t-open) var(--ease-out); }
+.sy-end-body:not([hidden]) { animation: sy-open var(--t-open) var(--ease-out); }
+@keyframes sy-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.sy-end-icons span svg { width: 24px; height: 24px; }
+.sy-open[aria-expanded="true"] { padding: 0 24px; }
+.sy-up { font-weight: 600; }
+@container (min-width: 560px) { .sy-confirm .sy-btn { width: auto; } .sy-open { justify-self: end; } .sy-way b { min-height: 48px; display: flex; align-items: center; justify-content: center; } }
+.sy-closing { opacity: 0; transition: opacity var(--t-quick) var(--ease-out); }
+@container (max-width: 559px) { .sy-open { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .sy-way, .sy-btn, .sy-more summary { transition: background-color var(--t-quick) var(--ease-out), border-color var(--t-quick) var(--ease-out) !important; }
+  .sy-way:active, .sy-btn:active, .sy-more summary:active, .sy-way:hover { transform: none !important; }
+  .sy-box, .sy-box svg { transition: none !important; }
+  .sy-in { transform: none; }
+  .sy-more[open] > div, .sy-confirm:not([hidden]), .sy-end-body:not([hidden]) { animation: sy-fade var(--t-quick) var(--ease-out); }
+}
+@keyframes sy-fade { from { opacity: 0; } to { opacity: 1; } }
+/* The meeting screen's second score (step 3): an open way looks alive, no lone last word, the ways stay still at the tick. */
+.sy-way:not([aria-disabled="true"]) { border-color: var(--ink); box-shadow: var(--shadow); }
+.sy-way:not([aria-disabled="true"]) .sy-num { text-decoration: underline; text-underline-offset: 4px; }
+.sy-sub { text-wrap: balance; }
+[data-place="contact"] .sy-state, [data-place="end"] .sy-state { min-height: 73px; }
+@container (min-width: 560px) { [data-place="contact"] .sy-state, [data-place="end"] .sy-state { min-height: 49px; } }
+.sy-way b { text-wrap: balance; }
+@container (min-width: 560px) { .sy-way .sy-sub { min-height: 20px; } }
+.sy-line, .sy-rec { text-wrap: balance; }

@@ -1,0 +1,105 @@
+/* how.css : the How drawing in its two forms (standing decision 118; the whole site build, November 26, 2026).
+   What it does: dresses the one drawing of partials/how_drawing.html. figure.how.how--story is the core's form, primary
+   on light: ink lines on white, the yellow layer, each box and the layer a door. figure.how.how--meter is a campaign's
+   form, reverse on ink: white lines on ink, the same yellow layer; js lights the areas and writes his result.
+   It uses only the colour names of css/colours.css. Every part is drawn in its final state first, so the drawing reads
+   with scripts off; with scripts on, js/site.js adds "armed" and then "play" for the core's build in place, and nothing
+   moves for a reader who asks for less motion.
+   What reads it: index.html, how-it-works/index.html, audit/check/index.html and audit/result/index.html. */
+.how { margin: 0; }
+.how-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font, "Plus Jakarta Sans", Arial, sans-serif); }
+.how-name { font-size: 26px; font-weight: 700; text-anchor: middle; letter-spacing: -0.01em; }
+.how-band-name { font-size: 26px; font-weight: 700; text-anchor: middle; dominant-baseline: central; letter-spacing: -0.01em; fill: var(--c-ink); }
+.how-pct { font-size: 26px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.how-pct-band { text-anchor: end; dominant-baseline: central; fill: var(--c-ink); }
+.how-band { fill: var(--c-road); }
+.how-paper path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.how-joins line { stroke-width: 2.5; stroke-dasharray: 4 6; }
+
+/* The core: primary on light. */
+.how--story .how-frame { fill: var(--c-white); stroke: var(--c-ink); stroke-opacity: 0.22; stroke-width: 2; }
+.how--story .how-name { fill: var(--c-ink); }
+.how--story .how-paper rect { fill: var(--c-road); fill-opacity: 0.32; stroke: var(--c-ink); stroke-width: 2; }
+.how--story .how-paper path { stroke: var(--c-ink); stroke-opacity: 0.55; }
+.how--story .how-joins line { stroke: var(--c-ink); stroke-opacity: 0.4; }
+.how--story .how-door { cursor: pointer; }
+.how--story .how-door .how-frame, .how--story .how-door .how-band { transition: stroke-opacity 0.15s ease, fill 0.15s ease; }
+.how--story .how-door:hover .how-frame { stroke-opacity: 0.7; }
+.how--story .how-door:hover .how-band { fill: var(--c-road-press); }
+.how--story .how-door:focus-visible { outline: none; }
+.how--story .how-door:focus-visible .how-frame, .how--story .how-door:focus-visible .how-band { stroke: var(--c-ink); stroke-opacity: 1; stroke-width: 4; }
+
+/* The build in place: three lines, three moments. Only with scripts on and motion allowed. */
+.how-lines { display: grid; gap: 4px; }
+.how.armed .how-l2, .how.armed .how-l3 { opacity: 0; transform: translateY(8px); }
+.how.armed .how-band, .how.armed .how-band-name { opacity: 0; }
+.how.armed .how-band { transform: scaleX(0); transform-origin: 300px 288px; }
+.how.armed .how-joins { opacity: 0; }
+.how.armed .how-paper rect { fill-opacity: 0; }
+.how.play .how-l2 { animation: how-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both; }
+.how.play .how-l3 { animation: how-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1.8s both; }
+.how.play .how-band { animation: how-draw 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.8s both; }
+.how.play .how-band-name, .how.play .how-joins { animation: how-fade 0.5s ease 1.4s both; }
+.how.play .how-paper rect { animation: how-light 0.7s ease both; animation-delay: 2s; }
+.how.play .how-box[data-area="1"] .how-paper rect { animation-delay: 2.2s; }
+.how.play .how-box[data-area="2"] .how-paper rect { animation-delay: 2.4s; }
+@keyframes how-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes how-draw { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes how-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes how-light { from { fill-opacity: 0; } to { fill-opacity: 0.32; } }
+@media (prefers-reduced-motion: reduce) {
+  .how.armed .how-l2, .how.armed .how-l3, .how.armed .how-band, .how.armed .how-band-name, .how.armed .how-joins { opacity: 1; transform: none; animation: none; }
+  .how.armed .how-paper rect { fill-opacity: 0.32; animation: none; }
+}
+
+/* A campaign: reverse on ink. The meter lights each area as he answers it; his result is written on it at the end. */
+.how--meter { padding: 12px 14px; border-radius: 16px; background: var(--c-ink); }
+.how--meter .how-frame { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.35; stroke-width: 2; transition: stroke-opacity 0.3s ease; }
+.how--meter .how-name, .how--meter .how-pct { fill: var(--c-white); }
+.how--meter .how-pct-band { fill: var(--c-ink); }
+.how--meter .how-paper rect { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.45; stroke-width: 2; transition: fill 0.3s ease; }
+.how--meter .how-paper path { stroke: var(--c-white); stroke-opacity: 0.45; }
+.how--meter .how-joins line { stroke: var(--c-white); stroke-opacity: 0.35; }
+.how--meter .how-band { fill-opacity: 0.35; transition: fill-opacity 0.3s ease; }
+.how--meter .now .how-frame { stroke: var(--c-road); stroke-opacity: 1; stroke-width: 3; }
+.how--meter .done .how-paper rect { fill: var(--c-road); fill-opacity: 0.9; stroke: var(--c-road); stroke-opacity: 1; }
+.how--meter .done .how-paper path { stroke: var(--c-ink); stroke-opacity: 0.7; }
+.how--meter .how-layer.now .how-band, .how--meter .how-layer.done .how-band { fill-opacity: 1; }
+.how--meter .how-cap { margin: 6px 0 0; color: var(--c-white); font-size: 14px; font-weight: 600; text-align: center; }
+.how--meter .how-cap[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .how--meter .how-frame, .how--meter .how-paper rect, .how--meter .how-band { transition: none; } }
+
+/* The How's screen at the core: the three lines beside the drawing on a computer, above it on a phone. */
+.how-sec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.how-sec .how-lines h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; }
+.how-sec .how-lines p { margin: 0; font-size: clamp(21px, 2vw, 28px); line-height: 1.25; font-weight: 600; color: var(--c-ink); letter-spacing: -0.01em; }
+.how-fig { margin: 0; }
+.how-go { margin-top: 20px !important; }
+.how-more { display: inline-flex; align-items: center; min-height: 44px; font: 600 17px/1 var(--font); color: var(--c-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.how-more:hover { text-decoration-color: var(--c-road-press); }
+@media (max-width: 900px) { .how-sec { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 600px) { .how-sec .how-lines h2 { font-size: 28px; } .how-sec .how-lines p { font-size: 20px; } .how-go { margin-top: 8px !important; } }
+
+/* His result on the meter: each area's papers light as its result earns them; an area under 50 keeps an unlit frame. */
+.how--meter.has-result .how-box.done .how-paper rect { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.45; }
+.how--meter.has-result .how-box.done .how-paper path { stroke: var(--c-white); stroke-opacity: 0.45; }
+.how--meter.has-result .how-box .how-paper.lit rect { fill: var(--c-road); fill-opacity: 0.9; stroke: var(--c-road); stroke-opacity: 1; }
+.how--meter.has-result .how-box .how-paper.lit path { stroke: var(--c-ink); stroke-opacity: 0.7; }
+.how--meter.has-result .how-frame { stroke: var(--c-white); stroke-opacity: 0.6; stroke-width: 2; }
+.how--meter.has-result .how-layer.low .how-band { fill-opacity: 0.55; }
+.how--meter { max-width: 440px; margin: 0 auto 14px; }
+@media (max-width: 600px) { .how--meter { max-width: 300px; padding: 8px 10px; margin-bottom: 10px; } }
+.how--meter.how--result { margin-top: 18px; }
+
+/* The glow at the core (Soji, November 26, 2026: "Compliance & Safety glowing is missing"): once the layer is drawn,
+   the Compliance and Safety band and every paper keep a warm yellow light that breathes softly, as in the turn after
+   The Audit. With scripts off or before play, the band glows still. */
+.how--story .how-band { filter: drop-shadow(0 0 14px rgba(246, 203, 21, 0.85)); }
+.how--story .how-paper rect { filter: drop-shadow(0 0 6px rgba(246, 203, 21, 0.55)); }
+.how.armed .how-band { filter: none; }
+.how.play .how-band { animation: how-draw 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.8s both, how-glow 2.2s ease-in-out 2.4s infinite alternate; }
+.how--story.play .how-paper rect { animation: how-light 0.7s ease both, how-paper-glow 2.2s ease-in-out 2.8s infinite alternate; }
+@keyframes how-glow { from { filter: drop-shadow(0 0 8px rgba(246, 203, 21, 0.7)); } to { filter: drop-shadow(0 0 24px rgba(246, 203, 21, 1)); } }
+@keyframes how-paper-glow { from { filter: drop-shadow(0 0 2px rgba(246, 203, 21, 0.4)); fill-opacity: 0.32; } to { filter: drop-shadow(0 0 9px rgba(246, 203, 21, 0.85)); fill-opacity: 0.6; } }
+.how--story.play .how-box[data-area="1"] .how-paper rect { animation-delay: 2.2s, 3s; }
+.how--story.play .how-box[data-area="2"] .how-paper rect { animation-delay: 2.4s, 3.2s; }

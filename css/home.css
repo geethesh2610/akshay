@@ -1,0 +1,140 @@
+/* home.css : the sections only the home page of look C has (November 26, 2026).
+   What it does: the proof band, the weekly check circle, the line of seven days, the clock band of The Audit, why owners
+   work with us, the road of fleet sizes, the filings route and the questions. Split out of the old look_c.css
+   without a change to any value, so the home page looks as it did.
+   What it reads: nothing. What calls it: look_c/index.html, after css/site.css. */
+
+/* Screen 3, proof */
+.proof-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+.proof-words { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center; }
+.proof-figure img { border-radius: var(--r); width: 100%; aspect-ratio: 1920 / 680; object-fit: cover; }
+.big { font-variant-numeric: tabular-nums; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+.proof-words p:not(.big) { font-size: 19px; }
+.reviews { display: inline-flex; align-items: center; padding: 14px 20px; border: 1px dashed var(--line); border-radius: 14px; color: var(--quiet); font-size: 15px; background: var(--card); }
+
+
+/* Screen 4, the weekly check */
+.wk-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
+.svg-l { font: 600 17px var(--font); fill: var(--ink); }
+.cycle .svg-l { font-size: 22px; }
+.cycle { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px; }
+
+/* Screen 5, the departments */
+.depts .photo-card img { aspect-ratio: 3 / 4; }
+
+/* Screen 6, the timeline */
+.timeline { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 28px 24px; }
+.tl circle { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
+.tl text { font: 600 19px var(--font); fill: var(--ink); text-anchor: middle; }
+.tl-left text { text-anchor: start; font-size: 20px; }
+.tl-tall { display: none !important; }
+
+/* Screen 8, The Audit: the clock band, a window into the campaign (November 25, 2026). The campaign's photograph and
+   clock in one rounded frame; a soft shade on the words' side only. */
+.audit-band .cb-frame { position: relative; border-radius: 24px; overflow: hidden; min-height: 520px; display: grid; background: #1D2630; }
+.cb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.cb-frame::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 34, 52, 0.8) 0%, rgba(20, 34, 52, 0.55) 46%, rgba(20, 34, 52, 0.12) 80%); }
+.cb-in { position: relative; display: grid; grid-template-columns: 6fr 5fr; gap: 40px; align-items: center; padding: clamp(40px, 6vw, 72px); }
+.cb-words h2 { color: #fff; font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 18px; max-width: 12ch; }
+.cb-q { color: inherit; text-decoration: none; }
+.cb-q:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.cb-words p { color: #fff; font-size: 19px; line-height: 1.5; text-shadow: 0 1px 8px rgba(13, 13, 17, 0.55); }
+.cb-words p + p { margin-top: 4px; }
+.cb-words .btn { margin-top: 28px; }
+
+/* Screen 9, why */
+.why-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; }
+.why-photo img { border-radius: var(--r); width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.ruled { list-style: none; padding: 0; margin: 8px 0 0; }
+.ruled li { padding: 16px 0; border-top: 1px solid var(--line); font-size: 19px; color: var(--ink); }
+.ruled li:last-child { border-bottom: 1px solid var(--line); }
+
+/* Screen 10, ways */
+.road { margin: 0 auto 28px; max-width: 1000px; }
+.road-stops circle { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
+.road-l text { font: 600 17px var(--font); fill: var(--ink); text-anchor: middle; }
+.road-l-tall text { font-size: 17px; text-anchor: start; }
+.road-l-tall text:nth-child(2) { text-anchor: end; }
+.road-tall { display: none !important; }
+.plan { padding: 28px 26px; }
+.plan h3 { font-size: 23px; }
+.plan .size { color: var(--body); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; margin: 4px 0 14px; }
+.doors { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--card); border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; transition: background-color 0.15s ease; }
+.pill:hover { background: var(--go); border-color: var(--go); }
+
+/* Screen 11, filings */
+.fl-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: center; }
+.opens { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 18px; }
+.opens .more { margin-top: 6px; }
+.route { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px; }
+.route-stop circle { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 2; }
+
+/* Screen 12, questions */
+.faq-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; }
+.faq-photo img { border-radius: var(--r); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.q { border-bottom: 1px solid var(--line); }
+.q summary { display: flex; justify-content: space-between; width: 100%; border: 0; padding: 18px 0; font-size: 18px; }
+.q p { padding: 0 0 18px; font-size: 16px; max-width: 60ch; }
+.faq .hook h2 { margin-bottom: 8px; }
+
+
+/* Narrower screens, home sections only */
+@media (max-width: 900px) {
+  .proof-words { grid-template-columns: 1fr; gap: 16px; justify-items: start; }
+  .proof-grid, .wk-grid, .why-grid, .fl-grid, .faq-grid { grid-template-columns: 1fr; gap: 32px; }
+  .cb-in { grid-template-columns: 1fr; gap: 28px; text-align: center; justify-items: center; }
+  .cb-frame::before { background: linear-gradient(180deg, rgba(20, 34, 52, 0.7) 0%, rgba(20, 34, 52, 0.45) 50%, rgba(20, 34, 52, 0.2) 100%); }
+  .cb-words h2 { max-width: none; }
+}
+@media (max-width: 600px) {
+  .depts .photo-card img { aspect-ratio: 1 / 1; }
+  .depts .card-words { padding: 12px 12px 14px; }
+  .depts .card-words h3 { font-size: 17px; }
+  .depts .card-words p { font-size: 14px; }
+  .depts .tag { font-size: 13px; }
+  .tl-wide { display: none !important; }
+  .tl-tall { display: block !important; max-width: 300px; margin: 0 auto; }
+  .cb-in { padding: 36px 20px 32px; }
+  .cb-words p { font-size: 17px; }
+  .cb-words .btn { width: 100%; }
+  .road-wide { display: none !important; }
+  .road-tall { display: block !important; max-width: 320px; margin: 0 auto; }
+}
+/* The lead campaign's space, screen 2 (Soji, November 25, 2026): peace of mind sold by the picture first, then The Audit.
+   Wider and taller than the old clock band, the dawn road drifting in very slowly, the words few and large. */
+.peace-space .wrap { max-width: 1440px; }
+.peace-space .cb-frame { min-height: min(86svh, 780px); border-radius: 28px; }
+.peace-space .cb-photo { object-position: 70% 78%; transform: scale(1.04); }
+@media (prefers-reduced-motion: no-preference) { .peace-space .cb-photo { animation: peace-drift 24s ease-out both; } }
+@keyframes peace-drift { from { transform: scale(1.12); } to { transform: scale(1.04); } }
+.peace-space .cb-frame::before { z-index: 1; background: linear-gradient(90deg, rgba(14, 22, 34, 0.82) 0%, rgba(14, 22, 34, 0.5) 44%, rgba(14, 22, 34, 0.06) 78%); }
+.peace-space .cb-in { z-index: 2; }
+.peace-space .cb-words .cb-peace { margin: -4px 0 18px; color: #F3E7C6; font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.01em; }
+.peace-space .cb-words h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 13ch; text-wrap: balance; }
+.peace-space .cb-words .cb-q { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+@media (max-width: 1000px) { .peace-space .cb-frame::before { background: linear-gradient(180deg, rgba(14, 22, 34, 0.78) 0%, rgba(14, 22, 34, 0.5) 55%, rgba(14, 22, 34, 0.2) 100%); } .peace-space .cb-frame { min-height: auto; } }
+@media (min-width: 1001px) {
+  /* the dawn and its truck stay clear in the upper half; the words and the clock sit low, on the dark field */
+  .peace-space .cb-frame { min-height: min(92svh, 860px); }
+  .peace-space .cb-in { align-self: end; align-items: end; padding-top: 0; }
+  .peace-space .cb-frame::before { background: linear-gradient(0deg, rgba(14, 22, 34, 0.88) 0%, rgba(14, 22, 34, 0.55) 34%, rgba(14, 22, 34, 0) 62%); }
+}
+
+/* Stage 3: the thin layer part on the home page (November 27, 2026). The fail line and the daily game tiles, one source
+   of the tiles' css in css/pages/how-it-works.css; the tap lines under the Drivers and Compliance pictures. */
+.fail-line { margin: 28px 0 0; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.how-game { margin-top: 24px; }
+.how-game .game-line { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; max-width: 22ch; }
+.how-taps { margin-top: 14px; }
+.tap-line { margin: 0; padding: 14px 16px; border-left: 4px solid var(--c-road); background: var(--ground-2); border-radius: 10px; color: var(--body); font-size: 16px; line-height: 1.55; }
+.tap-line[hidden] { display: none; }
+@media (max-width: 600px) {
+  .fail-line { font-size: 24px; }
+  .how-game .game-line { font-size: 21px; }
+}
+
+/* Step 1: the hero ends at the fold when the welcome back strip stands above it. */
+html[data-return] { --back: 64px; }
+@media (max-width: 600px) { html[data-return] { --back: 100px; } }
+html[data-return] .hero { height: calc(100svh - var(--bar) - var(--back, 0px)); }

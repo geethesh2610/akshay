@@ -1,0 +1,72 @@
+<!-- The shared header of look C: the skip link, the bar of four lines and one yellow button, and the phone menu.
+     Source of truth: partials/header.html. Do not edit it inside a page: edit this file and run
+     python3 -I 00_Knowledge/Growth/work/jobs/website_top10_Nov25/build/stamp_partials.py <look_c folder>, which writes it into
+     every page between the header markers and sets {{ROOT}} to the path back to the site root. js/site.js opens the three
+     panels and the phone menu and marks the page you are on.
+     The bar (Soji, November 25 and 26, 2026, items 22 and 25; the plan's top bar part, PLAN_core.md): the company's story in
+     four lines, in the order why, how, what, when, then the phone and The Audit as the only yellow button, which opens the
+     micro-site. Under Why we exist: the Why page and Proof. Under How it works: the How page, Greenlight with the weekly
+     check, Ways to work. Under What we do: the four departments, Driver lessons, and Set up and filings (set up
+     and filings), as his correction of November 25 named it. Contact sits with the phone in the phone menu and in the foot.
+     On a phone the Menu opens the same four, and the yellow button stays in view in the bar. -->
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="{{ROOT}}./" aria-label="Prime Trucking Compliance, home"><img src="{{ROOT}}logo/prime_primary.svg" alt="Prime Trucking Compliance" width="122" height="48"></a>
+    <nav class="menu" aria-label="Main menu">
+      <ul>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="why-panel">Why we exist<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel panel-two" id="why-panel" hidden>
+            <a href="{{ROOT}}why-we-exist/"><span class="p-name">Why we exist</span><span class="p-line">The belief behind our work</span></a>
+            <a href="{{ROOT}}proof/"><span class="p-name">Proof</span><span class="p-line">18 years in trucking</span></a>
+          </div>
+        </li>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="how-panel">How it works<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel" id="how-panel" hidden>
+            <a href="{{ROOT}}how-it-works/"><span class="p-name">How it works</span><span class="p-line">One thin layer across your papers</span></a>
+            <a href="{{ROOT}}greenlight/"><span class="p-name">Greenlight</span><span class="p-line">All your papers on one screen</span></a>
+            <a href="{{ROOT}}greenlight/#weekly"><span class="p-name">The weekly check</span><span class="p-line">One list for your office each week</span></a>
+            <a href="{{ROOT}}ways-to-work/"><span class="p-name">Ways to work</span><span class="p-line">A way for every fleet size</span></a>
+          </div>
+        </li>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="dept-panel">What we do<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel" id="dept-panel" hidden>
+            <a class="p-wide" href="{{ROOT}}services/"><span class="p-name">All our services</span><span class="p-line">The full list for your fleet size</span></a>
+            <a href="{{ROOT}}departments/"><span class="p-name">The four departments</span><span class="p-line">What The Audit asks in each</span></a>
+            <a href="{{ROOT}}driver-lessons/"><span class="p-name">Driver lessons</span><span class="p-line">One rule at a time, on the phone</span></a>
+            <a href="{{ROOT}}departments/company/"><span class="p-name">Company</span><span class="p-line">Your safety program and certificates</span></a>
+            <a href="{{ROOT}}departments/drivers/"><span class="p-name">Drivers</span><span class="p-line">A file for each driver</span></a>
+            <a href="{{ROOT}}departments/equipment/"><span class="p-name">Equipment</span><span class="p-line">Each unit and its inspections</span></a>
+            <a href="{{ROOT}}departments/compliance/"><span class="p-name">Compliance</span><span class="p-line">Tickets, reports and permits</span></a>
+            <a class="p-wide" href="{{ROOT}}set-up-and-filings/"><span class="p-name">Set up and filings</span><span class="p-line">Set up, filings and permits</span></a>
+          </div>
+        </li>
+        <li><a href="{{ROOT}}when-it-happens/">When it happens</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="open-menu" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <a class="call" href="tel:+17802091000" aria-label="Call 780-209-1000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="call-num">780-209-1000</span></a>
+    <a class="bar-go" href="{{ROOT}}audit/">The Audit</a>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Main menu, phone">
+    <details class="sheet-dept"><summary>Why we exist</summary>
+      <a href="{{ROOT}}why-we-exist/">Why we exist</a><a href="{{ROOT}}proof/">Proof</a>
+    </details>
+    <details class="sheet-dept"><summary>How it works</summary>
+      <a href="{{ROOT}}how-it-works/">How it works</a><a href="{{ROOT}}greenlight/">Greenlight</a><a href="{{ROOT}}greenlight/#weekly">The weekly check</a><a href="{{ROOT}}ways-to-work/">Ways to work</a>
+    </details>
+    <details class="sheet-dept"><summary>What we do</summary>
+      <a href="{{ROOT}}services/">All our services</a><a href="{{ROOT}}departments/">The four departments</a><a href="{{ROOT}}departments/company/">Company</a><a href="{{ROOT}}departments/drivers/">Drivers</a><a href="{{ROOT}}departments/equipment/">Equipment</a><a href="{{ROOT}}departments/compliance/">Compliance</a><a href="{{ROOT}}driver-lessons/">Driver lessons</a><a href="{{ROOT}}set-up-and-filings/">Set up and filings</a>
+    </details>
+    <a href="{{ROOT}}when-it-happens/">When it happens</a>
+  </nav>
+  <p class="sheet-reach"><a href="tel:+17802091000">Call 780-209-1000</a><a href="{{ROOT}}contact/">Contact</a></p>
+  <a class="btn btn-go" href="{{ROOT}}audit/">Start The Audit</a>
+</div>

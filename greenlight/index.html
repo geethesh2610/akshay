@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Step 1: the fleet size and the welcome back are set before the first paint. On a main site page this reads only the kept fleet size; on The Audit, the size kept beside the result. */(function(d,area,st,home){d.setAttribute("data-js","");d.setAttribute("data-area",area);if(st)d.setAttribute("data-station-page",st);var ids=["5-15","15-up","1-4"],f=null,frag=false;try{var h=location.hash;if(/(^#|&)(fleet|station)=/.test(h)){frag=true;var m=/(?:^#|&)fleet=([^&]+)/.exec(h);if(m){var v=decodeURIComponent(m[1]);if(ids.indexOf(v)>=0)f=v;else if(/^\d+$/.test(v)){var n=+v;f=n<1?null:n<=4?"1-4":n<=14?"5-15":"15-up"}}}var o=JSON.parse(localStorage.getItem("prime.memory.v1")||"null")||{};if(!f){if(area==="audit"&&o.result&&ids.indexOf(o.result.fleet)>=0)f=o.result.fleet;else if(o.fleet&&(o.fleet.by==="site"||o.fleet.by==="link")&&ids.indexOf(o.fleet.id)>=0)f=o.fleet.id}if(home&&!frag&&o.fleet&&o.fleet.by==="site"&&ids.indexOf(o.fleet.id)>=0)d.setAttribute("data-return","")}catch(e){}if(f)d.setAttribute("data-fleet",f)})(document.documentElement,"site","gap",0)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="robots" content="noindex, nofollow">
+<title>Prime Greenlight: all your papers on one screen | Prime Trucking Compliance</title>
+<meta name="description" content="Greenlight shows every paper of your company, your drivers and your units, with its date. Your office keeps the papers. We check them every week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="preload" as="image" href="../photos/gl_phone_desk_1600.webp">
+<link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/fleet.css">
+<script src="../js/fleet_sizes.js"></script>
+<script src="../js/memory.js"></script>
+<script src="../js/fleet.js"></script>
+<link rel="stylesheet" href="../css/say_yes.css">
+<script src="../js/say_yes.js" defer></script>
+</head>
+<body>
+<!-- header:start -->
+<!-- The shared header of look C: the skip link, the bar of four lines and one yellow button, and the phone menu.
+     Source of truth: partials/header.html. Do not edit it inside a page: edit this file and run
+     python3 -I 00_Knowledge/Growth/work/jobs/website_top10_Nov25/build/stamp_partials.py <look_c folder>, which writes it into
+     every page between the header markers and sets ../ to the path back to the site root. js/site.js opens the three
+     panels and the phone menu and marks the page you are on.
+     The bar (Soji, November 25 and 26, 2026, items 22 and 25; the plan's top bar part, PLAN_core.md): the company's story in
+     four lines, in the order why, how, what, when, then the phone and The Audit as the only yellow button, which opens the
+     micro-site. Under Why we exist: the Why page and Proof. Under How it works: the How page, Greenlight with the weekly
+     check, Ways to work. Under What we do: the four departments, Driver lessons, and Set up and filings (set up
+     and filings), as his correction of November 25 named it. Contact sits with the phone in the phone menu and in the foot.
+     On a phone the Menu opens the same four, and the yellow button stays in view in the bar. -->
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href=".././" aria-label="Prime Trucking Compliance, home"><img src="../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="122" height="48"></a>
+    <nav class="menu" aria-label="Main menu">
+      <ul>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="why-panel">Why we exist<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel panel-two" id="why-panel" hidden>
+            <a href="../why-we-exist/"><span class="p-name">Why we exist</span><span class="p-line">The belief behind our work</span></a>
+            <a href="../proof/"><span class="p-name">Proof</span><span class="p-line">18 years in trucking</span></a>
+          </div>
+        </li>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="how-panel">How it works<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel" id="how-panel" hidden>
+            <a href="../how-it-works/"><span class="p-name">How it works</span><span class="p-line">One thin layer across your papers</span></a>
+            <a href="../greenlight/"><span class="p-name">Greenlight</span><span class="p-line">All your papers on one screen</span></a>
+            <a href="../greenlight/#weekly"><span class="p-name">The weekly check</span><span class="p-line">One list for your office each week</span></a>
+            <a href="../ways-to-work/"><span class="p-name">Ways to work</span><span class="p-line">A way for every fleet size</span></a>
+          </div>
+        </li>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="dept-panel">What we do<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel" id="dept-panel" hidden>
+            <a class="p-wide" href="../services/"><span class="p-name">All our services</span><span class="p-line">The full list for your fleet size</span></a>
+            <a href="../departments/"><span class="p-name">The four departments</span><span class="p-line">What The Audit asks in each</span></a>
+            <a href="../driver-lessons/"><span class="p-name">Driver lessons</span><span class="p-line">One rule at a time, on the phone</span></a>
+            <a href="../departments/company/"><span class="p-name">Company</span><span class="p-line">Your safety program and certificates</span></a>
+            <a href="../departments/drivers/"><span class="p-name">Drivers</span><span class="p-line">A file for each driver</span></a>
+            <a href="../departments/equipment/"><span class="p-name">Equipment</span><span class="p-line">Each unit and its inspections</span></a>
+            <a href="../departments/compliance/"><span class="p-name">Compliance</span><span class="p-line">Tickets, reports and permits</span></a>
+            <a class="p-wide" href="../set-up-and-filings/"><span class="p-name">Set up and filings</span><span class="p-line">Set up, filings and permits</span></a>
+          </div>
+        </li>
+        <li><a href="../when-it-happens/">When it happens</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="open-menu" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <a class="call" href="tel:+17802091000" aria-label="Call 780-209-1000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="call-num">780-209-1000</span></a>
+    <a class="bar-go" href="../audit/">The Audit</a>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Main menu, phone">
+    <details class="sheet-dept"><summary>Why we exist</summary>
+      <a href="../why-we-exist/">Why we exist</a><a href="../proof/">Proof</a>
+    </details>
+    <details class="sheet-dept"><summary>How it works</summary>
+      <a href="../how-it-works/">How it works</a><a href="../greenlight/">Greenlight</a><a href="../greenlight/#weekly">The weekly check</a><a href="../ways-to-work/">Ways to work</a>
+    </details>
+    <details class="sheet-dept"><summary>What we do</summary>
+      <a href="../services/">All our services</a><a href="../departments/">The four departments</a><a href="../departments/company/">Company</a><a href="../departments/drivers/">Drivers</a><a href="../departments/equipment/">Equipment</a><a href="../departments/compliance/">Compliance</a><a href="../driver-lessons/">Driver lessons</a><a href="../set-up-and-filings/">Set up and filings</a>
+    </details>
+    <a href="../when-it-happens/">When it happens</a>
+  </nav>
+  <p class="sheet-reach"><a href="tel:+17802091000">Call 780-209-1000</a><a href="../contact/">Contact</a></p>
+  <a class="btn btn-go" href="../audit/">Start The Audit</a>
+</div>
+<!-- header:end -->
+
+<main id="main">
+
+<!-- Screen 1. The first screen: one framed photograph, the short hook and the one button. -->
+<section class="hero hero--inner" aria-label="Greenlight">
+  <figure class="hero-frame">
+    <img style="object-position: 50% 50%" src="../photos/gl_phone_desk_1600.webp" srcset="../photos/gl_phone_desk_800.webp 800w, ../photos/gl_phone_desk_1600.webp 1600w" sizes="100vw" alt="A phone, a pen and a folder on an office desk, with white trucks parked outside the window." width="1600" height="1067" fetchpriority="high">
+  </figure>
+  <div class="hero-words">
+    <h1><span>All your papers.</span> <span>On one screen.</span></h1>
+    <a class="btn btn-go" href="../audit/">Start The Audit</a>
+  </div>
+</section>
+
+<!-- Screen 2. Each paper shows its date: the three marks drawn large. -->
+<section class="band" aria-labelledby="marks-h">
+  <div class="wrap split">
+    <div class="hook">
+      <h2 id="marks-h">Each paper shows its date.</h2>
+      <p>You see what is in date and what comes soon. You see what is missing.</p>
+      <details class="more"><summary>What Greenlight shows</summary>
+        <p>Greenlight shows every paper of your company, your drivers and your units. Each paper shows the date it expires.</p>
+        <p>A paper that is in date is marked In date. A date that comes soon is marked Comes soon, before it arrives. A missing paper is marked Missing.</p>
+      </details>
+    </div>
+    <figure class="drawing marks-card" aria-label="The three marks: In date, Comes soon and Missing.">
+      <ul class="marks" aria-label="The three marks of Greenlight">
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="m-ok" cx="50" cy="50" r="44"/><path class="m-ok-ink" d="M31 51 l13 13 l26 -28" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>In date</b></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="m-soon" cx="50" cy="50" r="44"/><circle class="m-soon-ink" cx="50" cy="50" r="22" fill="none" stroke-width="5"/><path class="m-soon-ink" d="M50 37 V51 L59 57" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Comes soon</b></li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="m-miss" cx="50" cy="50" r="42" stroke-width="3"/><path class="m-miss-ink" d="M33 50 H67" stroke-width="5" stroke-linecap="round"/></svg><b>Missing</b></li>
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<!-- Screen 3. The screen your office opens: the Greenlight window over a photograph, four tabs that switch with no script. -->
+<section class="band" aria-labelledby="sample-h">
+  <div class="wrap">
+    <div class="hook narrow">
+      <h2 id="sample-h">The screen your office opens.</h2>
+      <p>On any phone or computer. This sample uses made up names and dates.</p>
+    </div>
+    <div class="gl-stage gl-stage--wide">
+      <img class="gl-photo" src="../photos/hero_ridge_road_1600.webp" srcset="../photos/hero_ridge_road_800.webp 800w, ../photos/hero_ridge_road_1600.webp 1600w" sizes="(min-width: 1200px) 1200px, 100vw" alt="A two lane highway runs past a tall rock ridge at sunrise, with a pale pink sky and a thin trail of headlights along the road." width="1600" height="1067" loading="lazy" decoding="async">
+      <div class="gl-window gl-tour">
+        <input type="radio" name="dep" id="dep-company" checked>
+        <input type="radio" name="dep" id="dep-drivers">
+        <input type="radio" name="dep" id="dep-equipment">
+        <input type="radio" name="dep" id="dep-compliance">
+        <div class="gl-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="gl-name">Greenlight</span><span class="gl-note">Sample, made up</span></div>
+        <ul class="gl-tabs" aria-label="Departments"><li><label for="dep-company">Company</label></li><li><label for="dep-drivers">Drivers</label></li><li><label for="dep-equipment">Equipment</label></li><li><label for="dep-compliance">Compliance</label></li></ul>
+        <div class="gl-panes">
+          <ul class="gl-rows pane-company" aria-label="Company, sample">
+            <li class="row ok"><span class="doc">Safety Fitness Certificate</span><span class="date">Until Aug 30, 2027</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Carrier profile</span><span class="date">Pulled Nov 20, 2026</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Safety program</span><span class="date">Checked Oct 2, 2026</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Maintenance program</span><span class="date">Checked Sep 18, 2026</span><span class="state">In date</span></li>
+            <li class="row miss"><span class="doc">WCB clearance letter</span><span class="date">Not on file</span><span class="state">Missing</span></li>
+          </ul>
+          <ul class="gl-rows pane-drivers" aria-label="Drivers, sample">
+            <li class="row ok"><span class="doc">Driver 1, licence</span><span class="date">Until May 3, 2028</span><span class="state">In date</span></li>
+            <li class="row soon"><span class="doc">Driver 4, licence</span><span class="date">Until Dec 20, 2026</span><span class="state">Comes soon</span></li>
+            <li class="row ok"><span class="doc">Driver 2, abstract</span><span class="date">Pulled Nov 2, 2026</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Driver 2, hours of service lesson</span><span class="date">Done Oct 28, 2026</span><span class="state">In date</span></li>
+            <li class="row miss"><span class="doc">Driver 3, road test</span><span class="date">Not on file</span><span class="state">Missing</span></li>
+          </ul>
+          <ul class="gl-rows pane-equipment" aria-label="Equipment, sample">
+            <li class="row ok"><span class="doc">Unit 12, annual inspection</span><span class="date">Until Jul 9, 2027</span><span class="state">In date</span></li>
+            <li class="row soon"><span class="doc">Unit 7, registration</span><span class="date">Until Dec 31, 2026</span><span class="state">Comes soon</span></li>
+            <li class="row ok"><span class="doc">Unit 3, work order</span><span class="date">Added Nov 14, 2026</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Trailer 4, annual inspection</span><span class="date">Until Apr 2, 2027</span><span class="state">In date</span></li>
+            <li class="row miss"><span class="doc">Trailer 9, annual inspection</span><span class="date">Not on file</span><span class="state">Missing</span></li>
+          </ul>
+          <ul class="gl-rows pane-compliance" aria-label="Compliance, sample">
+            <li class="row soon"><span class="doc">Fuel tax licence (IFTA)</span><span class="date">Until Dec 31, 2026</span><span class="state">Comes soon</span></li>
+            <li class="row ok"><span class="doc">Prorate cab card (IRP)</span><span class="date">Until Mar 31, 2027</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Oversize permit, Texas</span><span class="date">Until Jan 15, 2027</span><span class="state">In date</span></li>
+            <li class="row ok"><span class="doc">Roadside report, Nov 6</span><span class="date">Kept with permits</span><span class="state">In date</span></li>
+            <li class="row miss"><span class="doc">Roadside report, Nov 18</span><span class="date">Not sent yet</span><span class="state">Missing</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 4. The weekly check: one week drawn as a line, and the one list your office gets. -->
+<section class="band" id="weekly" aria-labelledby="weekly-h">
+  <div class="wrap split flip">
+    <div class="hook">
+      <h2 id="weekly-h">Your office keeps the papers. We check them every week.</h2>
+      <p>Your office gets one list. It says what to do first.</p>
+      <details class="more"><summary>How the weekly check works</summary>
+        <p>After set up, the work is small and regular. Your office person adds each new paper with a phone photo, or sends it on WhatsApp.</p>
+        <p>Every week our back office account executive checks your papers against the rules. Your office gets one list: what is missing, what expires next, and what to do first. You see the same list in Greenlight.</p>
+        <p>Every way to work with us includes Greenlight, at no extra charge.</p>
+      </details>
+    </div>
+    <div class="week">
+      <figure class="drawing week-draw" aria-label="One week: your office adds papers on any day with a phone photo, and we check them once a week.">
+        <svg viewBox="0 0 520 140" aria-hidden="true">
+            <path class="d-line" d="M20 96 H500"/>
+            <circle class="d-node" cx="40" cy="96" r="7"/><circle class="d-node" cx="112" cy="96" r="7"/><circle class="d-node" cx="184" cy="96" r="7"/><circle class="d-node" cx="256" cy="96" r="7"/><circle class="d-node" cx="328" cy="96" r="7"/><circle class="d-node" cx="400" cy="96" r="7"/><circle class="d-node" cx="472" cy="96" r="7"/>
+            <g transform="translate(40 40)"><path d="M-11 -18 h22 a4 4 0 0 1 4 4 v28 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 v-28 a4 4 0 0 1 4 -4 z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="0" cy="10" r="2.2" fill="currentColor"/></g><g transform="translate(184 40)"><path d="M-11 -18 h22 a4 4 0 0 1 4 4 v28 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 v-28 a4 4 0 0 1 4 -4 z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="0" cy="10" r="2.2" fill="currentColor"/></g><g transform="translate(256 40)"><path d="M-11 -18 h22 a4 4 0 0 1 4 4 v28 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 v-28 a4 4 0 0 1 4 -4 z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="0" cy="10" r="2.2" fill="currentColor"/></g><g transform="translate(400 40)"><path d="M-11 -18 h22 a4 4 0 0 1 4 4 v28 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4 v-28 a4 4 0 0 1 4 -4 z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="0" cy="10" r="2.2" fill="currentColor"/></g>
+            <path class="d-route" d="M40 62 V86 M184 62 V86 M256 62 V86 M400 62 V86"/>
+            <circle class="d-node d-node--on" cx="328" cy="96" r="24"/>
+            <path class="d-stroke-sage" d="M317 97 l8 8 l15 -17" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        <figcaption class="week-legend"><span>Any day, a phone photo</span><span>Each week, our check</span></figcaption>
+      </figure>
+      <div class="card list-card">
+        <span class="tag">Sample, made up</span>
+        <h3>This week's list</h3>
+        <ol>
+          <li>Send the WCB clearance letter.</li>
+            <li>Renew Driver 4's licence before Dec 20.</li>
+            <li>Add Trailer 9's annual inspection.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 5. The four departments, each leads to its own page. -->
+<section class="band" aria-labelledby="deps-h">
+  <div class="wrap">
+    <div class="hook narrow">
+      <h2 id="deps-h">Four departments, one screen.</h2>
+      <p>Tap one to see what your office does and what we check.</p>
+    </div>
+    <div class="cards four dep-four">
+      <a class="card photo-card" href="../departments/company/"><img src="../photos/dep_company_binders_1600.webp" srcset="../photos/dep_company_binders_800.webp 800w, ../photos/dep_company_binders_1600.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="A stack of white binders full of papers." width="1600" height="1067" loading="lazy" decoding="async"><div class="card-words"><h3>Company</h3></div></a>
+      <a class="card photo-card" href="../departments/drivers/"><img src="../photos/road_gravel_1600.webp" srcset="../photos/road_gravel_800.webp 800w, ../photos/road_gravel_1600.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="A white truck drives toward the camera on a gravel road through autumn forest." width="1600" height="1067" loading="lazy" decoding="async"><div class="card-words"><h3>Drivers</h3></div></a>
+      <a class="card photo-card" href="../departments/equipment/"><img src="../photos/truck_tank_1600.webp" srcset="../photos/truck_tank_800.webp 800w, ../photos/truck_tank_1600.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="A red truck with two tank trailers stands on a gravel road between yellow autumn trees." width="1600" height="904" loading="lazy" decoding="async"><div class="card-words"><h3>Equipment</h3></div></a>
+      <a class="card photo-card" href="../departments/compliance/"><img src="../photos/truck_open_road_1600.webp" srcset="../photos/truck_open_road_800.webp 800w, ../photos/truck_open_road_1600.webp 1600w" sizes="(min-width: 900px) 25vw, 50vw" alt="A blue truck and trailer stand on an open highway across dry plains under big clouds." width="1600" height="1067" loading="lazy" decoding="async"><div class="card-words"><h3>Compliance</h3></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- The close: the same last card on every page, the highway of the first screen of the home page. -->
+<section class="close" aria-labelledby="close-h">
+  <figure class="close-frame">
+    <img src="../photos/hero_highway_1600.webp" srcset="../photos/hero_highway_800.webp 800w, ../photos/hero_highway_1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+  </figure>
+  <div class="close-words">
+    <h2 id="close-h">See where your papers stand.</h2>
+    <p>The Audit has eight questions. It is free and takes about a minute.</p>
+    <div class="btns"><a class="btn btn-go" href="../audit/">Start The Audit</a></div>
+    <p class="close-or">Or call or WhatsApp <a href="tel:+17802091000">780-209-1000</a>.</p>
+  </div>
+</section>
+
+<!-- sayyes:start end -->
+<section class="sy sy-endsec" data-place="end" aria-label="Talk to our team"><div class="sy-end"><div class="sy-end-row"><div class="sy-end-icons"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg></span></div><div class="sy-end-words"><b>Talk to our team.</b><span>Call or send a voice note. You choose how.</span></div><button type="button" class="sy-btn sy-open" aria-expanded="false" aria-controls="syEndBody">Choose how we reach you</button></div><div class="sy-end-body" id="syEndBody" hidden><div class="sy-card"><div class="sy-state"><p class="sy-line" aria-live="polite">Tick the box to open the two ways.</p><p class="sy-rec">Nothing reaches us unless you send it yourself.</p><noscript><p class="sy-rec">To reach us now, call 780-209-1000.</p></noscript></div><div class="sy-live"><a class="sy-way" data-way="whatsapp" aria-disabled="true" target="_blank" rel="noopener"><span class="sy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></span><b>Send a voice note on WhatsApp</b><span class="sy-num">780-209-1000</span><span class="sy-sub">WhatsApp opens. You press send.</span><span class="sy-sr">Opens after you tick the box.</span><svg class="sy-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></a><a class="sy-way" data-way="call" aria-disabled="true"><span class="sy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg></span><b>Call us now</b><span class="sy-num">780-209-1000</span><span class="sy-sub">Someone from our team answers.</span><span class="sy-sr">Opens after you tick the box.</span><svg class="sy-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></a><div class="sy-confirm" hidden><p>On the call, our team reads you these words. Then please send them to us in writing.</p><a class="sy-btn" data-way="confirm" target="_blank" rel="noopener">Send my yes on WhatsApp</a><p class="sy-nomail">No WhatsApp? Reply to the mail our team sends you.</p></div></div><div class="sy-ask"><label class="sy-tick"><input type="checkbox" id="syTick" class="sy-input" autocomplete="off"><span class="sy-box" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span class="sy-words" id="syWords" data-words-version="v1">Yes, Prime Trucking Compliance Ltd may contact me about my result and about meeting its team. It may call me, send me a WhatsApp or text message, send me an email, and make an automated call that says it is automated. I can say STOP at any time, in any of these ways, and it ends. I can see my result without ticking this box.</span></label><p class="sy-firm">Prime Trucking Compliance Ltd, <span class="sy-nb">201 - 9258</span> 34A Ave NW, Edmonton AB T6E 5P4, <span class="sy-nb">+1 780-209-1000</span>, <span class="sy-nb">theprimecompliance.com/contact-us</span>.</p><span class="sy-pill">Draft for the lawyer</span><details class="sy-more" id="syMore"><summary>Read how we use your number.</summary><div><p>We keep your phone number, your messages and the words you agreed to, with the time.</p><p>We use them only to answer you and to book a meeting with our team.</p><p>Our team in Edmonton reads them. Our office keeps them in its contact log.</p><p>A voice note goes to our office phone. A person of our team listens to it.</p><p>Say STOP and we stop every call and message. We keep a note of your stop. We do not contact you again unless you tick this box again.</p><p><a href="../privacy/">Read our full privacy page.</a></p></div></details></div><div class="sy-soon"><div class="sy-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg><b>Leave one number</b><span>Coming soon, not working yet</span></div><div class="sy-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg><b>Speak here</b><span>Coming soon, not working yet</span></div></div></div></div></div></section><script>/* if js/say_yes.js has not run 3 seconds after a tick */document.addEventListener("change",function(e){if(e.target&&e.target.id==="syTick"&&!window.SayYes)setTimeout(function(){if(!window.SayYes){var l=document.querySelector(".sy-line");if(l)l.textContent="The page is still loading. Tick the box again in a moment."}},3000)})</script>
+<!-- sayyes:end -->
+
+</main>
+
+<!-- footer:start -->
+<!-- The shared footer of look C (stage 3, November 27, 2026): the small entry to The Audit, the footer menu with the
+     Credits link, then, last, the Prime logo and the company line. Source of truth: partials/footer.html, written into
+     every page by tools/stamp_partials.py between the footer markers. The photo credits now live on the Credits page. -->
+<footer class="foot">
+  <!-- The small entry to The Audit (the campaign brief, point 1): the clock, the question and one button, all to the campaign
+       landing at its top. The same for every visitor: a result shows only inside the micro-site, audit/. -->
+  <div class="wrap foot-audit">
+    <img class="fa-photo" src="../audit/img/hero_rockies_highway_800.webp" srcset="../audit/img/hero_rockies_highway_800.webp 800w, ../audit/img/hero_rockies_highway_1600.webp 1600w" sizes="(min-width: 1264px) 1200px, 100vw" alt="" width="800" height="531" loading="eager" fetchpriority="low" decoding="async">
+    <a class="fa-clock" href="../audit/" tabindex="-1" aria-hidden="true"><img src="../audit/fx/clock.svg" width="88" height="88" alt=""></a>
+    <p class="fa-words"><a class="fa-q" href="../audit/">Are you audit ready?</a> <span class="fa-sub">8 questions. Under 1 minute.</span></p>
+    <a class="btn btn-go fa-btn" href="../audit/">Start The Audit</a>
+  </div>
+  <div class="wrap foot-menu-row">
+    <nav class="foot-menu" aria-label="Footer menu">
+      <a href="../audit/">The Audit</a><a href="../greenlight/">Greenlight</a><a href="../departments/">Departments</a><a href="../when-it-happens/">When it happens</a><a href="../driver-lessons/">Driver lessons</a><a href="../set-up-and-filings/">Set up and filings</a><a href="../ways-to-work/">Ways to work</a><a href="../services/">All our services</a><a href="../proof/">Proof</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a>
+    </nav>
+  </div>
+  <div class="wrap foot-id-row">
+    <div class="foot-id">
+      <img src="../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="132" height="52">
+      <address>
+        Prime Trucking Compliance Ltd<br>
+        201 - 9258 34A Ave NW, Edmonton AB T6E 5P4<br>
+        <a href="tel:+17802091000">+1 780-209-1000</a><br>
+        <a href="https://theprimecompliance.com/contact-us">theprimecompliance.com/contact-us</a>
+      </address>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

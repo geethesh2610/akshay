@@ -1,0 +1,29 @@
+/* how-it-works.css : the parts of the page How it works (the whole site build, November 26, 2026). What it does: dresses
+   the two drawings copied from The Audit's landing (a folder with an expired paper, three silos) in look C's light dress,
+   the still line on its photograph and the three places of the daily game. Only site tokens and css/colours.css names.
+   What reads it: how-it-works/index.html only. */
+.hw-art { margin: 0; }
+.hw-art svg { display: block; width: 100%; height: auto; }
+.hw-box { fill: var(--card); stroke: var(--c-ink); stroke-opacity: 0.25; stroke-width: 2; }
+.hw-tab { fill: none; stroke: var(--c-ink); stroke-opacity: 0.25; stroke-width: 2; }
+.hw-paper rect { fill: var(--card); stroke: var(--c-ink); stroke-width: 2; }
+.hw-paper path { stroke: var(--c-ink); stroke-opacity: 0.5; stroke-width: 2.5; stroke-linecap: round; }
+.hw-tag rect { fill: var(--c-ink); }
+.hw-tag text { fill: var(--c-white); font: 600 18px var(--font); text-anchor: middle; }
+.hw-name { fill: var(--c-ink); font: 700 20px var(--font); text-anchor: middle; }
+.hw-s { fill: var(--ground-2); stroke: var(--c-ink); stroke-opacity: 0.3; stroke-width: 2; }
+.hw-beat .hook h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; }
+.hw-still .wrap { position: relative; }
+.hw-road { margin: 0; border-radius: var(--r); overflow: hidden; }
+.hw-road img { display: block; width: 100%; height: clamp(320px, 52vh, 520px); object-fit: cover; }
+.hw-line { position: absolute; left: 50%; bottom: clamp(24px, 6vh, 56px); transform: translateX(-50%); width: calc(100% - 64px); margin: 0; text-align: center; color: var(--c-white); font-size: clamp(30px, 4.4vw, 60px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; text-shadow: 0 2px 18px rgba(13, 13, 17, 0.55); }
+.hw-fail .fail-line { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.hw-tiles { list-style: none; margin: 28px auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
+.hw-tiles li { display: grid; justify-items: center; gap: 12px; padding: 28px 12px; border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
+.hw-tiles svg { width: 72px; height: 72px; fill: none; stroke: var(--c-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hw-tiles b { font-size: 19px; color: var(--c-ink); }
+.hw-links { justify-content: center; }
+@media (max-width: 600px) {
+  .hw-tiles { gap: 10px; } .hw-tiles li { padding: 18px 6px; } .hw-tiles svg { width: 52px; height: 52px; }
+  .hw-line { width: calc(100% - 32px); }
+}

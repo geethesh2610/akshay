@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Step 1: the fleet size and the welcome back are set before the first paint. On a main site page this reads only the kept fleet size; on The Audit, the size kept beside the result. */(function(d,area,st,home){d.setAttribute("data-js","");d.setAttribute("data-area",area);if(st)d.setAttribute("data-station-page",st);var ids=["5-15","15-up","1-4"],f=null,frag=false;try{var h=location.hash;if(/(^#|&)(fleet|station)=/.test(h)){frag=true;var m=/(?:^#|&)fleet=([^&]+)/.exec(h);if(m){var v=decodeURIComponent(m[1]);if(ids.indexOf(v)>=0)f=v;else if(/^\d+$/.test(v)){var n=+v;f=n<1?null:n<=4?"1-4":n<=14?"5-15":"15-up"}}}var o=JSON.parse(localStorage.getItem("prime.memory.v1")||"null")||{};if(!f){if(area==="audit"&&o.result&&ids.indexOf(o.result.fleet)>=0)f=o.result.fleet;else if(o.fleet&&(o.fleet.by==="site"||o.fleet.by==="link")&&ids.indexOf(o.fleet.id)>=0)f=o.fleet.id}if(home&&!frag&&o.fleet&&o.fleet.by==="site"&&ids.indexOf(o.fleet.id)>=0)d.setAttribute("data-return","")}catch(e){}if(f)d.setAttribute("data-fleet",f)})(document.documentElement,"site","gap",0)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="robots" content="noindex, nofollow">
+<title>Ways to work: Prime Trucking Compliance</title>
+<meta name="description" content="Basic is for a fleet size of 5 to 15. Standard is for 15 and above. Transformation Advisory is for any size that wants to grow. One small door is for 1 to 4. Start with The Audit, free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/pages/ways-proof-contact.css">
+<link rel="stylesheet" href="../css/three.css">
+<link rel="preload" as="image" href="../photos/ways_fleet_1600.webp">
+<link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/fleet.css">
+<script src="../js/fleet_sizes.js"></script>
+<script src="../js/memory.js"></script>
+<script src="../js/fleet.js"></script>
+<link rel="stylesheet" href="../css/say_yes.css">
+<script src="../js/say_yes.js" defer></script>
+</head>
+<body>
+<!-- header:start -->
+<!-- The shared header of look C: the skip link, the bar of four lines and one yellow button, and the phone menu.
+     Source of truth: partials/header.html. Do not edit it inside a page: edit this file and run
+     python3 -I 00_Knowledge/Growth/work/jobs/website_top10_Nov25/build/stamp_partials.py <look_c folder>, which writes it into
+     every page between the header markers and sets ../ to the path back to the site root. js/site.js opens the three
+     panels and the phone menu and marks the page you are on.
+     The bar (Soji, November 25 and 26, 2026, items 22 and 25; the plan's top bar part, PLAN_core.md): the company's story in
+     four lines, in the order why, how, what, when, then the phone and The Audit as the only yellow button, which opens the
+     micro-site. Under Why we exist: the Why page and Proof. Under How it works: the How page, Greenlight with the weekly
+     check, Ways to work. Under What we do: the four departments, Driver lessons, and Set up and filings (set up
+     and filings), as his correction of November 25 named it. Contact sits with the phone in the phone menu and in the foot.
+     On a phone the Menu opens the same four, and the yellow button stays in view in the bar. -->
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href=".././" aria-label="Prime Trucking Compliance, home"><img src="../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="122" height="48"></a>
+    <nav class="menu" aria-label="Main menu">
+      <ul>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="why-panel">Why we exist<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel panel-two" id="why-panel" hidden>
+            <a href="../why-we-exist/"><span class="p-name">Why we exist</span><span class="p-line">The belief behind our work</span></a>
+            <a href="../proof/"><span class="p-name">Proof</span><span class="p-line">18 years in trucking</span></a>
+          </div>
+        </li>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="how-panel">How it works<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel" id="how-panel" hidden>
+            <a href="../how-it-works/"><span class="p-name">How it works</span><span class="p-line">One thin layer across your papers</span></a>
+            <a href="../greenlight/"><span class="p-name">Greenlight</span><span class="p-line">All your papers on one screen</span></a>
+            <a href="../greenlight/#weekly"><span class="p-name">The weekly check</span><span class="p-line">One list for your office each week</span></a>
+            <a href="../ways-to-work/"><span class="p-name">Ways to work</span><span class="p-line">A way for every fleet size</span></a>
+          </div>
+        </li>
+        <li class="has-panel">
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="dept-panel">What we do<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="panel" id="dept-panel" hidden>
+            <a class="p-wide" href="../services/"><span class="p-name">All our services</span><span class="p-line">The full list for your fleet size</span></a>
+            <a href="../departments/"><span class="p-name">The four departments</span><span class="p-line">What The Audit asks in each</span></a>
+            <a href="../driver-lessons/"><span class="p-name">Driver lessons</span><span class="p-line">One rule at a time, on the phone</span></a>
+            <a href="../departments/company/"><span class="p-name">Company</span><span class="p-line">Your safety program and certificates</span></a>
+            <a href="../departments/drivers/"><span class="p-name">Drivers</span><span class="p-line">A file for each driver</span></a>
+            <a href="../departments/equipment/"><span class="p-name">Equipment</span><span class="p-line">Each unit and its inspections</span></a>
+            <a href="../departments/compliance/"><span class="p-name">Compliance</span><span class="p-line">Tickets, reports and permits</span></a>
+            <a class="p-wide" href="../set-up-and-filings/"><span class="p-name">Set up and filings</span><span class="p-line">Set up, filings and permits</span></a>
+          </div>
+        </li>
+        <li><a href="../when-it-happens/">When it happens</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="open-menu" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <a class="call" href="tel:+17802091000" aria-label="Call 780-209-1000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="call-num">780-209-1000</span></a>
+    <a class="bar-go" href="../audit/">The Audit</a>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Main menu, phone">
+    <details class="sheet-dept"><summary>Why we exist</summary>
+      <a href="../why-we-exist/">Why we exist</a><a href="../proof/">Proof</a>
+    </details>
+    <details class="sheet-dept"><summary>How it works</summary>
+      <a href="../how-it-works/">How it works</a><a href="../greenlight/">Greenlight</a><a href="../greenlight/#weekly">The weekly check</a><a href="../ways-to-work/">Ways to work</a>
+    </details>
+    <details class="sheet-dept"><summary>What we do</summary>
+      <a href="../services/">All our services</a><a href="../departments/">The four departments</a><a href="../departments/company/">Company</a><a href="../departments/drivers/">Drivers</a><a href="../departments/equipment/">Equipment</a><a href="../departments/compliance/">Compliance</a><a href="../driver-lessons/">Driver lessons</a><a href="../set-up-and-filings/">Set up and filings</a>
+    </details>
+    <a href="../when-it-happens/">When it happens</a>
+  </nav>
+  <p class="sheet-reach"><a href="tel:+17802091000">Call 780-209-1000</a><a href="../contact/">Contact</a></p>
+  <a class="btn btn-go" href="../audit/">Start The Audit</a>
+</div>
+<!-- header:end -->
+
+<main id="main">
+
+<!-- Screen 1. The first screen: one framed photograph, the short hook and the one button. -->
+<section class="hero hero--inner" aria-label="Ways to work">
+  <figure class="hero-frame">
+    <img style="object-position: 50% 55%" src="../photos/ways_fleet_1600.webp" srcset="../photos/ways_fleet_800.webp 800w, ../photos/ways_fleet_1600.webp 1600w" sizes="100vw" alt="A row of white trucks stands in the sun at a quiet prairie lot." width="1600" height="1067" fetchpriority="high">
+  </figure>
+  <div class="hero-words">
+    <h1><span>A way to work</span><span>for every fleet.</span></h1>
+    <a class="btn btn-go" href="../audit/">Start The Audit</a>
+  </div>
+</section>
+
+<!-- The one line that names the three, stamped from partials/three.html by tools/stamp_turn.py. -->
+<!-- three-line:start -->
+<a class="three-line" href="../#the-three"><p class="label"><span class="l" style="--j:0">Compliance &amp; Safety</span><span class="dot" aria-hidden="true">·</span><span class="l" style="--j:1">Intelligence + AI</span><span class="dot" aria-hidden="true">·</span><span class="l" style="--j:2">Experts</span></p></a>
+<!-- three-line:end -->
+
+<!-- Screen 2. The fleet sizes as one road; each stop leads to its way or its door. -->
+<section class="band" aria-labelledby="sizes-h">
+  <div class="wrap">
+    <div class="hook narrow">
+      <h2 id="sizes-h">Find your fleet size.</h2>
+      <p>In every way, your office keeps the papers. Our back office checks them every week and stands behind them.</p>
+    </div>
+    <div class="fleet-block" data-ctx="site" data-station="gap" data-way="link">
+      <fieldset class="fleet-pick"><legend>How many units do you run?</legend><script>FleetPick.build(document.currentScript)</script></fieldset>
+      <p class="fp-way" aria-live="polite"></p>
+      <p class="fp-privacy"><span class="fp-on">We keep your choice on this device only. <a href="../privacy/">What we keep</a></span><span class="fp-off">This browser keeps nothing, so your choice holds on this page only.</span></p>
+      <div class="fp-forget"><div><button type="button" class="text-btn" data-forget>Forget what this site remembers</button></div></div>
+    </div>
+    <figure class="drawing fleet-road" aria-label="Fleet sizes on one road. Tap a size to go to its way of working.">
+      <svg class="only-wide" viewBox="0 0 1200 120" role="group" aria-label="Fleet sizes">
+          <path class="d-route" d="M20 50 H1180"/>
+          <g font-size="18" text-anchor="middle"><a href="#basic"><circle class="d-node d-node--on" data-size="5-15" cx="150" cy="50" r="16"/><text x="150" y="100">5 to 15, Basic</text></a><a href="#standard"><circle class="d-node d-node--on" data-size="15-up" cx="450" cy="50" r="16"/><text x="450" y="100">15 and above, Standard</text></a><a href="#small-fleet"><circle class="d-node" data-size="1-4" cx="750" cy="50" r="12"/><text x="750" y="100">1 to 4</text></a><a href="#advisory"><circle class="d-node d-node--on" cx="1050" cy="50" r="16"/><text x="1050" y="100">Any size, to grow</text></a></g>
+        </svg>
+      <svg class="only-narrow" viewBox="0 0 360 330" role="group" aria-label="Fleet sizes">
+          <path class="d-route" d="M30 20 V310"/>
+          <g font-size="22"><a href="#basic"><rect x="0" y="15" width="300" height="60" fill="transparent"/><circle class="d-node d-node--on" data-size="5-15" cx="30" cy="45" r="14"/><text x="64" y="53">5 to 15, Basic</text></a><a href="#standard"><rect x="0" y="95" width="300" height="60" fill="transparent"/><circle class="d-node d-node--on" data-size="15-up" cx="30" cy="125" r="14"/><text x="64" y="133">15 and above, Standard</text></a><a href="#small-fleet"><rect x="0" y="175" width="300" height="60" fill="transparent"/><circle class="d-node" data-size="1-4" cx="30" cy="205" r="11"/><text x="64" y="213">1 to 4</text></a><a href="#advisory"><rect x="0" y="255" width="300" height="60" fill="transparent"/><circle class="d-node d-node--on" cx="30" cy="285" r="14"/><text x="64" y="293">Any size, to grow</text></a></g>
+        </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- Screens 3 to 5. The three ways, from the rewrite of November 20 with the sizes of November 24. No price. -->
+<section class="band way" id="basic" aria-labelledby="basic-h">
+  <div class="wrap split">
+    <div class="hook">
+      <h2 id="basic-h">Basic</h2>
+      <p class="way-size" data-size="5-15">Fleet size: 5 to 15. <span class="fleet-chip">Your fleet size</span></p>
+      <p class="way-line">Your papers, audit ready.</p>
+      <details class="more"><summary>What Basic gives</summary>
+        <ul><li>The Audit and your list of gaps</li><li>One shared compliance file</li><li>One person in your office trained</li><li>Greenlight, at no extra charge</li></ul>
+      </details>
+      <a class="wa-line" href="https://wa.me/17802091000?text=Hello%20Prime%2C%20I%20would%20like%20to%20understand%20Basic.%20Our%20fleet%20size%3A%205%20to%2015." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.7a8 8 0 1 1 3.1 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Ask about Basic on WhatsApp</a>
+    </div>
+    <figure class="frame-photo"><img src="../photos/day_audit_date_1600.webp" srcset="../photos/day_audit_date_800.webp 800w, ../photos/day_audit_date_1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="A calm desk with an open notebook, a pen, a calculator and a laptop in soft window light." width="1152" height="1440" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="band way" id="standard" aria-labelledby="standard-h">
+  <div class="wrap split flip">
+    <div class="hook">
+      <h2 id="standard-h">Standard</h2>
+      <p class="way-size" data-size="15-up">Fleet size: 15 and above. <span class="fleet-chip">Your fleet size</span></p>
+      <p class="way-line">Your digital compliance office.</p>
+      <details class="more"><summary>What Standard gives</summary>
+        <ul><li>Everything in Basic</li><li>All areas in one living file</li><li>Your team trained</li><li>Greenlight, at no extra charge</li></ul>
+      </details>
+      <a class="wa-line" href="https://wa.me/17802091000?text=Hello%20Prime%2C%20I%20would%20like%20to%20understand%20Standard.%20Our%20fleet%20size%3A%2015%20and%20above." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.7a8 8 0 1 1 3.1 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Ask about Standard on WhatsApp</a>
+    </div>
+    <figure class="frame-photo"><img src="../photos/dep_tankers_1600.webp" srcset="../photos/dep_tankers_800.webp 800w, ../photos/dep_tankers_1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="Three tank trucks stand in a row on a wet road in Alberta under a pale sky." width="1600" height="1067" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="band way" id="advisory" aria-labelledby="advisory-h">
+  <div class="wrap split">
+    <div class="hook">
+      <h2 id="advisory-h">Transformation Advisory</h2>
+      <p class="way-size">For any size that wants to grow.</p>
+      <p class="way-line">An office that carries on by itself.</p>
+      <details class="more"><summary>What Transformation Advisory gives</summary>
+        <ul><li>Everything in Standard</li><li>A working session on your next growth step</li><li>Habits written for your office</li><li>A follow up at 30 days</li></ul>
+      </details>
+      <a class="wa-line" href="https://wa.me/17802091000?text=Hello%20Prime%2C%20I%20would%20like%20to%20understand%20Transformation%20Advisory.%20We%20want%20to%20grow%20our%20fleet." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.7a8 8 0 1 1 3.1 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Ask about Advisory on WhatsApp</a>
+    </div>
+    <figure class="frame-photo"><img src="../photos/chapter_meeting_1600.webp" srcset="../photos/chapter_meeting_800.webp 800w, ../photos/chapter_meeting_1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="A bright meeting room with a long white table, black chairs and tall windows." width="1600" height="1067" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<!-- Screen 6. The one small door, for 1 to 4, with its own ready message (step 1, November 26, 2026). -->
+<section class="band" aria-labelledby="doors-h">
+  <div class="wrap">
+    <div class="hook narrow">
+      <h2 id="doors-h">A smaller fleet? One small door.</h2>
+    </div>
+    <div class="door-one">
+      <article class="card door" id="small-fleet" data-size="1-4" aria-labelledby="small-fleet-h">
+        <span id="one-unit"></span><span id="two-to-four"></span>
+        <span class="fleet-chip door-chip">Your fleet size</span>
+        <img src="../photos/door_single_1600.webp" srcset="../photos/door_single_800.webp 800w, ../photos/door_single_1600.webp 1600w" sizes="(min-width: 900px) 490px, 100vw" alt="One blue long nose truck stands in the sun in front of a long green building." width="1600" height="1067" loading="lazy" decoding="async">
+        <div class="card-words">
+          <h3 id="small-fleet-h">Fleet size: 1 to 4</h3>
+          <p>You are the office, and often the driver too. Ask us how to start.</p>
+          <a class="door-act" href="https://wa.me/17802091000?text=Hello%20Prime%2C%20I%20would%20like%20to%20understand%20the%20way%20for%20my%20fleet.%20Our%20fleet%20size%3A%201%20to%204." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.7a8 8 0 1 1 3.1 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Ask on WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 7. How it starts, as three steps. The button Start The Audit is in the close right below. -->
+<section class="band" aria-labelledby="starts-h">
+  <div class="wrap">
+    <div class="hook narrow">
+      <h2 id="starts-h">How it starts.</h2>
+    </div>
+    <ol class="cards three start-steps">
+      <li class="card"><svg class="start-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="mark-ring" x="14" y="8" width="36" height="48" rx="6"/><path d="M22 22h20M22 31h20M22 40h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="step-n">1</span><b>First, The Audit.</b><span>Eight questions, free.</span></li>
+      <li class="card"><svg class="start-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="mark-ring" cx="22" cy="24" r="9"/><circle class="mark-ring" cx="42" cy="24" r="9"/><path d="M8 52c2-9 8-13 14-13s12 4 14 13M28 52c2-9 8-13 14-13s12 4 14 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="step-n">2</span><b>Then one meeting.</b><span>We go through your gaps with you.</span></li>
+      <li class="card"><svg class="start-mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="mark-ring mark-ring--on" cx="32" cy="32" r="24"/><path class="mark-sage" d="M21 33l8 8 15-17" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="step-n">3</span><b>Then your office begins.</b><span>Our weekly check stands behind it.</span></li>
+    </ol>
+    <p class="quiet centre"><a href="tel:+17802091000">Call 780-209-1000</a></p>
+  </div>
+</section>
+
+<!-- The close: the same last card on every page, the highway of the first screen of the home page. -->
+<section class="close" aria-labelledby="close-h">
+  <figure class="close-frame">
+    <img src="../photos/hero_highway_1600.webp" srcset="../photos/hero_highway_800.webp 800w, ../photos/hero_highway_1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+  </figure>
+  <div class="close-words">
+    <h2 id="close-h">See where your papers stand.</h2>
+    <p>The Audit has eight questions. It is free and takes about a minute.</p>
+    <div class="btns"><a class="btn btn-go" href="../audit/">Start The Audit</a></div>
+    <p class="close-or">Or call or WhatsApp <a href="tel:+17802091000">780-209-1000</a>.</p>
+  </div>
+</section>
+
+
+<!-- sayyes:start end -->
+<section class="sy sy-endsec" data-place="end" aria-label="Talk to our team"><div class="sy-end"><div class="sy-end-row"><div class="sy-end-icons"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg></span></div><div class="sy-end-words"><b>Talk to our team.</b><span>Call or send a voice note. You choose how.</span></div><button type="button" class="sy-btn sy-open" aria-expanded="false" aria-controls="syEndBody">Choose how we reach you</button></div><div class="sy-end-body" id="syEndBody" hidden><div class="sy-card"><div class="sy-state"><p class="sy-line" aria-live="polite">Tick the box to open the two ways.</p><p class="sy-rec">Nothing reaches us unless you send it yourself.</p><noscript><p class="sy-rec">To reach us now, call 780-209-1000.</p></noscript></div><div class="sy-live"><a class="sy-way" data-way="whatsapp" aria-disabled="true" target="_blank" rel="noopener"><span class="sy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></span><b>Send a voice note on WhatsApp</b><span class="sy-num">780-209-1000</span><span class="sy-sub">WhatsApp opens. You press send.</span><span class="sy-sr">Opens after you tick the box.</span><svg class="sy-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></a><a class="sy-way" data-way="call" aria-disabled="true"><span class="sy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg></span><b>Call us now</b><span class="sy-num">780-209-1000</span><span class="sy-sub">Someone from our team answers.</span><span class="sy-sr">Opens after you tick the box.</span><svg class="sy-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></a><div class="sy-confirm" hidden><p>On the call, our team reads you these words. Then please send them to us in writing.</p><a class="sy-btn" data-way="confirm" target="_blank" rel="noopener">Send my yes on WhatsApp</a><p class="sy-nomail">No WhatsApp? Reply to the mail our team sends you.</p></div></div><div class="sy-ask"><label class="sy-tick"><input type="checkbox" id="syTick" class="sy-input" autocomplete="off"><span class="sy-box" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span class="sy-words" id="syWords" data-words-version="v1">Yes, Prime Trucking Compliance Ltd may contact me about my result and about meeting its team. It may call me, send me a WhatsApp or text message, send me an email, and make an automated call that says it is automated. I can say STOP at any time, in any of these ways, and it ends. I can see my result without ticking this box.</span></label><p class="sy-firm">Prime Trucking Compliance Ltd, <span class="sy-nb">201 - 9258</span> 34A Ave NW, Edmonton AB T6E 5P4, <span class="sy-nb">+1 780-209-1000</span>, <span class="sy-nb">theprimecompliance.com/contact-us</span>.</p><span class="sy-pill">Draft for the lawyer</span><details class="sy-more" id="syMore"><summary>Read how we use your number.</summary><div><p>We keep your phone number, your messages and the words you agreed to, with the time.</p><p>We use them only to answer you and to book a meeting with our team.</p><p>Our team in Edmonton reads them. Our office keeps them in its contact log.</p><p>A voice note goes to our office phone. A person of our team listens to it.</p><p>Say STOP and we stop every call and message. We keep a note of your stop. We do not contact you again unless you tick this box again.</p><p><a href="../privacy/">Read our full privacy page.</a></p></div></details></div><div class="sy-soon"><div class="sy-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg><b>Leave one number</b><span>Coming soon, not working yet</span></div><div class="sy-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg><b>Speak here</b><span>Coming soon, not working yet</span></div></div></div></div></div></section><script>/* if js/say_yes.js has not run 3 seconds after a tick */document.addEventListener("change",function(e){if(e.target&&e.target.id==="syTick"&&!window.SayYes)setTimeout(function(){if(!window.SayYes){var l=document.querySelector(".sy-line");if(l)l.textContent="The page is still loading. Tick the box again in a moment."}},3000)})</script>
+<!-- sayyes:end -->
+
+</main>
+
+<!-- footer:start -->
+<!-- The shared footer of look C (stage 3, November 27, 2026): the small entry to The Audit, the footer menu with the
+     Credits link, then, last, the Prime logo and the company line. Source of truth: partials/footer.html, written into
+     every page by tools/stamp_partials.py between the footer markers. The photo credits now live on the Credits page. -->
+<footer class="foot">
+  <!-- The small entry to The Audit (the campaign brief, point 1): the clock, the question and one button, all to the campaign
+       landing at its top. The same for every visitor: a result shows only inside the micro-site, audit/. -->
+  <div class="wrap foot-audit">
+    <img class="fa-photo" src="../audit/img/hero_rockies_highway_800.webp" srcset="../audit/img/hero_rockies_highway_800.webp 800w, ../audit/img/hero_rockies_highway_1600.webp 1600w" sizes="(min-width: 1264px) 1200px, 100vw" alt="" width="800" height="531" loading="eager" fetchpriority="low" decoding="async">
+    <a class="fa-clock" href="../audit/" tabindex="-1" aria-hidden="true"><img src="../audit/fx/clock.svg" width="88" height="88" alt=""></a>
+    <p class="fa-words"><a class="fa-q" href="../audit/">Are you audit ready?</a> <span class="fa-sub">8 questions. Under 1 minute.</span></p>
+    <a class="btn btn-go fa-btn" href="../audit/">Start The Audit</a>
+  </div>
+  <div class="wrap foot-menu-row">
+    <nav class="foot-menu" aria-label="Footer menu">
+      <a href="../audit/">The Audit</a><a href="../greenlight/">Greenlight</a><a href="../departments/">Departments</a><a href="../when-it-happens/">When it happens</a><a href="../driver-lessons/">Driver lessons</a><a href="../set-up-and-filings/">Set up and filings</a><a href="../ways-to-work/">Ways to work</a><a href="../services/">All our services</a><a href="../proof/">Proof</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../credits/">Credits</a>
+    </nav>
+  </div>
+  <div class="wrap foot-id-row">
+    <div class="foot-id">
+      <img src="../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="132" height="52">
+      <address>
+        Prime Trucking Compliance Ltd<br>
+        201 - 9258 34A Ave NW, Edmonton AB T6E 5P4<br>
+        <a href="tel:+17802091000">+1 780-209-1000</a><br>
+        <a href="https://theprimecompliance.com/contact-us">theprimecompliance.com/contact-us</a>
+      </address>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+
+<script src="../js/site.js" defer></script>
+</body>
+</html>

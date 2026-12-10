@@ -1,0 +1,32 @@
+/* three.css : the band of the three and the one line that names them (stage 3, November 27, 2026).
+   One source with partials/three.html. It uses only the site's own colours: ink, white and road yellow, with the same
+   warm card and type tokens the site already uses, so it reads on the home page and on any page that takes the line. */
+.three { --c-ink: #231F20; --c-white: #FFFFFF; --c-road: #F6CB15; }
+.three { padding: clamp(64px, 9vw, 120px) 0; }
+.three-h { margin: 0 0 28px; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; color: #231F20; }
+/* Inside the turn the band keeps its tighter padding, so the turn stays a short form. */
+.turn .three { padding: 64px 0; }
+.three-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.three-tile { display: grid; justify-items: center; align-content: start; gap: 16px; padding: 32px 22px 30px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.06), 0 12px 32px rgba(35, 31, 32, 0.08); text-align: center; }
+.three-art { width: min(100%, 240px); display: grid; place-items: center; }
+.three-art svg { display: block; width: 100%; height: auto; }
+.three-name { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: #231F20; }
+.three-line { margin: 0; font-size: 16px; line-height: 1.55; color: #3D3936; max-width: 34ch; }
+
+/* The one line that names the three, kept from the home page's first screen and now a link to the band. */
+a.three-line { display: block; width: max-content; max-width: 100%; margin: 32px auto 0; text-decoration: none; }
+a.three-line .label { margin: 0; color: #231F20; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: clamp(0.9rem, 1.6vw, 1.12rem); line-height: 1.7; text-align: center; }
+a.three-line .l, a.three-line .dot { display: inline-block; }
+a.three-line .dot { margin: 0 0.5em; }
+a.three-line:hover .label { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+@media (max-width: 900px) {
+  .three-band { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .three { padding: 56px 0; }
+  .turn .three { padding: 48px 0; }
+  .three-tile { padding: 24px 16px; }
+  a.three-line .dot { display: none; }
+  a.three-line .l { display: block; }
+}

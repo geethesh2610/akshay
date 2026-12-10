@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Step 1: the fleet size and the welcome back are set before the first paint. On a main site page this reads only the kept fleet size; on The Audit, the size kept beside the result. */(function(d,area,st,home){d.setAttribute("data-js","");d.setAttribute("data-area",area);if(st)d.setAttribute("data-station-page",st);var ids=["5-15","15-up","1-4"],f=null,frag=false;try{var h=location.hash;if(/(^#|&)(fleet|station)=/.test(h)){frag=true;var m=/(?:^#|&)fleet=([^&]+)/.exec(h);if(m){var v=decodeURIComponent(m[1]);if(ids.indexOf(v)>=0)f=v;else if(/^\d+$/.test(v)){var n=+v;f=n<1?null:n<=4?"1-4":n<=14?"5-15":"15-up"}}}var o=JSON.parse(localStorage.getItem("prime.memory.v1")||"null")||{};if(!f){if(area==="audit"&&o.result&&ids.indexOf(o.result.fleet)>=0)f=o.result.fleet;else if(o.fleet&&(o.fleet.by==="site"||o.fleet.by==="link")&&ids.indexOf(o.fleet.id)>=0)f=o.fleet.id}if(home&&!frag&&o.fleet&&o.fleet.by==="site"&&ids.indexOf(o.fleet.id)>=0)d.setAttribute("data-return","")}catch(e){}if(f)d.setAttribute("data-fleet",f)})(document.documentElement,"audit",0,0)</script>
+<script>/* A host that drops the last slash of the address (Vercel does) would break every relative path below. This sets the folder as the base when the slash is missing. */(function(p){if(!/\/$/.test(p)&&!/\.html?$/.test(p))document.write('<base href="'+p+'/">')})(location.pathname)</script>
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(/^#(start|q1-[0-9])$/.test(location.hash))document.documentElement.classList.add("skip-landing")</script>
+<title>Under 1 minute. 8 questions. | Prime Compliance</title>
+<meta name="description" content="Under 1 minute. 8 questions. Nothing to share.">
+<meta name="theme-color" content="#231F20">
+<link rel="preload" href="../../../audit/check/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../../../audit/check/img/prairie_golden_1600.webp" imagesrcset="../../../audit/check/img/prairie_golden_800.webp 800w, ../../../audit/check/img/prairie_golden_1600.webp 1600w" imagesizes="100vw">
+<link rel="stylesheet" href="../../../audit/check/css/e.css">
+<link rel="stylesheet" href="../../../audit/check/css/modern.css">
+<link rel="stylesheet" href="../../../audit/check/css/crisp_clock.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../../../audit/css/cbar.css">
+<link rel="stylesheet" href="../../../audit/check/css/look_c.css">
+<style>
+  /* The end page of the four videos: the warm prairie light is the first screen. */
+  .hero-scrim { background: linear-gradient(to top, #0D0D11 0%, rgba(13, 13, 17, 0.82) 22%, rgba(13, 13, 17, 0.42) 48%, rgba(13, 13, 17, 0.12) 75%, rgba(13, 13, 17, 0.28) 100%); }
+  .hero-photo .hero-img { object-position: 68% 100%; }
+  .hero .display { max-width: none; font-size: 40px; line-height: 1.06; }
+</style>
+<style>
+  /* Two lines from the team documents, added November 25, 2026 (look A): the notice under the result and the review button. */
+  .self-check-note { margin: 14px auto 0; max-width: 34rem; font-size: 14px; line-height: 1.45; text-align: center; color: rgba(255, 255, 255, 0.72); }
+  .review-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 16px 0 0; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; text-align: center; }
+  .review-btn:hover { border-color: rgba(255, 255, 255, 0.7); }
+  .review-btn:focus-visible { outline: 3px solid #F6CA18; outline-offset: 3px; }
+</style>
+<link rel="stylesheet" href="../../../css/motion.css">
+<link rel="stylesheet" href="../../../css/fleet.css">
+<script src="../../../js/fleet_sizes.js"></script>
+<script src="../../../js/memory.js"></script>
+<script src="../../../js/fleet.js"></script>
+<link rel="stylesheet" href="../../../css/say_yes.css">
+<script src="../../../js/say_yes.js" defer></script>
+</head>
+<body>
+<header class="nav cbar" id="nav">
+  <!-- The campaign's slim bar (campaign contract, part 3): look C's light ground, the final logo leading home. -->
+  <div class="nav-in cbar-in">
+    <a class="brand" translate="no" href="../../../" aria-label="Prime Trucking Compliance, back to the home page"><img src="../../../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="122" height="48"></a>
+    <a class="cbar-back" href="../../../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Prime</a>
+    <a class="cbar-call" href="tel:+17802091000" aria-label="Call 780-209-1000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="cbar-num">780-209-1000</span></a>
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Quiet music" title="Quiet music" data-src="../../../audit/audio/peace_loop.mp3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="snd-body" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="snd-wave" d="M15.3 9.2a4 4 0 0 1 0 5.6"/><path class="snd-wave" d="M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="snd-off" d="M16 9.6l4.6 4.8M20.6 9.6 16 14.4"/></svg></button>
+    <a class="cbar-wa" href="https://wa.me/17802091000" target="_blank" rel="noopener" aria-label="WhatsApp us at 780-209-1000"><svg class="cbar-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span class="cbar-wa-w">WhatsApp us</span></a>
+  </div>
+</header>
+<main id="page">
+
+  <section id="landing" class="screen landing">
+    <div class="hero-photo" aria-hidden="true">
+      <img width="1600" height="1050" class="hero-img" src="../../../audit/check/img/prairie_golden_1600.webp" srcset="../../../audit/check/img/prairie_golden_800.webp 800w, ../../../audit/check/img/prairie_golden_1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high">
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <img class="logo" src="../../../audit/check/logo/Prime_logo_on_black_DERIVED.svg" alt="Prime" width="150" height="58">
+    </header>
+
+    <div class="hero">
+      <div class="hero-clock" id="clockHero" role="img" aria-label="A clock: eight questions, under one minute"><div class="cc-mid" aria-hidden="true"><span class="cc-big">8</span><span class="cc-q">questions</span></div></div>
+      <h1 class="display">Under 1 minute. Nothing to share.</h1>
+      <button class="start" id="startBtn" type="button">Start the check</button>
+    </div>
+  </section>
+
+  <section id="check" class="screen check" hidden>
+    <div class="check-bg" id="checkBg" aria-hidden="true">
+      <img width="1600" height="900" data-area="0" src="../../../photos/company_1600.webp" srcset="../../../photos/company_800.webp 800w, ../../../photos/company_1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-area="1" src="../../../photos/drivers_1600.webp" srcset="../../../photos/drivers_800.webp 800w, ../../../photos/drivers_1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-area="2" src="../../../photos/equipment_1600.webp" srcset="../../../photos/equipment_800.webp 800w, ../../../photos/equipment_1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-area="3" src="../../../photos/compliance_1600.webp" srcset="../../../photos/compliance_800.webp 800w, ../../../photos/compliance_1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="check-scrim" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="qtop">
+        <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+        <p class="qcount" id="qcount" aria-live="polite">Question 1 of 8</p>
+        <div class="qclock" id="clockQ"></div>
+      </div>
+      <div class="qcard glass">
+        <p class="qarea" id="qarea"></p>
+        <h1 class="qtitle" id="qtitle" tabindex="-1"></h1>
+        <p class="qtext" id="qtext"></p>
+        <button class="qmore" id="qmore" type="button">Read the full question</button>
+      </div>
+      <div class="answers" id="answers" role="group" aria-labelledby="qtitle"></div>
+    </div>
+  </section>
+
+  <section id="result" class="screen result" hidden>
+    <div class="result-aurora" aria-hidden="true">
+      <img width="1600" height="1060" class="aurora-img" src="../../../audit/check/img/night_aurora_1600.webp" srcset="../../../audit/check/img/night_aurora_800.webp 800w, ../../../audit/check/img/night_aurora_1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="result-scrim" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <!-- sayyes:start result-box -->
+<div class="sy sy-pre" data-place="result-box"><div class="sy-pre-card"><label class="sy-tick"><input type="checkbox" id="syTick" class="sy-input" autocomplete="off"><span class="sy-box" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg></span><span class="sy-words" id="syWords" data-words-version="v1">Yes, Prime Trucking Compliance Ltd may contact me about my result and about meeting its team. It may call me, send me a WhatsApp or text message, send me an email, and make an automated call that says it is automated. I can say STOP at any time, in any of these ways, and it ends. I can see my result without ticking this box.</span></label><p class="sy-firm">Prime Trucking Compliance Ltd, <span class="sy-nb">201 - 9258</span> 34A Ave NW, Edmonton AB T6E 5P4, <span class="sy-nb">+1 780-209-1000</span>, <span class="sy-nb">theprimecompliance.com/contact-us</span>. <a class="sy-more-link" href="#syMore">Read how we use your number.</a></p><div class="sy-pre-foot"><span class="sy-pill">Draft for the lawyer</span><span class="sy-below">Your result is just below.</span></div></div></div>
+<!-- sayyes:end -->
+      <div class="result-head glass">
+        <div class="ring" id="ring"></div>
+        <div class="rclock" id="clockResult"></div>
+      </div>
+      <h1 class="band" id="band"></h1>
+      <p class="weak" id="weak"></p>
+      <p class="self-check-note" id="selfCheckNote">This is a quick self check, not an official audit and not a regulator rating.</p>
+
+      <!-- Step 1: his fleet size, asked beside the result and never before it; js/fleet.js fills this card. -->
+      <section class="fleet-card" id="fleetCard" aria-label="Your fleet"></section>
+      <!-- sayyes:start result-ways -->
+<section class="sy sy-post" data-place="result-ways" aria-label="Talk to our team"><div class="sy-card"><h2 class="sy-h">Talk to our team about your result.</h2><div class="sy-state"><p class="sy-line" aria-live="polite"><a class="sy-up" href="#syTick">Tick the box above to open these ways.</a></p><p class="sy-rec">Nothing reaches us unless you send it yourself.</p><noscript><p class="sy-rec">To reach us now, call 780-209-1000.</p></noscript></div><div class="sy-live"><a class="sy-way" data-way="whatsapp" aria-disabled="true" target="_blank" rel="noopener"><span class="sy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg></span><b>Send a voice note on WhatsApp</b><span class="sy-num">780-209-1000</span><span class="sy-sub">WhatsApp opens. You press send.</span><span class="sy-sr">Opens after you tick the box.</span><svg class="sy-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></a><a class="sy-way" data-way="call" aria-disabled="true"><span class="sy-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg></span><b>Call us now</b><span class="sy-num">780-209-1000</span><span class="sy-sub">Someone from our team answers.</span><span class="sy-sr">Opens after you tick the box.</span><svg class="sy-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg></a><div class="sy-confirm" hidden><p>On the call, our team reads you these words. Then please send them to us in writing.</p><a class="sy-btn" data-way="confirm" target="_blank" rel="noopener">Send my yes on WhatsApp</a><p class="sy-nomail">No WhatsApp? Reply to the mail our team sends you.</p></div></div><div class="sy-soon"><div class="sy-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/><path d="M15 9l5 -5"/><path d="M15 5l0 4l4 0"/></svg><b>Leave one number</b><span>Coming soon, not working yet</span></div><div class="sy-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg><b>Speak here</b><span>Coming soon, not working yet</span></div></div><details class="sy-more" id="syMore"><summary>Read how we use your number.</summary><div><p>We keep your phone number, your messages and the words you agreed to, with the time.</p><p>We use them only to answer you and to book a meeting with our team.</p><p>Our team in Edmonton reads them. Our office keeps them in its contact log.</p><p>A voice note goes to our office phone. A person of our team listens to it.</p><p>Say STOP and we stop every call and message. We keep a note of your stop. We do not contact you again unless you tick this box again.</p><p><a href="../../../privacy/">Read our full privacy page.</a></p></div></details></div></section><script>/* if js/say_yes.js has not run 3 seconds after a tick */document.addEventListener("change",function(e){if(e.target&&e.target.id==="syTick"&&!window.SayYes)setTimeout(function(){if(!window.SayYes){var l=document.querySelector(".sy-line");if(l)l.textContent="The page is still loading. Tick the box again in a moment."}},3000)})</script>
+<!-- sayyes:end -->
+
+      <!-- The campaign: the ladder, which carries his band ("You are here"), stands right under the result, before the areas. -->
+      <section class="ladder glass" id="ladder" aria-label="Your growth ladder">
+        <div class="steps" id="ladderSteps"></div>
+        <p class="ladder-line" id="ladderLine"></p>
+      </section>
+
+      <!-- The campaign (November 26, 2026): the areas to look at first, each leading to its page on the main site, and the
+           three buttons. Drawn by ../js/result_view.js from the team's words once the result shows. -->
+      <section class="look-first glass" id="lookFirst" aria-label="The areas to look at first" hidden></section>
+      <div class="r-acts">
+        <a class="review-btn" id="reviewBtn" href="https://wa.me/17802091000?text=Hello%20Prime%2C%20I%20finished%20The%20Audit.%20I%20would%20like%20to%20request%20my%20audit%20readiness%20review." target="_blank" rel="noopener">Request your audit readiness review</a>
+        <a class="r-line" href="../../../ways-to-work/">See the ways to work</a>
+        <a class="r-line" href="../../../">Back to Prime</a>
+      </div>
+      <p class="r-kept" id="rKept">Only this device holds your result. Press Forget to remove it.</p>
+      <p class="kept-forget"><button type="button" class="text-btn" data-forget data-done="#rKept">Forget what this site remembers</button></p>
+
+
+      <a class="wa" id="waBtn" href="https://wa.me/17802091000" target="_blank" rel="noopener">
+        <span class="wa-en">WhatsApp us</span>
+        <span class="wa-pa">ਵਟਸਐਪ ਕਰੋ</span>
+      </a>
+    </div>
+
+    <section class="peace" id="peace" aria-label="Peace of mind">
+      <div class="peace-scrim" aria-hidden="true"></div>
+      <div class="wrap peace-wrap">
+        <h2 class="peace-title">Peace of mind</h2>
+        <a class="row" id="peaceSite" href="https://theprimecompliance.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.3 3.5 5.1 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.1-3.5-8.5s1.1-6.2 3.5-8.5z"/></g></svg>
+          <span><b>theprimecompliance.com</b></span>
+        </a>
+        <p class="approved">Clean records keep every unit running longer.</p>
+      </div>
+    </section>
+  </section>
+
+</main>
+<footer class="foot cfoot">
+  <!-- The campaign's light foot (campaign contract, part 4): the company block whole, call, WhatsApp and the way home. -->
+  <div class="cfoot-wrap cfoot-in">
+    <nav class="cfoot-acts" aria-label="Reach us">
+      <a href="tel:+17802091000">Call 780-209-1000</a>
+      <a href="https://wa.me/17802091000" target="_blank" rel="noopener">WhatsApp 780-209-1000</a>
+      <a href="../../../">Back to Prime</a>
+    </nav>
+  </div>
+  <div class="cfoot-wrap">
+    <a class="cfoot-credits" href="../../../credits/">Credits</a>
+  </div>
+  <div class="cfoot-wrap">
+    <div class="cfoot-id">
+      <a href="../../../" aria-label="Prime Trucking Compliance, back to the home page"><img src="../../../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="132" height="52"></a>
+      <address translate="no">
+        Prime Trucking Compliance Ltd<br>
+        201 - 9258 34A Ave NW, Edmonton AB T6E 5P4<br>
+        <a href="tel:+17802091000">+1 780-209-1000</a><br>
+        <a href="https://theprimecompliance.com/contact-us">theprimecompliance.com/contact-us</a>
+      </address>
+    </div>
+  </div>
+</footer>
+<script>window.AUDIT_THEME = { ringDur: 500, staggerBars: true, settle: true };</script>
+<script>window.AUDIT_E2 = true;</script>
+<script src="../../../audit/check/config.js"></script>
+<script src="../../../audit/check/engine/check.data.js"></script>
+<script src="../../../audit/check/engine/clock.js"></script>
+<script src="../../../audit/check/engine/pixel.js"></script>
+<script src="../../../audit/check/engine/charts.js"></script>
+<script src="../../../audit/check/engine/audit.js"></script>
+<script src="../../../audit/check/js/wa_number.js"></script>
+<script src="../../../audit/check/js/crisp_clock.js"></script>
+<script src="../../../audit/check/js/start_hash.js"></script>
+<script src="../../../js/audit_memory.js"></script>
+<script src="../../../audit/js/result_view.js"></script>
+<script src="../../../audit/js/sound.js"></script>
+<script src="../../../audit/check/js/remember.js"></script>
+</body>
+</html>

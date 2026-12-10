@@ -1,0 +1,29 @@
+<!-- The shared footer of look C (stage 3, November 27, 2026): the small entry to The Audit, the footer menu with the
+     Credits link, then, last, the Prime logo and the company line. Source of truth: partials/footer.html, written into
+     every page by tools/stamp_partials.py between the footer markers. The photo credits now live on the Credits page. -->
+<footer class="foot">
+  <!-- The small entry to The Audit (the campaign brief, point 1): the clock, the question and one button, all to the campaign
+       landing at its top. The same for every visitor: a result shows only inside the micro-site, audit/. -->
+  <div class="wrap foot-audit">
+    <img class="fa-photo" src="{{ROOT}}audit/img/hero_rockies_highway_800.webp" srcset="{{ROOT}}audit/img/hero_rockies_highway_800.webp 800w, {{ROOT}}audit/img/hero_rockies_highway_1600.webp 1600w" sizes="(min-width: 1264px) 1200px, 100vw" alt="" width="800" height="531" loading="eager" fetchpriority="low" decoding="async">
+    <a class="fa-clock" href="{{ROOT}}audit/" tabindex="-1" aria-hidden="true"><img src="{{ROOT}}audit/fx/clock.svg" width="88" height="88" alt=""></a>
+    <p class="fa-words"><a class="fa-q" href="{{ROOT}}audit/">Are you audit ready?</a> <span class="fa-sub">8 questions. Under 1 minute.</span></p>
+    <a class="btn btn-go fa-btn" href="{{ROOT}}audit/">Start The Audit</a>
+  </div>
+  <div class="wrap foot-menu-row">
+    <nav class="foot-menu" aria-label="Footer menu">
+      <a href="{{ROOT}}audit/">The Audit</a><a href="{{ROOT}}greenlight/">Greenlight</a><a href="{{ROOT}}departments/">Departments</a><a href="{{ROOT}}when-it-happens/">When it happens</a><a href="{{ROOT}}driver-lessons/">Driver lessons</a><a href="{{ROOT}}set-up-and-filings/">Set up and filings</a><a href="{{ROOT}}ways-to-work/">Ways to work</a><a href="{{ROOT}}services/">All our services</a><a href="{{ROOT}}proof/">Proof</a><a href="{{ROOT}}contact/">Contact</a><a href="{{ROOT}}privacy/">Privacy</a><a href="{{ROOT}}credits/">Credits</a>
+    </nav>
+  </div>
+  <div class="wrap foot-id-row">
+    <div class="foot-id">
+      <img src="{{ROOT}}logo/prime_primary.svg" alt="Prime Trucking Compliance" width="132" height="52">
+      <address>
+        Prime Trucking Compliance Ltd<br>
+        201 - 9258 34A Ave NW, Edmonton AB T6E 5P4<br>
+        <a href="tel:+17802091000">+1 780-209-1000</a><br>
+        <a href="https://theprimecompliance.com/contact-us">theprimecompliance.com/contact-us</a>
+      </address>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,129 @@
+/* ways-proof-contact.css : the parts only the pages Ways to work, Proof and Contact of look C need (November 26, 2026).
+   What it does: the fleet sizes drawn as one road, a framed photograph beside a hook, the three ways, the one small
+   doors with their yellow WhatsApp button, the WhatsApp line under each way, the small calm place kept for reviews,
+   the five questions behind a tap, the three contact tiles, the company block and the drawing of Alberta, the steps
+   of How it starts as cards, the quiet ink button, and the credit tap above the foot.
+   Every value comes from the tokens of css/site.css; no new colour. No class of css/home.css is styled here.
+   What it reads: nothing. What calls it: ways-to-work/index.html, proof/index.html and contact/index.html of look C,
+   from their heads, after css/site.css. Written by the second page builder of look C. */
+
+/* A framed photograph beside a hook */
+.frame-photo { margin: 0; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+.frame-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.frame-photo.tall img { aspect-ratio: 4 / 5; }
+
+/* The first screen of Proof carries one short line under the hook */
+.hero-sub { color: #fff; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; margin-top: 14px; }
+
+/* Ways to work: the fleet sizes drawn as one road, each stop a link */
+.fleet-road { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 28px 32px 20px; }
+.fleet-road .d-node { fill: var(--card); stroke: var(--ink); stroke-width: 2; transition: fill var(--t-quick) var(--ease-out); }
+.fleet-road .d-node--on { fill: var(--ok-bg); stroke: var(--ok); }
+.fleet-road text { fill: var(--ink); font-family: var(--font); font-weight: 600; }
+.fleet-road a:hover .d-node, .fleet-road a:focus-visible .d-node { fill: var(--go); stroke: var(--ink); }
+.fleet-road a:hover text { text-decoration: underline; }
+.fleet-road a:focus-visible { outline: 3px solid var(--ink); }
+.fleet-road .only-narrow { display: none; }
+
+/* Ways to work: each way, its size, its line and its WhatsApp link */
+.way { scroll-margin-top: 12px; }
+.way-size { color: var(--quiet) !important; font-size: 17px !important; }
+.way-line { color: var(--ink) !important; font-weight: 600; font-size: 21px !important; margin-top: 4px; }
+.way .more ul { margin: 14px 0 0; padding-left: 20px; font-size: 16px; }
+.way .more li { margin: 4px 0; }
+.wa-line { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 22px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+.wa-line svg, .door-act svg, .btn-ink svg { width: 20px; height: 20px; flex: none; }
+
+/* Ways to work: the one small door, the only yellow besides Start The Audit */
+.door-one { max-width: 980px; margin: 0 auto; }
+.door-one .door { position: relative; display: grid; grid-template-columns: 490px 1fr; align-items: center; }
+.door-one .door img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--r) 0 0 var(--r); }
+.door-one .card-words { padding: 32px; }
+.door-chip { position: absolute; top: 12px; left: 12px; z-index: 1; }
+.fleet-road .d-node[data-size] { transition: fill var(--t-quick) var(--ease-out); }
+html[data-fleet="5-15"] .fleet-road .d-node[data-size="5-15"], html[data-fleet="15-up"] .fleet-road .d-node[data-size="15-up"], html[data-fleet="1-4"] .fleet-road .d-node[data-size="1-4"] { fill: var(--ink); stroke: var(--ink); r: 16px; }
+.way-size[data-size] { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.door { scroll-margin-top: 12px; display: flex; flex-direction: column; }
+.door img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.door .card-words { display: flex; flex-direction: column; flex: 1; }
+.door-act { display: inline-flex; align-items: center; justify-content: center; gap: 10px; align-self: flex-start; min-height: 48px; margin-top: 18px; padding: 0 22px; border-radius: 999px; background: var(--go); color: var(--ink); font-weight: 600; text-decoration: none; transition: transform 0.12s ease, background-color 0.15s ease; }
+.door-act:hover { background: var(--go-press); }
+.door-act:active { transform: scale(0.98); }
+.door:target, .door:has(:target) { outline: 3px solid var(--go); outline-offset: 4px; scroll-margin-top: 12px; }
+
+/* Ways to work: How it starts, three steps as cards */
+.start-steps li { padding: 26px 24px; }
+.start-steps b { display: block; color: var(--ink); font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+.start-steps span { font-size: 16px; }
+
+/* The quiet ink button (WhatsApp us on Proof) */
+.btn-ink { gap: 10px; border: 1px solid var(--ink); color: var(--ink); background: var(--card); }
+.btn-ink:hover { background: var(--ground-2); }
+.ask-band .btns { margin-top: 8px; }
+
+/* Proof: the small calm place kept for reviews, never filled with made up proof */
+.review-slot { display: inline-flex; align-items: center; min-height: 56px; margin-top: 24px; padding: 0 24px; border: 1px dashed var(--miss); border-radius: 14px; color: var(--quiet); font-size: 16px; }
+
+/* Proof: five questions, each answer behind a tap */
+.qa { margin-top: 18px; border-top: 1px solid var(--line); }
+.qa details { border-bottom: 1px solid var(--line); }
+.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; font-size: 18px; color: var(--ink); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; font-weight: 500; font-size: 22px; line-height: 1; transition: transform 0.2s ease; }
+.qa details[open] summary::after { transform: rotate(45deg); }
+.qa p { padding: 0 0 18px; font-size: 16px; max-width: 60ch; }
+.qa a { color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+
+/* Contact: call, WhatsApp, book a time */
+.tiles { display: grid; gap: 12px; margin-top: 26px; }
+.tile { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items: center; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); color: var(--body); text-decoration: none; transition: transform 0.2s ease; }
+.tile:hover { transform: translateY(-2px); }
+.tile:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.tile svg { grid-row: span 2; width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--ground-2); color: var(--ink); }
+.tile b { color: var(--ink); font-size: 18px; font-weight: 600; }
+.tile span { font-size: 15px; color: var(--quiet); }
+.contact-page { margin-top: 18px !important; font-size: 16px !important; }
+.contact-page a { color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+
+/* Contact: the company block and the drawing of Alberta */
+.office { font-style: normal; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; font-size: 18px; line-height: 1.5; }
+.office b { color: var(--ink); font-weight: 600; font-size: 20px; }
+.office a { color: var(--ink); font-weight: 600; text-underline-offset: 4px; align-self: flex-start; min-height: 32px; display: inline-flex; align-items: center; }
+.alberta { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 24px; width: 100%; max-width: 420px; justify-self: center; }
+.alberta .d-line { fill: var(--ground-2); stroke: var(--line); stroke-width: 2; }
+.alberta text { font-family: var(--font); fill: var(--ink); font-weight: 600; }
+.alberta .d-muted { fill: var(--quiet); font-weight: 500; }
+.alberta .d-sage { fill: var(--ok); }
+.alberta .d-stroke-sage { fill: none; stroke: var(--ok); }
+
+/* The photographs of this page, credited above the foot */
+.page-credits { padding: 28px 0 8px; }
+.page-credits .credits { margin-top: 0; }
+.page-credits ul { margin: 12px 0 0; padding-left: 18px; color: var(--quiet); font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .door-one .door { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+  .door-one .door img { height: auto; aspect-ratio: 16 / 9; border-radius: var(--r) var(--r) 0 0; }
+  .door-one .card-words { padding: 20px 21px 22px; }
+  .frame-photo img, .frame-photo.tall img { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 600px) {
+  .fleet-road .only-wide { display: none; }
+  .fleet-road .only-narrow { display: block; }
+  .fleet-road { padding: 20px 16px 12px; }
+  .way-line { font-size: 19px !important; }
+  .door-act { align-self: stretch; }
+  .qa summary { font-size: 17px; }
+  .tile { padding: 14px 16px; }
+  .office { font-size: 17px; } .office a { min-height: 44px; } /* step D, November 25: 44 px tap targets on a phone */
+  .alberta { padding: 16px; max-width: 320px; }
+  .hero-sub { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleet-road .d-node, .door-act, .tile, .qa summary::after { transition: none; }
+  .tile:hover { transform: none; }
+}
+
+/* Ways to work: the small drawn mark of each step of How it starts */
+.start-steps .start-mark { display: block; width: 64px; height: 64px; margin-bottom: 14px; color: var(--ink); }
+.start-steps .step-n { margin-right: 8px; }

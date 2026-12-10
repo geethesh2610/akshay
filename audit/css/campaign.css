@@ -1,0 +1,116 @@
+/* campaign.css : The Audit as a campaign inside look C, the landing's own stylesheet after the v7 ones (November 26, 2026).
+   What it does: dresses the Before page (copied whole from v7_desktop, its stylesheets unchanged) as a room inside the
+   look C company site: look C's type family (Plus Jakarta Sans), the opening block, the weekly check and the four areas'
+   words behind a tap, the campaign's own close, and the cold eye fixes. The slim bar and the light foot are in
+   css/cbar.css. Every approved feature keeps its own rules in the v7 files; this file only adds and overrides.
+   What it reads: nothing. What calls it: look_c/audit/index.html, after css/desk.css. Contract:
+   site_v4_looks/CAMPAIGN_CONTRACT.md, parts 1 to 3. */
+
+:root {
+  --c-ground: #F7F5F0;
+  --c-ground-2: #EFECE5;
+  --c-ink: #231F20;
+  --c-body: #3D3936;
+  --c-quiet: #6B655F;
+  --c-line: #DDD3C2;
+  --c-go: #F6CB15;
+  --c-font: "Plus Jakarta Sans", "Liberation Sans", Arial, sans-serif;
+}
+
+/* look C's type family on every word of the campaign, the drawings included */
+body, button, input, select, textarea, .art-svg, .layer-svg { font-family: var(--c-font); }
+html { scroll-padding-top: calc(var(--c-bar) + 12px); }
+
+/* the first screen sits under the slim bar, the words clear of it */
+.hero-in { padding-top: calc(var(--c-bar) + 48px); }
+@media (max-width: 1000px) { .hero-in { padding-top: calc(var(--c-bar) + 28px); } }
+
+/* the quiet line for a visitor whose result is kept on this device (standing decision 117): a slim strip on the bar's own
+   light ground, just under the bar, no number in it; the words of the first screen move down by its height */
+.kept-line { position: absolute; z-index: 3; top: var(--c-bar); left: 0; right: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; min-height: 44px; padding: 0 16px; background: rgba(247, 245, 240, 0.94); border-bottom: 1px solid var(--cb-line, #DDD3C2); color: var(--c-ink); font: 500 15px/1.3 var(--c-font); text-align: center; }
+.kept-line[hidden] { display: none; }
+.kept-line a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.kept-line a:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+.hero:has(.kept-line:not([hidden])) .hero-in { padding-top: calc(var(--c-bar) + 44px + 48px); }
+@media (max-width: 1000px) { .hero:has(.kept-line:not([hidden])) .hero-in { padding-top: calc(var(--c-bar) + 44px + 28px); } }
+@media (max-width: 600px) { .kept-line { font-size: 14px; } }
+
+/* ---------- the opening block 3b, behind a tap under question one, at both widths ---------- */
+.q1-band details.open-more { display: block; margin-top: 28px; text-align: center; }
+.open-more .open-stmt { text-align: left; }
+.open-sum { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: #E2DED8; font: 600 17px/1.3 var(--c-font); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(226, 222, 216, 0.45); }
+.open-sum::-webkit-details-marker { display: none; }
+.open-sum::after { display: inline-block; text-decoration: none; content: "+"; font-size: 20px; line-height: 1; transition: transform 0.2s ease; }
+.open-more[open] .open-sum::after { transform: rotate(45deg); }
+.open-more .open-stmt { margin-top: 24px; }
+@media (max-width: 1000px) {
+  .open-more .open-stmt { display: block; }
+  .open-more .open-h { font-size: 26px; line-height: 1.2; margin-bottom: 16px; }
+  .open-more .open-body p { font-size: 16px; }
+}
+
+/* ---------- your office keeps the file: three lines, the weekly check behind a tap ---------- */
+.how-intro.how-list.cmp-list { display: block; }
+.cmp-gl { margin: 18px 0 0; }
+.cmp-gl a, .cmp-next-links a { color: #F5F3EF; font-weight: 600; text-underline-offset: 4px; text-decoration-color: rgba(245, 243, 239, 0.5); display: inline-flex; align-items: center; min-height: 44px; }
+.cmp-more { margin-top: 8px; }
+.cmp-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: #E2DED8; font: 600 16px/1.3 var(--c-font); }
+.cmp-more summary::-webkit-details-marker { display: none; }
+.cmp-more summary::after { content: "+"; font-size: 20px; line-height: 1; transition: transform 0.2s ease; }
+.cmp-more[open] summary::after { transform: rotate(45deg); }
+.cmp-more .how-week.cmp-week { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+.cmp-more .how-week.cmp-week p { margin: 0; font-size: 16px; line-height: 1.6; color: #E2DED8; max-width: 62ch; }
+@media (min-width: 1001px) { .cmp-more .how-week.cmp-week { grid-template-columns: 1fr 1fr; column-gap: 48px; } .cmp-more .how-week.cmp-week p { font-size: 18px; } }
+
+/* ---------- the campaign's own close: one step, two ways home ---------- */
+.cmp-next { padding: 96px 0 104px; text-align: center; }
+.cmp-next-in { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.cmp-next h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.cmp-next-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin: 0; }
+@media (max-width: 600px) { .cmp-next { padding: 72px 0 120px; } }
+
+/* ---------- a cold eye fix: "Hence, peace of mind." stood invisible ----------
+   modern.js splits every heading into word spans (.bw) that rise in with their own transform and filter; a span with its
+   own layer is not painted by its parent's background-clip: text, so the yellow shine of the peace heading painted
+   nothing and the words were transparent (v7_desktop has the same fault). Each word now carries the same moving shine
+   itself, so the heading stands in yellow and the slow light still passes once. */
+.story.armed .shine .bw { background-image: inherit; background-size: inherit; background-position: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+html:not(.js) .shine .bw, .shine .bw { -webkit-text-fill-color: currentColor; }
+.story.armed .shine .bw { -webkit-text-fill-color: transparent; }
+
+/* ---------- the four areas: what the office does, behind a tap on a computer ---------- */
+.area-more { width: min(var(--wrap, 1200px), 100%); margin: 28px auto 0; padding: 0 max(24px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+.area-more-sum { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: #E2DED8; font: 600 17px/1.3 var(--c-font); }
+.area-more-sum::-webkit-details-marker { display: none; }
+.area-more-sum::after { content: "+"; font-size: 20px; line-height: 1; transition: transform 0.2s ease; }
+.area-more[open] .area-more-sum::after { transform: rotate(45deg); }
+.area-more .area-desk { margin-top: 16px; }
+
+/* ---------- the proof line, word for word, now at the top of question one's band (the first screen keeps 30 words) ---------- */
+.q1-band .q1-proof { display: block; margin: 0 auto 28px; max-width: 640px; text-align: center; font-size: 17px; line-height: 1.5; color: #E2DED8; }
+@media (max-width: 600px) { .q1-band .q1-proof { font-size: 16px; margin-bottom: 22px; } }
+
+/* ---------- Greenlight's two paragraphs, behind a tap on a computer ---------- */
+.gl-more { margin-top: 18px; }
+.gl-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: #E2DED8; font: 600 16px/1.3 var(--c-font); }
+.gl-more summary::-webkit-details-marker { display: none; }
+.gl-more summary::after { content: "+"; font-size: 20px; line-height: 1; transition: transform 0.2s ease; }
+.gl-more[open] summary::after { transform: rotate(45deg); }
+.gl-more p { margin: 12px 0 0; }
+
+/* ---------- Soji's correction (November 25, 2026): peace of mind is the ending ----------
+   The four areas, the weekly check and the closing "Eight questions" section moved to the main site, so the campaign
+   now closes on peace of mind: the whole screen is the dawn road, the line, and one last Start The Audit above the foot. */
+.story-tail .beat-f.peace { min-height: 100svh; }
+.peace-in .peace-go { margin-top: 28px; }
+@media (max-width: 600px) { .story-tail .beat-f .peace-in { padding-bottom: 112px; } .peace-in .peace-go { width: 100%; max-width: 360px; } }
+
+/* The five design steps (November 25, 2026): the result phone beside "See your result" showed as an empty dark box in a
+   full page view and on a slow line, because its picture loaded only when scrolled to and stayed dimmed until lit. It now
+   loads at once (index.html) and its screen is light while the picture comes in. */
+.lit-phone img { background: #F7F5F0; }
+/* Soji's trim (November 25, 2026, item 18): the campaign closes on one calm photograph and one Start The Audit. */
+.close-band { position: relative; display: grid; place-items: end center; min-height: min(86svh, 760px); overflow: hidden; background: #1D2630; }
+.close-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.close-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13, 13, 17, 0.55) 0%, rgba(13, 13, 17, 0) 45%); }
+.close-band .close-go { position: relative; z-index: 1; margin-bottom: max(72px, 12svh); }

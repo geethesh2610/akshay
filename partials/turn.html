@@ -1,0 +1,40 @@
+<!-- The turn after a campaign (Soji, November 26, 2026: "build the second half systems after the campaign at the core, so
+     that for each campaign we need not re-create"). One source at the core: this file, css/turn.css, js/turn.js and the
+     two small trucks in fx/. A campaign page takes it in with the two turn markers (turn:start and turn:end), and
+     Tools/stamp_turn.py writes it there; never copied or edited inside a page. Before js/turn.js, the page may set
+     window.TurnResult = { areas: [Company, Drivers, Equipment percents] }; with none set, The Audit's kept result is read.
+     It plays: his office today, the thin layer with the trucks, every paper lit, "Hence, peace of mind.", the closed one
+     line, and the one next step into the core's How (decisions 117, 118, 122, 128). -->
+<section class="turn" id="turn" aria-labelledby="turnH">
+        <div class="turn-warm" aria-hidden="true"></div>
+        <div class="turn-in">
+          <h2 class="sr-only" id="turnH">Your office today, and with one thin layer</h2>
+          <div class="turn-words" aria-live="polite">
+            <p class="turn-w turn-w1">This is your office today.<small>Papers in three places. Nothing joins them.</small></p>
+            <p class="turn-w turn-w2">One thin layer across them.<small>We keep it with your office, every week.</small></p>
+            <p class="turn-w turn-w3">Every paper lights.<small>Company, drivers and equipment, on one layer.</small></p>
+          </div>
+          <figure class="turn-fig">
+<svg class="turn-svg" viewBox="0 0 600 338" role="img" aria-label="Your papers sit in three boxes, Company, Drivers and Equipment. The weak ones show expired. One thin yellow layer, Compliance and Safety, is drawn across them, and every paper lights.">
+  <g class="t-joins"><line x1="112" y1="216" x2="112" y2="250"/><line x1="300" y1="216" x2="300" y2="250"/><line x1="488" y1="216" x2="488" y2="250"/></g>
+  <g class="t-box" data-area="0"><rect class="t-frame" x="24" y="20" width="176" height="196" rx="16"/><text class="t-name" x="112" y="56">Company</text><g class="t-paper"><rect x="64" y="76" width="52" height="62" rx="5"/><path d="M74 94h32M74 106h24M74 118h28"/></g><g class="t-paper"><rect x="108" y="100" width="52" height="62" rx="5"/><path d="M118 118h32M118 130h24M118 142h28"/></g><text class="t-pct" x="112" y="198"></text><g class="t-tag"><rect x="62" y="104" width="100" height="32" rx="16"/><text x="112" y="126">expired</text></g></g>
+  <g class="t-box" data-area="1"><rect class="t-frame" x="212" y="20" width="176" height="196" rx="16"/><text class="t-name" x="300" y="56">Drivers</text><g class="t-paper"><rect x="252" y="76" width="52" height="62" rx="5"/><path d="M262 94h32M262 106h24M262 118h28"/></g><g class="t-paper"><rect x="296" y="100" width="52" height="62" rx="5"/><path d="M306 118h32M306 130h24M306 142h28"/></g><text class="t-pct" x="300" y="198"></text><g class="t-tag"><rect x="250" y="104" width="100" height="32" rx="16"/><text x="300" y="126">expired</text></g></g>
+  <g class="t-box" data-area="2"><rect class="t-frame" x="400" y="20" width="176" height="196" rx="16"/><text class="t-name" x="488" y="56">Equipment</text><g class="t-paper"><rect x="440" y="76" width="52" height="62" rx="5"/><path d="M450 94h32M450 106h24M450 118h28"/></g><g class="t-paper"><rect x="484" y="100" width="52" height="62" rx="5"/><path d="M494 118h32M494 130h24M494 142h28"/></g><text class="t-pct" x="488" y="198"></text><g class="t-tag"><rect x="438" y="104" width="100" height="32" rx="16"/><text x="488" y="126">expired</text></g></g>
+  <defs><filter id="tGlow" x="-15%" y="-120%" width="130%" height="340%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+  <rect class="t-halo" x="12" y="250" width="576" height="76" rx="38" filter="url(#tGlow)"/>
+  <rect class="t-band" x="12" y="250" width="576" height="76" rx="38"/><text class="t-band-name" x="300" y="289">Compliance &amp; Safety</text>
+</svg>
+            <!-- The two small trucks of the core's phone look (Soji, Nov 26, item 28; "make the trucks even small, pixel fx
+                 kind"): the Pixel FX trucks already made for the site, two of fx/truck.webp riding the layer as a calm convoy,
+                 half a ride apart, once the layer is drawn (the fresh review: the top view truck was too thin to read). -->
+            <div class="t-trucks" aria-hidden="true"><span class="t-truck t-truck-side"></span><span class="t-truck t-truck-two"></span></div>
+          </figure>
+          <div class="turn-end">
+            <p class="turn-peace">Hence, peace of mind.</p>
+            <p class="turn-fail">Fail to inspect, expect to fail.</p>
+            <!-- three:start --> <!-- three:end -->
+            <a class="turn-go" data-loop="next" href="{{ROOT}}how-it-works/">See how it works</a>
+            <button type="button" class="turn-again" id="turnAgain">Play it again</button>
+          </div>
+        </div>
+      </section>

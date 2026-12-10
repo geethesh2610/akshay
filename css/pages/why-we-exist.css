@@ -1,0 +1,51 @@
+/* why-we-exist.css : the page Why we exist (the whole site build, November 26, 2026). What it does: draws the first
+   screen as one picture with the three lines on it, the four short lines each with its picture, and the close on the
+   peacock line. Every drawing uses only the colour names of css/colours.css: ink, white and road yellow.
+   What reads it: why-we-exist/index.html only. */
+.why-hero { position: relative; height: calc(100svh - var(--bar)); min-height: 560px; padding: 12px; }
+.why-frame { margin: 0; height: 100%; border-radius: 24px; overflow: hidden; background: var(--c-ink); }
+.why-art { display: block; width: 100%; height: 100%; }
+.wa-sky { fill: var(--c-ink); }
+.wa-stars circle { fill: var(--c-white); opacity: 0.45; }
+.wa-moon { fill: var(--c-white); opacity: 0.9; }
+.wa-ground { fill: var(--c-white); opacity: 0.04; }
+.wa-edge { stroke: var(--c-white); stroke-opacity: 0.35; stroke-width: 2; fill: none; }
+.wa-wall { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.7; stroke-width: 3; }
+.wa-lit rect { fill: var(--c-road); }
+.wa-dark { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.7; stroke-width: 3; }
+.wa-door { fill: none; stroke: var(--c-white); stroke-opacity: 0.5; stroke-width: 3; }
+.wa-truck rect, .wa-truck path, .wa-truck circle { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.75; stroke-width: 3; }
+.wa-layer { fill: none; stroke: var(--c-road); stroke-width: 22; stroke-linecap: round; }
+.wa-layer-s { stroke-width: 14; }
+.wa-y { fill: var(--c-road); }
+.wa-line-w { fill: var(--c-white); opacity: 0.8; }
+.wa-stroke, .wa-stroke path { fill: none; stroke: var(--c-white); stroke-opacity: 0.8; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.wa-ink-line { stroke: var(--c-ink); stroke-width: 3; stroke-linecap: round; }
+.wa-phone { fill: var(--c-ink); stroke: var(--c-white); stroke-opacity: 0.8; stroke-width: 4; }
+.wa-tick { fill: none; stroke: var(--c-road); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+.why-words { position: absolute; inset: 12px; display: flex; flex-direction: column; align-items: center; padding: clamp(48px, 9vh, 104px) 24px 0; text-align: center; pointer-events: none; }
+.why-words h1 { color: var(--c-white); max-width: 24ch; margin: 0; }
+.why-words h1 span { display: block; }
+.wh-1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; margin-bottom: 0.5em; }
+.wh-2 { font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; opacity: 0.92; }
+
+.why-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: step; }
+.why-step { margin: 0; }
+.why-pic { margin: 0; border-radius: var(--r); overflow: hidden; background: var(--c-ink); }
+.why-pic svg { display: block; width: 100%; height: auto; }
+.why-step p { margin: 14px 0 0; font-size: 21px; font-weight: 600; line-height: 1.3; color: var(--c-ink); letter-spacing: -0.01em; }
+
+.why-close { padding: 12px; }
+.why-close-in { display: grid; justify-items: center; gap: 0; padding: clamp(64px, 12vh, 120px) 24px; border-radius: 24px; background: var(--c-ink); text-align: center; }
+.why-close .one { margin: 0; color: var(--c-white); font-size: clamp(1.6rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.02em; text-shadow: none; }
+.why-close .rule { margin: 16px auto 36px; }
+
+@media (max-width: 900px) { .why-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .why-hero { padding: 8px; height: auto; min-height: 0; } .why-words { inset: 8px; padding: 48px 18px 0; }
+  .why-frame { border-radius: 20px; height: auto; padding-top: 290px; }
+  .why-art { position: relative; left: -24%; width: 140%; height: auto; }
+  .why-steps { gap: 14px; } .why-step p { font-size: 17px; margin-top: 10px; }
+  .why-close { padding: 8px; } .why-close-in { border-radius: 20px; }
+}

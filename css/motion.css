@@ -1,0 +1,21 @@
+/* motion.css : the motion tokens of the site, copied exactly from .claude/skills/emil-motion/SKILL.md, part The tokens
+   (step 1, November 26, 2026). Every time and curve on a page that loads this file is named from here, never typed. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* almost everything, hover included: starts at once, settles softly */
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);      /* a thing travelling across the screen from one place to another */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);      /* a sheet rising from the bottom edge of a phone */
+  --ease-draw: cubic-bezier(0.645, 0.045, 0.355, 1); /* a line that draws itself, like a hand's stroke */
+  --ease-story: cubic-bezier(0.16, 1, 0.3, 1);       /* a story drawing in a room, inside 900 ms: the harness benchmark's curve (HARNESS_BENCHMARK.md) */
+  --t-off: 100ms;    /* a tick taken off */
+  --t-quick: 150ms;  /* a close, content leaving, a tick put on, a hover, every fade under reduced motion */
+  --t-press: 160ms;  /* a press */
+  --t-open: 200ms;   /* a panel or field opening, a page crossfade, a centred window closing */
+  --t-row: 300ms;    /* a row of a list arriving in turn, the harness benchmark's step (HARNESS_BENCHMARK.md) */
+  --t-enter: 250ms;  /* content arriving after a swap, a height following it, a centred window opening,
+                        a list item, a step turn, a sheet closing */
+  --t-sheet: 400ms;  /* a sheet opening */
+  --t-wait: 100ms;   /* the pause between a confirmation landing and its check mark starting */
+  --t-draw: 500ms;   /* a check mark drawing itself */
+  --t-story: 800ms;  /* the longest one stroke of a story drawing may take */
+  --t-count: 800ms;  /* a number counting to its value */
+}

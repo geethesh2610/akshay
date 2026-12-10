@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Step 1: the fleet size and the welcome back are set before the first paint. On a main site page this reads only the kept fleet size; on The Audit, the size kept beside the result. */(function(d,area,st,home){d.setAttribute("data-js","");d.setAttribute("data-area",area);if(st)d.setAttribute("data-station-page",st);var ids=["5-15","15-up","1-4"],f=null,frag=false;try{var h=location.hash;if(/(^#|&)(fleet|station)=/.test(h)){frag=true;var m=/(?:^#|&)fleet=([^&]+)/.exec(h);if(m){var v=decodeURIComponent(m[1]);if(ids.indexOf(v)>=0)f=v;else if(/^\d+$/.test(v)){var n=+v;f=n<1?null:n<=4?"1-4":n<=14?"5-15":"15-up"}}}var o=JSON.parse(localStorage.getItem("prime.memory.v1")||"null")||{};if(!f){if(area==="audit"&&o.result&&ids.indexOf(o.result.fleet)>=0)f=o.result.fleet;else if(o.fleet&&(o.fleet.by==="site"||o.fleet.by==="link")&&ids.indexOf(o.fleet.id)>=0)f=o.fleet.id}if(home&&!frag&&o.fleet&&o.fleet.by==="site"&&ids.indexOf(o.fleet.id)>=0)d.setAttribute("data-return","")}catch(e){}if(f)d.setAttribute("data-fleet",f)})(document.documentElement,"audit",0,0)</script>
+<script>/* A host that drops the last slash of the address (Vercel does) would break every relative path below. This sets the folder as the base when the slash is missing. */(function(p){if(!/\/$/.test(p)&&!/\.html?$/.test(p))document.write('<base href="'+p+'/">')})(location.pathname)</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Audit: are you audit ready? | Prime Trucking Compliance</title>
+<meta name="description" content="Are you audit ready? Eight questions, four areas, your result in under a minute.">
+<!-- The share card (campaign contract, part 6). On the day the site is staged, write the full address of the picture in og:image and twitter:image, because WhatsApp reads only a full address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prime Trucking Compliance">
+<meta property="og:title" content="Are you audit ready?">
+<meta property="og:description" content="The Audit: eight questions, four areas, your result in under a minute. Free.">
+<meta property="og:image" content="share/audit_card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A clock that reads under 1 minute, 8 questions, beside the words Are you audit ready?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Are you audit ready?">
+<meta name="twitter:description" content="The Audit: eight questions, four areas, your result in under a minute. Free.">
+<meta name="twitter:image" content="share/audit_card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="preload" href="../audit/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../audit/img/hero_rockies_highway_1600.webp" imagesrcset="../audit/img/hero_rockies_highway_800.webp 800w, ../audit/img/hero_rockies_highway_1600.webp 1600w" imagesizes="100vw">
+<link rel="stylesheet" href="../audit/css/home.css">
+<link rel="stylesheet" href="../audit/css/v2.css">
+<link rel="stylesheet" href="../audit/css/modern.css">
+<link rel="stylesheet" href="../audit/css/layer.css">
+<link rel="stylesheet" href="../audit/css/round2.css">
+<link rel="stylesheet" href="../audit/css/round3.css">
+<link rel="stylesheet" href="../audit/css/round4.css">
+<link rel="stylesheet" href="../audit/css/round5.css">
+<link rel="stylesheet" href="../audit/css/sound.css">
+<link rel="stylesheet" href="../audit/css/round6.css">
+<link rel="stylesheet" href="../audit/css/round7.css">
+<link rel="stylesheet" href="../audit/css/round8.css">
+<link rel="stylesheet" href="../audit/css/desk.css">
+<link rel="stylesheet" href="../audit/css/campaign.css">
+<link rel="stylesheet" href="../audit/css/cbar.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.reveal,.area.px img,.area.px figcaption,.lw,.ls{opacity:1!important;transform:none!important;filter:none!important}.layer{height:auto}.layer-stage{position:static;height:auto}.dial-face,.dial-tag,.dial-mid,.hero h1,.hero .lead,.hero .proof,.hero .cta-row,.hero .eyebrow{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="../css/motion.css">
+<link rel="stylesheet" href="../css/fleet.css">
+<script src="../js/fleet_sizes.js"></script>
+<script src="../js/memory.js"></script>
+<script src="../js/fleet.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to the main content</a>
+
+<header class="nav cbar" id="nav">
+  <!-- The campaign's slim bar (campaign contract, part 3): look C's light ground, the final logo leading home. -->
+  <div class="nav-in cbar-in">
+    <a class="brand" translate="no" href="../" aria-label="Prime Trucking Compliance, back to the home page"><img src="../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="122" height="48"></a>
+    <a class="cbar-back" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Prime</a>
+    <a class="cbar-call" href="tel:+17802091000" aria-label="Call 780-209-1000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span class="cbar-num">780-209-1000</span></a>
+    <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Quiet music" title="Quiet music" data-src="../audit/audio/peace_loop.mp3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="snd-body" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="snd-wave" d="M15.3 9.2a4 4 0 0 1 0 5.6"/><path class="snd-wave" d="M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="snd-off" d="M16 9.6l4.6 4.8M20.6 9.6 16 14.4"/></svg></button>
+    <a class="cbar-wa" href="https://wa.me/17802091000" target="_blank" rel="noopener" aria-label="WhatsApp us at 780-209-1000"><svg class="cbar-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span class="cbar-wa-w">WhatsApp us</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="The Audit">
+    <div class="hero-photo" aria-hidden="true"><img width="1600" height="1063" src="../audit/img/hero_rockies_highway_1600.webp" srcset="../audit/img/hero_rockies_highway_800.webp 800w, ../audit/img/hero_rockies_highway_1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <!-- The quiet line (standing decision 117): shown only when a result is kept on this device, no number in it, one tap
+         to audit/result/. js/kept_line.js shows it; with nothing kept it stays hidden. -->
+    <p class="kept-line" id="keptLine" hidden><span class="kl-words">Your result is kept on this device. <a href="../audit/result/">See your result</a></span><button type="button" class="text-btn kl-forget" data-forget>Forget what this site remembers</button></p>
+    <div class="hero-in wrap">
+      <div class="hero-copy">
+        <h1>Are you audit ready?</h1>
+        <div class="cta-row">
+          <a class="btn btn-yellow" href="../audit/check/#start">Start The Audit</a>
+          <a class="btn btn-ghost" id="watchFirst" href="#films" hidden><span class="play-ico" aria-hidden="true"></span>Watch first</a>
+        </div>
+      </div>
+      <div class="dial crisp" role="img" aria-label="Eight questions, under one minute, four areas">
+        <img class="dial-face" src="../audit/fx/clock.svg" width="400" height="400" alt="" aria-hidden="true">
+        <div class="dial-mid"><span class="dial-small">under</span><span class="dial-big">1 min</span><span class="dial-q">8 questions</span></div>
+        <span class="dial-tag t1">Company</span>
+        <span class="dial-tag t2">Drivers</span>
+        <span class="dial-tag t3">Equipment</span>
+        <span class="dial-tag t4">Compliance</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="q1-band" id="q1band" aria-label="Question 1 of The Audit">
+    <div class="wrap">
+      <div class="q1" role="group" aria-labelledby="q1-t">
+        <p class="q1-head">Question 1 of 8 <span aria-hidden="true">·</span> Company</p>
+        <p class="q1-t" id="q1-t">Safety program and accountability</p>
+        <button class="q1-more" type="button" aria-expanded="false" aria-controls="q1-q">Read the full question</button>
+        <p class="q1-q" id="q1-q" hidden>Can you show a current safety program that fits your trucking operation, identify who is responsible for safety, and prove the rules are being followed day to day?</p>
+        <div class="q1-a">
+          <a class="q1-b" href="../audit/check/#q1-0">Yes</a>
+          <a class="q1-b" href="../audit/check/#q1-1">Partly</a>
+          <a class="q1-b" href="../audit/check/#q1-2">No or not sure</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="story" id="layer" aria-labelledby="layer-h">
+    <h2 id="layer-h" class="sr-only">Compliance and safety is one thin layer</h2>
+
+    <div class="beat beat-a" data-beat="a">
+      <div class="wrap beat-grid">
+        <div class="beat-words">
+          <p class="bs"><span class="sr-only">A file in a folder is not compliance.</span><span aria-hidden="true">A file in a folder is not <span class="type" id="typeWord">compliance</span>.</span></p>
+        </div>
+        <figure class="art art-card">
+          <svg class="art-svg" viewBox="0 0 560 315" role="img" aria-label="One paper goes into a closed folder, and its date runs out unseen.">
+            <rect x="160" y="100" width="240" height="170" rx="14" class="box"/>
+            <path d="M160 122 h76 l18 -22 h146" class="box-tab"/>
+            <g class="paper a-drop"><rect x="236" y="20" width="88" height="110" rx="6"/><line x1="250" y1="46" x2="310" y2="46"/><line x1="250" y1="62" x2="300" y2="62"/><line x1="250" y1="78" x2="306" y2="78"/></g>
+            <g class="date-tag a-tag"><rect x="300" y="226" width="116" height="38" rx="19"/><text x="358" y="251">expired</text></g>
+          </svg>
+        </figure>
+      </div>
+    </div>
+
+    <div class="beat beat-b" data-beat="b">
+      <div class="wrap beat-grid">
+        <div class="beat-words">
+          <p class="bs">In your dispatch system, files sit in silos.</p>
+        </div>
+        <figure class="art art-card">
+          <svg class="art-svg" viewBox="0 0 560 315" role="img" aria-label="The expired paper breaks into small blocks, and the blocks settle as three closed boxes named Company, Drivers and Equipment, each with its own files.">
+            <g class="b-old">
+              <rect x="160" y="100" width="240" height="170" rx="14" class="box"/>
+              <path d="M160 122 h76 l18 -22 h146" class="box-tab"/>
+              <g class="paper"><rect x="236" y="90" width="88" height="110" rx="6"/><line x1="250" y1="116" x2="310" y2="116"/><line x1="250" y1="132" x2="300" y2="132"/><line x1="250" y1="148" x2="306" y2="148"/></g>
+              <g class="date-tag"><rect x="300" y="226" width="116" height="38" rx="19"/><text x="358" y="251">expired</text></g>
+            </g>
+            <g class="b-new silos">
+              <g class="silo" transform="translate(22 52)"><rect width="152" height="226" rx="14" class="box"/><text x="76" y="40" class="silo-name">Company</text><rect x="30" y="70" width="52" height="66" rx="5" class="paper-s"/><rect x="70" y="96" width="52" height="66" rx="5" class="paper-s"/></g>
+              <g class="silo" transform="translate(204 52)"><rect width="152" height="226" rx="14" class="box"/><text x="76" y="40" class="silo-name">Drivers</text><rect x="30" y="70" width="52" height="66" rx="5" class="paper-s"/><rect x="70" y="96" width="52" height="66" rx="5" class="paper-s"/></g>
+              <g class="silo" transform="translate(386 52)"><rect width="152" height="226" rx="14" class="box"/><text x="76" y="40" class="silo-name">Equipment</text><rect x="30" y="70" width="52" height="66" rx="5" class="paper-s"/><rect x="70" y="96" width="52" height="66" rx="5" class="paper-s"/></g>
+            </g>
+          </svg>
+          <canvas class="px-cover" width="320" height="180" aria-hidden="true"></canvas>
+        </figure>
+      </div>
+    </div>
+
+    <div class="beat beat-c" data-beat="c">
+      <div class="wrap">
+        <p class="still-line"><span class="fl-l"><span class="fl-key">Fail</span> to</span> <span class="fl-l"><span class="fl-insp">inspect</span>,</span> <span class="fl-l fl-br">expect</span> <span class="fl-l">to <span class="fl-key fl-end">fail.</span></span></p>
+      </div>
+    </div>
+
+    <!-- Round seven (November 21, 2026, the owner's corrections): the result phone stands above the thin layer drawing, the
+         band carries "Compliance & Safety", and the two lines of the old separate block are the drawing's caption. -->
+    <div class="beat beat-d" data-beat="d">
+      <div class="d-warm" aria-hidden="true"></div>
+      <div class="d-rays" aria-hidden="true"></div>
+      <div class="wrap beat-grid d-grid">
+        <div class="beat-words">
+          <p class="bs">Compliance and safety is one thin layer across them. That layer is our work.</p>
+        </div>
+        <!-- The phone loads at once at low priority and sits on a light screen colour (css/campaign.css), so it never shows as an empty dark box (the five design steps, November 25). -->
+        <div class="lit-phone" id="audit">
+          <img src="../audit/frames/check_result.webp" width="390" height="844" alt="The real result screen of The Audit on the owner's phone, shown large: a result of 50 percent, the weakest area, and You are here" loading="eager" fetchpriority="low" decoding="async">
+          <div class="result-words">
+            <h3 class="result-h" id="audit-h">See your result. See your next step.</h3>
+            <a class="btn btn-yellow" href="../audit/check/#start">Start The Audit</a>
+          </div>
+        </div>
+        <figure class="art art-card">
+          <svg class="art-svg" viewBox="0 0 560 315" role="img" aria-label="One yellow layer, Compliance &amp; Safety, runs across the three boxes, Company, Drivers and Equipment, and every file inside them lights up.">
+            <g class="silos">
+              <g class="silo" transform="translate(22 30)"><rect width="152" height="226" rx="14" class="box"/><text x="76" y="40" class="silo-name">Company</text><rect x="30" y="64" width="52" height="66" rx="5" class="paper-s"/><rect x="70" y="88" width="52" height="66" rx="5" class="paper-s"/></g>
+              <g class="silo" transform="translate(204 30)"><rect width="152" height="226" rx="14" class="box"/><text x="76" y="40" class="silo-name">Drivers</text><rect x="30" y="64" width="52" height="66" rx="5" class="paper-s"/><rect x="70" y="88" width="52" height="66" rx="5" class="paper-s"/></g>
+              <g class="silo" transform="translate(386 30)"><rect width="152" height="226" rx="14" class="box"/><text x="76" y="40" class="silo-name">Equipment</text><rect x="30" y="64" width="52" height="66" rx="5" class="paper-s"/><rect x="70" y="88" width="52" height="66" rx="5" class="paper-s"/></g>
+            </g>
+            <g class="d-joins"><line x1="98" y1="190" x2="98" y2="236" class="join"/><line x1="280" y1="190" x2="280" y2="236" class="join"/><line x1="462" y1="190" x2="462" y2="236" class="join"/></g>
+            <rect x="12" y="236" width="536" height="52" rx="26" class="thin-layer d-band"/>
+            <text x="280" y="263" dominant-baseline="central" class="thin-text d-band-text">Compliance &amp; Safety</text>
+          </svg>
+          <figcaption class="d-cap">
+            <p class="d-cap-s">You, a partner and a few of your team play the daily game.</p>
+          <div class="slab-base d-tiles" role="list" aria-label="Where your team plays the daily game"><span class="tile" role="listitem"><svg class="tile-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V14l16-8 16 8v26"/><path d="M4 40h40"/><path d="M18 40V28h12v12"/><path d="M15 19h4M29 19h4"/></svg><b>Office</b></span><span class="tile" role="listitem"><svg class="tile-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 33V15h22v18"/><path d="M26 21h9l7 7v5H26"/><circle cx="12" cy="36" r="4"/><circle cx="34" cy="36" r="4"/></svg><b>Yard</b></span><span class="tile" role="listitem"><svg class="tile-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h40M4 34h40"/><path d="M6 24h7M20 24h8M35 24h7"/></svg><b>Road</b></span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- Stage five (November 24, 2026, the owner's word: "Climax is here"): three small gold shells of the Pixel FX
+           firework burst (00_Knowledge/SHELF/pixelfx, explosions/firework-burst.js, MIT), drawn ahead of time in the
+           page's yellow ramp into fx/firework_gold.webp, circle the Compliance & Safety panel once, behind it. -->
+      <div class="climax-fw" id="climaxFireworks" aria-hidden="true"><span class="fw fw1"></span><span class="fw fw2"></span><span class="fw fw3"></span></div>
+    </div>
+
+  </section>
+
+
+
+  <!-- Soji's trim (November 25, 2026, late evening, item 18): what the main site now carries is gone from the campaign.
+       The peace of mind ending now lives on the home page's second screen, the Greenlight window on home and greenlight/,
+       and the 18 years line on home and proof/. The campaign keeps the opening, question one, the thin layer and the
+       lighting up with the result phone and one Start The Audit, which is its close. -->
+  <!-- The close: one calm photograph, Highway 16 in the Rockies, and one Start The Audit, so the campaign ends on its action. -->
+  <section class="close-band" aria-label="Start The Audit">
+    <img src="../audit/img/drivers_mountain_snow_1600.webp" srcset="../audit/img/drivers_mountain_snow_800.webp 800w, ../audit/img/drivers_mountain_snow_1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="eager" fetchpriority="low" decoding="async">
+    <a class="btn btn-yellow close-go" href="../audit/check/#start">Start The Audit</a>
+  </section>
+
+  
+  <!-- After the fresh review of round three (note 5): Films and its menu link start hidden, so with scripts off no heading
+       stands over nothing; js/home.js shows them when a film set ready: true is drawn. Round six (the owner's go, "videos
+       after old service listing"): the films sit after the services and before the contact card, as one slim row of the
+       smallest thumbnails that slides sideways inside itself on a phone (css/round6.css). -->
+  <section class="videos band-dark films-row" id="films" aria-labelledby="films-h" hidden>
+    <div class="wrap">
+      <h2 id="films-h" class="h-small">Watch. Then take The Audit.</h2>
+      <div class="vid-grid v5 v6" id="vidGrid"></div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer class="foot cfoot">
+  <!-- The campaign's light foot (campaign contract, part 4): the company block whole, call, WhatsApp and the way home. -->
+  <div class="cfoot-wrap cfoot-in">
+    <nav class="cfoot-acts" aria-label="Reach us">
+      <a href="tel:+17802091000">Call 780-209-1000</a>
+      <a href="https://wa.me/17802091000" target="_blank" rel="noopener">WhatsApp 780-209-1000</a>
+      <a href="../">Back to Prime</a>
+    </nav>
+  </div>
+  <div class="cfoot-wrap">
+    <a class="cfoot-credits" href="../credits/">Credits</a>
+  </div>
+  <div class="cfoot-wrap">
+    <div class="cfoot-id">
+      <a href="../" aria-label="Prime Trucking Compliance, back to the home page"><img src="../logo/prime_primary.svg" alt="Prime Trucking Compliance" width="132" height="52"></a>
+      <address translate="no">
+        Prime Trucking Compliance Ltd<br>
+        201 - 9258 34A Ave NW, Edmonton AB T6E 5P4<br>
+        <a href="tel:+17802091000">+1 780-209-1000</a><br>
+        <a href="https://theprimecompliance.com/contact-us">theprimecompliance.com/contact-us</a>
+      </address>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="vidModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Film">
+    <button class="modal-x" id="vidClose" type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <video id="vidPlayer" controls playsinline preload="none"></video>
+    <a class="btn btn-yellow modal-cta" href="../audit/check/#start">Start The Audit</a>
+  </div>
+</div>
+
+<script src="../audit/js/videos.js"></script>
+<script src="../audit/js/services.js"></script>
+<script src="../audit/js/home.js"></script>
+<script src="../audit/js/v2.js"></script>
+<script src="../audit/js/tricks.js"></script>
+<script src="../audit/js/vendor/motion.js"></script>
+<script src="../audit/js/vendor/anime.umd.min.js"></script>
+<script src="../audit/js/modern.js"></script>
+<script src="../audit/js/layer.js"></script>
+<script src="../audit/js/fail_line.js"></script>
+<script src="../audit/js/truck.js"></script>
+<script src="../audit/js/scroll_truck.js"></script>
+<script src="../audit/js/sound.js"></script>
+<script src="../audit/js/lamps.js"></script>
+<script src="../audit/js/desk.js"></script>
+<script src="../js/audit_memory.js"></script>
+<script src="../audit/js/kept_line.js"></script>
+</body>
+</html>

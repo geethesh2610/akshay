@@ -1,0 +1,103 @@
+/* css/turn.css : the turn after a campaign, kept at the core (partials/turn.html, js/turn.js, fx/truck.webp); first
+   shown on The Audit's result (Soji, November 26, 2026: "the said flow of how stuffs works, our old glow,
+   coming when our thin layer is shown to operate from the prospect's non-functioning system shown not working ... that
+   is the area a prospect gets connected on the emotion of peace of mind"). Standing decisions 117, 118 and 122.
+   What it does: dresses one full width band on ink. First his own office as his answers drew it: three boxes, the weak
+   ones dim with an "expired" tag, nothing joining them. Then the thin yellow layer is drawn across, every paper lights
+   one by one, the warm glow rises and stays lit and breathes, and "Hence, peace of mind." comes in. Then one next step.
+   With scripts off the lit end shows. Colours (Soji, Nov 26: "match and sync with the main website, non-negotiable"): the main site's own dress,
+   the light ground, white boxes with ink lines, the road yellow layer and the ink expired tag of how-it-works. What reads it: every campaign page that stamps partials/turn.html (today audit/result/). js: js/turn.js. */
+.turn { scroll-margin-top: 90px; position: relative; isolation: isolate; width: auto; margin: 28px calc(50% - 50vw) 0; padding: clamp(48px, 8vw, 96px) 20px clamp(56px, 8vw, 104px); background: #F7F5F0; color: var(--c-ink); overflow: hidden; text-align: center; font-family: "Plus Jakarta Sans", "Liberation Sans", Arial, sans-serif; }
+.turn-warm { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 1; transition: opacity 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(60% 54% at 50% 56%, rgba(246, 203, 21, 0.30) 0%, rgba(246, 203, 21, 0.10) 50%, rgba(246, 203, 21, 0) 76%); }
+.turn-in { width: min(760px, 100%); margin: 0 auto; }
+.turn-words { display: grid; margin: 0 auto 22px; max-width: 30ch; }
+.turn-w { grid-area: 1 / 1; margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; color: var(--c-ink); opacity: 0; transform: translateY(10px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.turn-w small { display: block; margin-top: 8px; font-size: clamp(17px, 2vw, 21px); font-weight: 500; letter-spacing: 0; color: var(--body); }
+.turn-fig { margin: 0 auto; max-width: 640px; }
+.turn-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.turn-svg .t-frame { fill: var(--c-white); stroke: var(--c-ink); stroke-opacity: 0.25; stroke-width: 2; transition: stroke-opacity 1.2s ease, filter 1.6s ease; }
+.turn-svg .t-name { fill: var(--c-ink); font-size: 26px; font-weight: 700; text-anchor: middle; }
+.turn-svg .t-pct { fill: var(--c-ink); font-size: 24px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; transition: opacity 0.8s ease; }
+.turn-svg .t-paper rect { stroke: var(--c-ink); stroke-width: 2; transition: fill 1s ease, fill-opacity 1s ease, filter 1.4s ease; }
+.turn-svg .t-paper path { fill: none; stroke: var(--c-ink); stroke-opacity: 0.5; stroke-width: 2.5; stroke-linecap: round; }
+.turn-svg .t-tag { transition: opacity 0.6s ease; }
+.turn-svg .t-tag rect { fill: var(--c-ink); }
+.turn-svg .t-tag text { fill: var(--c-white); font-size: 18px; font-weight: 600; text-anchor: middle; }
+.turn-svg .t-joins line { stroke: var(--c-ink); stroke-opacity: 0.4; stroke-width: 2.5; stroke-dasharray: 4 6; transition: opacity 0.6s ease 0.9s; }
+.turn-svg .t-band { fill: var(--c-road); transform-box: fill-box; transform-origin: left center; transition: transform 1.3s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.turn-svg .t-band-name { fill: var(--c-ink); font-size: 26px; font-weight: 700; text-anchor: middle; dominant-baseline: central; transition: opacity 0.6s ease 1s; }
+.turn-end { margin-top: 26px; transition: opacity 0.8s ease, transform 0.8s ease; }
+.turn-peace { margin: 0 0 22px; font-size: clamp(30px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: var(--c-ink); }
+.turn-fail { margin: 0 0 22px; font-size: clamp(20px, 3vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--c-ink); }
+.turn-go { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--c-road); color: var(--c-ink); font-size: 17px; font-weight: 600; line-height: 1; font-family: inherit; text-decoration: none; transition: background-color 0.15s ease; }
+.turn-go:hover { background: var(--c-road-press); }
+.turn-go:focus-visible, .turn-again:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 3px; }
+.turn-again { display: block; margin: 16px auto 0; min-height: 44px; padding: 0 12px; background: none; border: 0; color: var(--c-ink); font-size: 16px; font-weight: 600; line-height: 1; font-family: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; cursor: pointer; }
+
+/* The lit end: the state with scripts off, and the last state of the turn. */
+.turn .turn-w3 { opacity: 1; transform: none; }
+.turn-svg .t-paper rect { fill: var(--c-road); fill-opacity: 0.9; filter: drop-shadow(0 0 8px rgba(246, 203, 21, 0.7)); }
+.turn-svg .t-frame { stroke-opacity: 0.6; }
+.turn-svg .t-tag, .turn-svg .t-pct { opacity: 0; }
+
+/* The turn, step by step (js adds armed, then today, layer and lit). Today: papers as his answers left them. */
+.turn.armed .turn-w3 { opacity: 0; transform: translateY(10px); }
+.turn.armed .turn-end { opacity: 0; transform: translateY(10px); pointer-events: none; }
+.turn.armed .turn-warm { opacity: 0; }
+.turn.armed .t-band { transform: scaleX(0); }
+.turn.armed .t-band-name, .turn.armed .t-joins line { opacity: 0; }
+.turn.armed .t-paper rect { fill: #EFECE5; fill-opacity: 1; filter: none; }
+.turn.armed .t-frame { stroke-opacity: 0.25; }
+.turn.armed .t-pct { opacity: 1; }
+.turn.armed:not(.lit) .t-box.ok .t-paper.on rect { fill: var(--c-road); fill-opacity: 0.32; }
+.turn.armed:not(.lit) .t-box.low .t-frame { stroke-dasharray: 8 7; stroke-opacity: 0.5; }
+.turn.armed:not(.lit) .t-box.low .t-tag { opacity: 1; }
+.turn.armed.today .turn-w1 { opacity: 1; transform: none; }
+.turn.armed.layer .turn-w1 { opacity: 0; transform: translateY(-10px); }
+.turn.armed.layer .turn-w2 { opacity: 1; transform: none; }
+.turn.armed.layer .t-band { transform: scaleX(1); }
+.turn.armed.layer .t-band-name, .turn.armed.layer .t-joins line { opacity: 1; }
+.turn.armed.lit .turn-w2 { opacity: 0; transform: translateY(-10px); }
+.turn.armed.lit .turn-w3 { opacity: 1; transform: none; }
+.turn.armed.lit .turn-warm { opacity: 1; }
+.turn.armed.lit .t-tag, .turn.armed.lit .t-pct { opacity: 0; }
+.turn.armed.lit .t-box .t-frame { stroke-opacity: 0.6; }
+.turn.armed.lit .t-paper rect { fill: var(--c-road); fill-opacity: 0.9; filter: drop-shadow(0 0 8px rgba(246, 203, 21, 0.7)); transition-delay: var(--d, 0s); }
+.turn-svg .t-halo { fill: var(--c-road); opacity: 0.85; }
+.turn.armed .t-halo { opacity: 0; transition: opacity 1.6s ease; }
+.turn.armed.lit .t-halo { opacity: 0.85; animation: turnHalo 2.2s ease-in-out 1.6s infinite alternate; }
+.turn.armed.lit .t-band { animation: turnBreath 2.2s ease-in-out 1.6s infinite alternate; }
+.turn.armed.lit .t-band-name { animation: turnText 2.2s ease-in-out 1.6s infinite alternate; }
+.turn.armed.done .turn-end { opacity: 1; transform: none; pointer-events: auto; }
+@keyframes turnBreath { from { filter: drop-shadow(0 0 10px rgba(246, 203, 21, 0.75)); } to { filter: drop-shadow(0 0 26px rgba(246, 203, 21, 1)); } }
+@keyframes turnHalo { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes turnText { from { filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); } to { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); } }
+@media (max-width: 600px) {
+  .turn-svg .t-name { font-size: 30px; }
+  .turn-svg .t-band-name { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-warm, .turn-w, .turn-end, .turn-svg .t-paper rect, .turn-svg .t-frame, .turn-svg .t-band,
+  .turn-svg .t-band-name, .turn-svg .t-tag, .turn-svg .t-pct, .turn-svg .t-halo { transition: none !important; animation: none !important; }
+  .t-truck { animation: none !important; }
+}
+.turn .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.turn-ol { margin: -6px auto 26px; }
+.turn-ol .one { margin-top: 0; }
+.turn.armed:not(.done) .turn-ol .w, .turn.armed:not(.done) .turn-ol .rule, .turn.armed:not(.done) .turn-ol .label .l, .turn.armed:not(.done) .turn-ol .label .dot { opacity: 0; }
+/* The one line as the home page shows it (closed): a plate of the main site's ink, so the white words and the
+   peacock glow play exactly as on the first screen. */
+.turn-ol { padding: 18px 16px 20px; border-radius: 20px; background: var(--c-ink); max-width: 620px; }
+/* The two small trucks (Soji, Nov 26: "make the trucks even small, pixel fx kind"). Placed in parts of the drawing's
+   600 by 338 grid, so they keep their place at every width: one art pixel to one unit, crisp pixels; sizes-ok: art pixels of the drawing, not a fleet size. */
+.turn-fig { position: relative; }
+.t-trucks { position: absolute; inset: 0; pointer-events: none; }
+.t-truck { position: absolute; display: block; image-rendering: pixelated; background-repeat: no-repeat; filter: drop-shadow(0 1px 2px rgba(13, 13, 17, 0.35)); opacity: 1; }
+.t-truck-side { left: 2%; top: 65.98%; width: 11%; aspect-ratio: 66 / 27; background-image: url("../fx/truck.webp"); background-size: 400% 100%;
+  animation: tSide 11s cubic-bezier(0.45, 0, 0.55, 1) infinite, tWheels 0.42s steps(4) infinite; }
+.t-truck-two { left: 2%; top: 65.98%; width: 11%; aspect-ratio: 66 / 27; background-image: url("../fx/truck.webp"); background-size: 400% 100%;
+  animation: tSide 11s cubic-bezier(0.45, 0, 0.55, 1) -5.5s infinite, tWheels 0.42s steps(4) infinite; }
+@keyframes tSide { 0% { transform: translateX(0); opacity: 0; } 5%, 93% { opacity: 1; } 100% { transform: translateX(772%); opacity: 0; } }
+@keyframes tWheels { from { background-position: 0% 0; } to { background-position: 133.333% 0; } }
+.turn.armed:not(.layer) .t-truck { opacity: 0; animation: none; }

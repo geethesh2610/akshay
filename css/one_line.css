@@ -1,0 +1,41 @@
+/* one_line.css : the one line, "The office behind your office.", under the home page's three lines, exactly as on
+   00_Knowledge/Growth/work/jobs/why_Nov25/ONE_LINE.html in its first dress, white words on the peacock line (Soji,
+   November 26, 2026, items 24 and 25: "its perfect"; "(1) Yes"). The rules are that page's stage rules with its block
+   "Nov 26, his changes", scoped to .ol (the first screen's words) and .ol-close (the Why page's close); nothing else is
+   changed. "Peace of mind." sits lower with a line of air and a fifth bigger, with its soft breeze; the peacock line draws
+   and flows; "Compliance & Safety", "Intelligence + AI" and "Experts" glow in turn, one second apart, in one row on a
+   computer and each on its own line on a phone. The peacock colours come from css/colours.css and are used here only.
+   With reduced motion asked, all of it stands still. js/site.js splits "Peace of mind." into letters and adds "play".
+   What reads it: index.html and why-we-exist/index.html. */
+.ol .hook > span, .ol h1 > span { display: block; }
+.ol #pom { margin-top: .85em; font-size: 1.2em; white-space: nowrap; }
+.ol .one { margin: clamp(16px, 2.6vw, 28px) 0 0; color: var(--c-white); font-size: clamp(1.1rem, 2.2vw, 1.9rem); font-weight: 600; letter-spacing: -0.01em; text-shadow: 0 1px 10px rgba(13, 13, 17, .45); }
+.ol .w, .ol .label .l, .ol .label .dot { display: inline-block; }
+.ol .label .dot { margin: 0 .5em; }
+.ol .rule { display: block; height: 4px; border-radius: 2px; margin: 10px auto 0; width: min(27ch, 86%); background: var(--c-peacock); background-size: 200% 100%; position: relative; overflow: hidden; font-size: clamp(1.1rem, 2.2vw, 1.9rem); }
+.ol .rule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .95) 50%, transparent 100%); transform: translateX(-110%); }
+.ol .label { margin: 10px 0 0; color: var(--c-white); font-size: clamp(.86rem, 1.4vw, 1.12rem); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 3px rgba(13, 13, 17, .7), 0 1px 12px rgba(13, 13, 17, .6); }
+.ol .label .l { opacity: .8; }
+.ol .label .l:nth-child(1) { --g: var(--c-peacock-1); } .ol .label .l:nth-child(3) { --g: var(--c-peacock-2); } .ol .label .l:nth-child(5) { --g: var(--c-peacock-3); }
+.ol.play .w { animation: ol-rise .55s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.35s + var(--i) * .1s); }
+.ol.play .rule { animation: ol-draw .7s cubic-bezier(.3, .7, .2, 1) 1.15s both, ol-flow 9s linear 1.85s infinite; transform-origin: left center; }
+.ol.play .label .dot { animation: ol-rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(1.75s + var(--j, 0) * .28s); }
+.ol.play .label .l { animation: ol-risel .5s cubic-bezier(.2, .7, .2, 1) both, ol-glow 6s ease-in-out infinite; animation-delay: calc(1.75s + var(--j, 0) * .28s), calc(3.4s + var(--j, 0) * 1s); }
+.ol.play .rule::after { animation: ol-passloop 6s ease-in-out 2.75s infinite both; }
+.ol .bw { display: inline-block; white-space: nowrap; } .ol .b { display: inline-block; transform-origin: 50% 100%; }
+.ol.play .b { animation: ol-breeze 5.5s ease-in-out infinite; animation-delay: calc(3.6s + var(--k) * 75ms); }
+@keyframes ol-rise { from { opacity: 0; transform: translateY(.6em); } to { opacity: 1; transform: none; } }
+@keyframes ol-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ol-risel { from { opacity: 0; transform: translateY(.6em); } to { opacity: .8; transform: none; } }
+@keyframes ol-flow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+@keyframes ol-passloop { 0% { transform: translateX(-110%); } 16%, 100% { transform: translateX(110%); } }
+@keyframes ol-breeze { 0%, 24%, 100% { transform: none; } 7% { transform: translate(.025em, -.045em) rotate(-2deg) skewX(-5deg); } 15% { transform: translate(.01em, .015em) rotate(1deg) skewX(2deg); } }
+@keyframes ol-glow {
+  0%, 22%, 100% { opacity: .78; color: #fff; transform: none; text-shadow: 0 1px 3px rgba(13, 13, 17, .7), 0 1px 12px rgba(13, 13, 17, .6); }
+  4%, 13% { opacity: 1; color: rgb(var(--g)); transform: scale(1.03); text-shadow: 0 1px 2px rgba(13, 13, 17, .9), 0 0 10px rgba(var(--g), .95), 0 0 24px rgba(var(--g), .85), 0 0 46px rgba(var(--g), .55); }
+}
+@media (prefers-reduced-motion: reduce) { .ol.play .w, .ol.play .rule, .ol.play .label .l, .ol.play .label .dot, .ol.play .rule::after, .ol.play .b { animation: none; } .ol .label .l { opacity: 1; } }
+@media (max-width: 760px) { .ol .label .dot { display: none; } .ol .label .l { display: block; line-height: 1.7; } }
+/* From the same block of the demo: the hook's width is free, and the shade reaches lower, under the line. */
+.hero .hero-words.ol { background: linear-gradient(180deg, rgba(20, 34, 52, .4) 0%, rgba(20, 34, 52, .2) 55%, rgba(20, 34, 52, .14) 72%, rgba(20, 34, 52, 0) 85%); }
+.hero .ol h1 { max-width: none; }

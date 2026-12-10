@@ -1,0 +1,72 @@
+/* moments-lessons-filings.css : the page styles of three inner pages of look C: when-it-happens/, driver-lessons/ and
+   set-up-and-filings/ (November 26, 2026). It only adds the parts these pages need (the hook's second line on the first
+   screen, the drawings on soft white cards, framed photographs beside their words, the seven lesson cards, the credits
+   of the page). Every colour, corner and shadow is a token of css/site.css, which every page links first.
+   What reads it: those three pages, linked after site.css. What it writes: nothing. Who calls it: the browser.
+   Who edits it: the builder of these three pages; written by hand beside look_c_pages_mlf.py in the job's build folder. */
+
+/* The first screen: look A's hook in white, its second line a little smaller. */
+.hero-lead { margin-top: 18px; color: #fff; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 500; line-height: 1.4; max-width: 26ch; }
+
+/* A drawing kept from look A, on a soft white card. A drawing that reads across on a computer is drawn again down the
+   screen for a phone (.only-wide and .only-narrow). */
+.road-card svg.only-narrow { display: none; }
+@media (max-width: 767px) { .road-card svg.only-wide { display: none; } .road-card svg.only-narrow { display: block; } }
+.road-card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 36px 32px 28px; color: var(--ink); }
+.road-card svg { overflow: visible; }
+.road-card text { font-family: var(--font); fill: var(--ink); font-weight: 600; }
+.road-card .d-muted { fill: var(--quiet); font-weight: 500; }
+.road-card .d-route { stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 3 7; stroke-linecap: round; fill: none; }
+.road-card .d-node { fill: var(--ground); stroke: var(--line); stroke-width: 2; }
+.road-card .d-node--on { fill: var(--ok-bg); stroke: var(--ok); }
+.road-card a { cursor: pointer; }
+.road-card a .d-node { transition: fill 0.15s ease, stroke 0.15s ease; }
+.road-card a:hover .d-node, .road-card a:focus-visible .d-node { fill: var(--go); stroke: var(--ink); }
+.road-card a:hover text, .road-card a:focus-visible text { text-decoration: underline; }
+.steps-card { max-width: 900px; margin: 0 auto; }
+.road-three { max-width: 1100px; margin: 0 auto; }
+.permits-card { max-width: 1100px; margin: 0 auto; }
+
+/* A moment or a filing: a framed photograph beside its hook; every second one turns round. */
+.framed { margin: 0; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; background: var(--ground-2); }
+.framed img { width: 100%; height: 100%; object-fit: cover; }
+.moment .hook h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
+.moment .hook .step-n { background: var(--card); }
+.moment .more .list { margin-top: 12px; }
+.moment .more .ask { margin-top: 14px; }
+
+/* The seven lessons: four cards over three on a computer, two across on a phone, the last one wide. */
+.lesson-tiles { grid-template-columns: repeat(12, 1fr); }
+.lesson-tiles .card { margin: 0; grid-column: span 3; display: flex; flex-direction: column; }
+.lesson-tiles .card:nth-child(n + 5) { grid-column: span 4; }
+.lesson-tiles img { aspect-ratio: 4 / 3; }
+.lesson-tiles .card-words { padding: 14px 18px 16px; flex: 1; }
+.lesson-tiles h3 { font-size: 18px; margin: 0; line-height: 1.3; }
+
+/* The permits: the part that opens on a tap sits under the drawing. */
+.permits-card + .more { display: block; max-width: 760px; margin: 32px auto 0; }
+.permits-card + .more > p { margin-left: auto; margin-right: auto; text-align: left; }
+
+/* The credits of the photographs of this page, behind a tap, as in the foot. */
+.page-credits { padding: 20px 0 8px; }
+.page-credits .credits { margin-top: 0; }
+.page-credits ul a { color: var(--quiet); }
+
+@media (max-width: 900px) {
+  .lesson-tiles { grid-template-columns: 1fr 1fr; }
+  .lesson-tiles .card, .lesson-tiles .card:nth-child(n + 5) { grid-column: span 1; }
+  .lesson-tiles .card:last-child { grid-column: 1 / -1; }
+  .lesson-tiles .card:last-child img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 600px) {
+  .hero-lead { font-size: 1.15rem; }
+  .road-card { padding: 20px 16px 16px; }
+  .lesson-tiles { gap: 12px; }
+  .lesson-tiles .card-words { padding: 10px 12px 12px; }
+  .lesson-tiles h3 { font-size: 16px; }
+  .moment .hook h2 { font-size: 1.6rem; }
+  .close .btn-line { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .road-card a .d-node { transition: none; }
+}

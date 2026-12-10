@@ -1,0 +1,17 @@
+/* colours.css : the one file of colour names for the core and every campaign (standing decision 118, November 25, 2026;
+   the whole site build, November 26). What it does: names the brand's three colours, ink, white and road yellow, and the
+   peacock colours that belong to the one line "The office behind your office." and to nothing else.
+   The How drawing (css/how.css) and the one line use only these names: primary on light at the core, reverse on ink
+   in a campaign; yellow is the layer and the thing to tap. What reads it: every page of look C that shows the How
+   drawing or the one line, and The Audit's pages that show the meter. It writes nothing. */
+:root {
+  --c-ink: #231F20;
+  --c-white: #FFFFFF;
+  --c-road: #F6CB15;
+  --c-road-press: #E2B800;
+  /* the peacock line's own colours, used under the one line only */
+  --c-peacock: linear-gradient(90deg, #2B5BD7 0%, #19A7B8 17%, #1FA36B 33%, #F6CB15 50%, #1FA36B 67%, #19A7B8 83%, #2B5BD7 100%);
+  --c-peacock-1: 127, 231, 224;
+  --c-peacock-2: 155, 240, 184;
+  --c-peacock-3: 255, 226, 122;
+}
