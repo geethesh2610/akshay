@@ -4,7 +4,7 @@
    answer to question one carried in from the landing as #q1-0, #q1-1 or #q1-2). When the engine shows the result, it
    reads the engine's own result and band from the engine's WhatsApp link, works out the four area results by the
    team's rule (Yes 100, Partly 50, No or not sure 0, two questions to an area), checks that they agree with the
-   engine, saves them with window.AuditMemory, draws "The areas to look at first" and writes his result into the
+   engine, saves them with window.AuditMemory, fills the result's parts and writes his result into the
    message of "Request your audit readiness review". The engine, its words, its scoring and its bands are untouched;
    this file only listens and reads.
    What it reads: the page's #qcount, #answers, #result, #waBtn and location.hash; window.CHECK; window.AuditMemory;
@@ -65,7 +65,7 @@
       if (mine !== e.score && window.console) console.warn("The Audit: the area results do not add up to the engine's result; the engine's result is kept.");
     }
     if (M && a) { M.save(r); r = M.read() || r; }
-    if (V && a) V.render(document.getElementById("lookFirst"), r, answers);
+    if (V && a) V.render(r, answers);
     var review = document.getElementById("reviewBtn");
     if (V && review) review.href = V.reviewHref(r);
   }

@@ -18,6 +18,7 @@
   function draw(r) {
     if (!r || !r.areas) return;
     meters.forEach(function (m) {
+      if (m.closest("#check")) return; /* above the questions it counts this round only, never a result kept from before */
       m.classList.add("has-result");
       parts(m).forEach(function (p, i) {
         if (!p) return; var pct = r.areas[i];

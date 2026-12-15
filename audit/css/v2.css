@@ -132,13 +132,6 @@
 
 /* The four tricks (Nov 19, 2026, evening). Brief: 00_Knowledge/Growth/work/jobs/site_home_four_tricks_Nov19/CHIEF_RULING.md */
 /* Trick three: question 1 of The Audit on the first screen; each answer opens The Audit at question 2 with it kept */
-.q1 { margin-top: 26px; max-width: 520px; padding: 16px 18px 18px; border: 1px solid rgba(255,255,255,0.16); border-radius: 6px; background: rgba(13,13,17,0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; flex-direction: column; gap: 6px; }
-.q1-head { margin: 0; font-size: 14px; color: var(--mute); letter-spacing: 0.04em; }
-.q1-t { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; color: #F4F2EF; }
-.q1-q { margin: 0; font-size: 15px; line-height: 1.45; color: #D9D5CF; }
-.q1-a { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.q1-b { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 6px; border: 1px solid #4A4A56; background: #16161C; color: #F4F2EF; font-weight: 700; font-size: 16px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
-.q1-b:hover, .q1-b:focus-visible { border-color: var(--yellow); background: #1D1D24; }
 
 /* Trick two: How it works is one loop. Arrows join the three stations; the dashed line returns to the owner */
 .how-grid { grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr); gap: 0; align-items: center; }
@@ -175,14 +168,9 @@
 .vid-grid.v6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .vid-grid.v6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Fresh review fixes (Nov 19, evening): the long question behind one tap; both first buttons on one line on a phone; the loop closes on a phone */
-.q1-more { align-self: flex-start; background: none; border: 0; padding: 0; min-height: 44px; color: var(--yellow); font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.q1-q[hidden] { display: none; }
 @media (max-width: 600px) {
   .hero .cta-row { flex-wrap: nowrap; gap: 10px; margin-top: 26px; }
   .hero .cta-row .btn { min-height: 52px; padding: 0 18px; font-size: 16px; }
-  .q1 { margin-top: 18px; padding: 14px 16px 12px; }
-  .q1-more { order: 5; }
-  .q1-q { order: 6; }
 }
 @media (max-width: 1000px) {
   .how-grid { position: relative; padding-left: 26px; }

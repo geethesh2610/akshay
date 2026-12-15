@@ -133,8 +133,3 @@
   .fail-line { font-size: 24px; }
   .how-game .game-line { font-size: 21px; }
 }
-
-/* Step 1: the hero ends at the fold when the welcome back strip stands above it. */
-html[data-return] { --back: 64px; }
-@media (max-width: 600px) { html[data-return] { --back: 100px; } }
-html[data-return] .hero { height: calc(100svh - var(--bar) - var(--back, 0px)); }

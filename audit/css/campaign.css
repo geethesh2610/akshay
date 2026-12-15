@@ -36,7 +36,6 @@ html { scroll-padding-top: calc(var(--c-bar) + 12px); }
 @media (max-width: 600px) { .kept-line { font-size: 14px; } }
 
 /* ---------- the opening block 3b, behind a tap under question one, at both widths ---------- */
-.q1-band details.open-more { display: block; margin-top: 28px; text-align: center; }
 .open-more .open-stmt { text-align: left; }
 .open-sum { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: #E2DED8; font: 600 17px/1.3 var(--c-font); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(226, 222, 216, 0.45); }
 .open-sum::-webkit-details-marker { display: none; }
@@ -87,8 +86,6 @@ html:not(.js) .shine .bw, .shine .bw { -webkit-text-fill-color: currentColor; }
 .area-more .area-desk { margin-top: 16px; }
 
 /* ---------- the proof line, word for word, now at the top of question one's band (the first screen keeps 30 words) ---------- */
-.q1-band .q1-proof { display: block; margin: 0 auto 28px; max-width: 640px; text-align: center; font-size: 17px; line-height: 1.5; color: #E2DED8; }
-@media (max-width: 600px) { .q1-band .q1-proof { font-size: 16px; margin-bottom: 22px; } }
 
 /* ---------- Greenlight's two paragraphs, behind a tap on a computer ---------- */
 .gl-more { margin-top: 18px; }
@@ -110,7 +107,3 @@ html:not(.js) .shine .bw, .shine .bw { -webkit-text-fill-color: currentColor; }
    loads at once (index.html) and its screen is light while the picture comes in. */
 .lit-phone img { background: #F7F5F0; }
 /* Soji's trim (November 25, 2026, item 18): the campaign closes on one calm photograph and one Start The Audit. */
-.close-band { position: relative; display: grid; place-items: end center; min-height: min(86svh, 760px); overflow: hidden; background: #1D2630; }
-.close-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.close-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13, 13, 17, 0.55) 0%, rgba(13, 13, 17, 0) 45%); }
-.close-band .close-go { position: relative; z-index: 1; margin-bottom: max(72px, 12svh); }

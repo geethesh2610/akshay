@@ -167,7 +167,7 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 /* The Audit on every page (November 25, 2026; the campaign contract, part 2): the small entry at the top of the foot,
    the clock, the question and the button, the same for every visitor. A result shows only inside the micro-site (decision 117). */
-.foot-audit { position: relative; isolation: isolate; display: flex; align-items: center; gap: 24px; padding: 28px 32px; margin-bottom: 48px; border-radius: var(--r); overflow: hidden; background: #1D2630; color: #fff; }
+.foot-audit { position: relative; isolation: isolate; display: flex; align-items: center; gap: 24px; padding: 28px 32px; margin-bottom: 40px; border-radius: var(--r); overflow: hidden; background: #1D2630; color: #fff; }
 .fa-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .foot-audit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 34, 52, 0.82) 0%, rgba(20, 34, 52, 0.55) 55%, rgba(20, 34, 52, 0.2) 100%); }
 .fa-clock { flex: none; width: 88px; height: 88px; border-radius: 50%; }
@@ -181,14 +181,17 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 .foot-audit :focus-visible { outline-color: #fff; }
 
 /* Foot */
-.foot { padding: 56px 0 40px; border-top: 1px solid var(--line); background: var(--ground); font-size: 15px; }
-.foot-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: start; }
-.foot-id img { height: 44px; width: auto; margin-bottom: 18px; }
-.foot address { font-style: normal; line-height: 1.7; color: var(--body); }
-.foot address a { color: var(--ink); }
-.foot-menu { display: grid; grid-template-columns: repeat(3, auto); gap: 10px 28px; justify-content: end; }
-.foot-menu a { text-decoration: none; color: var(--ink); white-space: nowrap; }
-.foot-menu a:hover { text-decoration: underline; }
+.foot { padding: 40px 0 24px; border-top: 1px solid var(--line); background: var(--ground); font-size: 15px; }
+.foot-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 3fr) auto; gap: 32px 48px; align-items: start; padding-bottom: 36px; }
+.foot-id img { height: 48px; width: auto; margin: -8px 0 12px -7px; } /* the file has clear space round the mark; this lines the mark up with the text */
+.foot-id p { max-width: 18ch; color: var(--ink); font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+.foot-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-style: normal; line-height: 1.6; }
+.foot-col h2 { margin-bottom: 4px; color: var(--quiet); font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+.foot-col a, .foot-small a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.foot-col a:hover, .foot-small a:hover { text-decoration: underline; }
+.foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 14px; }
+.foot-small { display: flex; gap: 24px; }
 .credits { margin-top: 36px; }
 .credits summary { font-size: 14px; }
 .credits ul { margin: 12px 0 0; padding-left: 18px; color: var(--quiet); font-size: 13px; line-height: 1.6; }
@@ -312,8 +315,10 @@ a.card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .split.flip > :first-child { order: 0; }
   .cards.four { grid-template-columns: 1fr 1fr; }
   .cards.three { grid-template-columns: 1fr; }
-  .foot-grid { grid-template-columns: 1fr; }
-  .foot-menu { justify-content: start; grid-template-columns: repeat(2, auto); }
+  .foot-main { grid-template-columns: minmax(0, 3fr) auto; }
+  .foot-id { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .foot-id img { margin-bottom: -8px; }
+  .foot-id p { max-width: none; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
@@ -360,8 +365,15 @@ a.card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .fa-q { font-size: 22px; }
   .fa-btn { width: 100%; }
   /* step D (November 25): every tap target on a phone is 44 px tall */
-  .foot-menu { gap: 0 28px; }
-  .foot-menu a, .links a, .fa-q { display: inline-flex; align-items: center; min-height: 44px; }
+  /* the three columns and the ways to reach us stand two by two */
+  .foot-main { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 16px; padding-bottom: 20px; }
+  .foot-menu { display: contents; }
+  .foot-id p { font-size: 16px; text-align: right; }
+  .foot-col { gap: 0; }
+  .foot-col h2 { margin: 0; }
+  .foot-reach span { padding-top: 8px; }
+  .foot-end { padding-top: 8px; }
+  .foot-col a, .foot-small a, .links a, .fa-q { display: inline-flex; align-items: center; min-height: 44px; }
   .more summary, .credits summary { min-height: 44px; }
   .brand { display: inline-flex; align-items: center; min-height: 44px; }
 }
@@ -450,8 +462,4 @@ a.hero-card:hover .hc-go { background: #E2B800; }
 .meet-photo { margin: 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 9; }
 .meet-photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) { .meet-top { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 24px; } }
-
-/* Stage 3: the footer ends on the logo and the company line (November 27, 2026). */
-.foot-menu-row { margin-bottom: 40px; }
-.foot-menu-row .foot-menu { justify-content: flex-start; }
-.foot-id-row { border-top: 1px solid var(--line); padding-top: 32px; }
+@media (max-width: 380px) { .foot-col a, .foot-col span { font-size: 14px; } }

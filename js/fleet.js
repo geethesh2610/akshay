@@ -107,7 +107,6 @@
       if (w && !w.hasAttribute("data-done")) wayLine(block, id);
       block.classList.toggle("has-mem", !!id);
     });
-    var strip = document.querySelector(".fleet-back"); if (strip && !strip.hasAttribute("data-done")) fillStrip(strip);
     refused();
   }
 
@@ -122,33 +121,6 @@
     }
   }
 
-  /* The welcome back strip on the home page: his size and a way back to his last step, never the result. */
-  var GO = { "door": "#ways", "gap": "how-it-works/", "say-yes": "contact/#meet", "room": "contact/#meet" };
-  function fillStrip(strip) {
-    var p = M.place(), s = p.fleet && p.fleet.by === "site" ? F.byId(p.fleet.id) : null;
-    var lab = strip.querySelector(".fb-size"), go = strip.querySelector(".fb-go");
-    if (lab) lab.textContent = s ? "Fleet size: " + s.label + "." : "";
-    if (go) go.setAttribute("href", GO[p.station] || "#ways");
-  }
-  function strip(script) {
-    var el = script && script.closest(".fleet-back"); if (!el) return;
-    fillStrip(el);
-    var again = el.querySelector(".fb-again");
-    if (again) again.addEventListener("click", function () {
-      var h0 = el.offsetHeight, body = el.querySelector(".fb-body"), done = el.querySelector(".fb-done");
-      M.forget(); paint(); el.setAttribute("data-done", "");
-      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) { body.hidden = true; done.hidden = false; html.removeAttribute("data-return"); done.focus(); return; }
-      body.classList.add("fp-out"); body.inert = true;
-      setTimeout(function () {
-        el.style.height = h0 + "px"; body.hidden = true; done.hidden = false; done.classList.add("fp-in");
-        var h1 = 48; requestAnimationFrame(function () { el.classList.add("fb-moving"); el.style.height = h1 + "px"; done.classList.remove("fp-in"); });
-        setTimeout(function () { el.classList.remove("fb-moving"); el.style.height = ""; el.classList.add("fb-is-done"); }, 260);
-        done.focus();
-      }, 150);
-    });
-  }
-
   /* The Audit's fleet card, filled from check.data.js when the page loads; it stands inside the result screen. */
   function card(el) {
     if (!el || el.getAttribute("data-built")) return;
@@ -161,7 +133,7 @@
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-forget]");
-    if (b && !b.classList.contains("fb-again")) { e.preventDefault(); forget(b); }
+    if (b) { e.preventDefault(); forget(b); }
   });
   window.addEventListener("sitememory:change", function () { paint(); });
 
@@ -183,5 +155,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
   window.addEventListener("hashchange", function () { if (!audit() && M.door()) paint(); });
 
-  window.FleetPick = { build: build, strip: strip, card: card, paint: paint, W: W };
+  window.FleetPick = { build: build, card: card, paint: paint, W: W };
 })();

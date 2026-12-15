@@ -393,7 +393,7 @@
         items.push(ch);
       });
     });
-    $$("main .btns > *, main > section > .wrap > .more.centre, main .doors, main .reviews, .foot-menu a, .foot-id").forEach(function (el) { if (items.indexOf(el) < 0) items.push(el); });
+    $$("main .btns > *, main > section > .wrap > .more.centre, main .doors, main .reviews, .foot-id, .foot-main .foot-col").forEach(function (el) { if (items.indexOf(el) < 0) items.push(el); });
     /* paragraphs that will rise line by line wait hidden (no flash) until headings() splits them */
     var lines = items.filter(lineable);
     items = items.filter(function (el) { return lines.indexOf(el) < 0; });
@@ -563,6 +563,16 @@
     /* Questions: the office photograph opens from below and drifts */
     var faqPhoto = $(".faq-photo");
     if (faqPhoto) clipOpen(faqPhoto, [100, 0, 0, 0, 0], { rest: 1.1, drift: 4 });
+
+    /* The films: the dark screen rises, its photograph settles, the play mark pops and the four rows follow in turn */
+    var films = $(".fm-box");
+    if (films) {
+      onSeen(films)
+        .from(films, { y: 70, autoAlpha: 0, duration: 1.3, ease: "prime", clearProps: "transform,opacity,visibility" }, 0)
+        .from($(".fm-poster", films), { scale: 1.25, duration: 2, ease: "prime", clearProps: "transform" }, 0)
+        .from($(".fm-play", films), { scale: 0, duration: 0.9, ease: "back.out(2)", clearProps: "transform" }, 0.5)
+        .from($$(".fm-list > li", films), { x: 28, autoAlpha: 0, duration: 1.1, ease: "prime", stagger: 0.09, clearProps: "transform,opacity,visibility" }, 0.35);
+    }
 
     /* The close: like the dawn road, the frame widens to the page as it arrives and the highway settles (follows the scroll) */
     var closeFrame = $(".close-frame"), closeImg = $(".close-frame img");

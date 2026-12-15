@@ -76,7 +76,7 @@
   var st = document.querySelector(".ol"), pom = document.getElementById("pom");
   if (!st) return;
   if (pom) {
-    var t = pom.textContent, k = 0; pom.textContent = "";
+    var t = pom.textContent.replace(/\s+/g, " ").trim(), k = 0; pom.textContent = "";
     t.split(" ").forEach(function (word, wi) {
       if (wi) pom.appendChild(document.createTextNode(" "));
       var wd = document.createElement("span"); wd.className = "bw"; wd.setAttribute("aria-hidden", "true");

@@ -136,7 +136,7 @@
   function pressSpring() {
     if (!M || !M.press) return;
     var spring = { type: "spring", visualDuration: 0.22, bounce: 0.35, reduceMotion: false }; /* round seven: Motion itself would skip a scale with Reduce Motion on */
-    M.press(".btn, .pill, .chip, .row, .q1-b, .wa-big, .how-card, .vid, .area, .area-wa, .q1-more", function (el) {
+    M.press(".btn, .pill, .chip, .row, .wa-big, .how-card, .vid, .area, .area-wa", function (el) {
       if (el.disabled) return;
       M.animate(el, { scale: el.matches(".area, .how-card, .vid") ? 0.985 : 0.96 }, spring);
       return function () {

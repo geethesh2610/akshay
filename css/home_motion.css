@@ -90,13 +90,13 @@ html.lenis, html.lenis body { height: auto; }
 .m-on .pill:hover::before { transform: scaleX(1); transform-origin: left center; }
 
 /* Standalone links: the underline draws in from the left and leaves to the right */
-.m-on .foot-menu a, .m-on .foot address a, .m-on .sheet-reach a {
+.m-on .foot-menu a, .m-on .foot-reach a, .m-on .foot-small a, .m-on .sheet-reach a {
   text-decoration: none !important;
   background: linear-gradient(currentColor, currentColor) no-repeat right bottom / 0 1.5px;
   transition: background-size 0.5s var(--m-ease);
 }
-.m-on .foot-menu a:hover, .m-on .foot address a:hover, .m-on .sheet-reach a:hover { background-position: left bottom; background-size: 100% 1.5px; }
-.m-on .foot-menu a:focus-visible, .m-on .foot address a:focus-visible { background-size: 100% 1.5px; }
+.m-on .foot-menu a:hover, .m-on .foot-reach a:hover, .m-on .foot-small a:hover, .m-on .sheet-reach a:hover { background-position: left bottom; background-size: 100% 1.5px; }
+.m-on .foot-menu a:focus-visible, .m-on .foot-reach a:focus-visible, .m-on .foot-small a:focus-visible { background-size: 100% 1.5px; }
 
 /* ---------- Pointer spotlight on tiles and plans: a soft warm light follows the pointer ---------- */
 .m-spot { position: relative; isolation: isolate; }

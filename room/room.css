@@ -274,8 +274,6 @@
   /* the room page keeps the site footer, without the second yellow ask that follows the meeting */
   .foot-audit { display: none; }
   .foot { padding: 28px 0 20px; }
-  .foot-grid { gap: 24px; }
-  .foot-id img { margin-bottom: 8px; }
   .foot .credits { margin-top: 20px; }
   /* the first screen of the 5 to 15 and 15 and above rooms holds the heading, the drawing and the button */
   :root[data-look="paper"] .room > #aware { min-height: 100svh; display: flex; align-items: center; }

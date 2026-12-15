@@ -1,0 +1,97 @@
+/* question.css : the question screen of The Audit (December 15, 2026).
+   What it does: puts one question on one screen, with nothing to scroll and nothing to open. The photograph of the area
+   stands in a framed panel, the full question is always in sight beside it, and the three answers stand under it. It
+   takes the light ground, white cards and single yellow of the main site (css/site.css), as the result screen does.
+   On a phone the photograph is a band above the question; it gives up its height first when the screen is short.
+   What it reads: nothing. What calls it: audit/check/index.html and audit/check/end/index.html, after every other
+   stylesheet. The engine fills #qcount, #progressFill, #qarea, #qtitle, #qtext and #answers, and sets the class "on"
+   on the photograph of the area. */
+
+html { color-scheme: light; background: #F7F5F0; scrollbar-color: #B9AF9F #F7F5F0; }
+body { background: #F7F5F0; }
+
+.check { --q-ink: #231F20; --q-body: #3D3936; --q-quiet: #6B655F; --q-line: #DDD3C2; --q-go: #F6CB15;
+  box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: calc(100vh - var(--c-bar)); min-height: calc(100svh - var(--c-bar)); padding: 12px; background: #F7F5F0; color: var(--q-body); }
+.check[hidden] { display: none; }
+
+/* the photograph of the area, with the four areas drawn on it */
+.q-photo { position: relative; overflow: hidden; border-radius: 24px; background: #EFECE5; isolation: isolate; }
+.q-photo::after { content: ""; position: absolute; inset: 40% 0 0; z-index: 1; background: linear-gradient(0deg, rgba(20, 17, 18, 0.6), rgba(20, 17, 18, 0)); pointer-events: none; }
+.q-photo .check-bg { position: absolute; inset: 0; z-index: 0; }
+.q-photo .check-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: none; transform: none; transition: opacity 0.6s ease; }
+.q-photo .check-bg img.on { opacity: 1; filter: none; }
+.q-photo #checkBg img[data-area="3"] { transform: none; }
+/* beside the question the panel is upright, so each photograph is set to the part that shows the work */
+@media (min-width: 900px) {
+  .q-photo #checkBg img[data-area="0"] { object-position: 24% 50%; }
+  .q-photo #checkBg img[data-area="1"] { object-position: 52% 50%; }
+  .q-photo #checkBg img[data-area="2"] { object-position: 62% 50%; }
+  .q-photo #checkBg img[data-area="3"] { object-position: 52% 50%; }
+}
+.q-photo .how--meter { position: absolute; z-index: 2; left: 20px; bottom: 20px; width: min(480px, 100% - 40px); max-width: none; margin: 0; box-sizing: border-box; box-shadow: 0 16px 40px -12px rgba(13, 13, 17, 0.5); }
+
+/* the question and its answers, one column */
+.q-main { display: flex; align-items: center; justify-content: center; padding: 24px clamp(24px, 5vw, 88px); }
+.q-in { width: 100%; max-width: 620px; }
+.qtop { display: block; margin: 0 0 clamp(16px, 2.6vh, 26px); }
+.check .qcount { margin: 0; color: var(--q-quiet); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* eight pieces under the bar, one for each question; the engine sets how many are filled */
+.check .progress { display: block; position: fixed; z-index: 5; top: var(--c-bar); left: 0; right: 0; width: auto; height: 6px; margin: 0; border: 0; border-radius: 0; background: #E4DDD0;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 6px), transparent 0) 0 0 / calc((100% + 6px) / 8) 100%; mask: linear-gradient(90deg, #000 calc(100% - 6px), transparent 0) 0 0 / calc((100% + 6px) / 8) 100%; }
+.check .progress i { display: block; height: 100%; border-radius: 0; background: var(--q-go); box-shadow: none; transition: width 0.45s cubic-bezier(0.19, 1, 0.22, 1); }
+.check .qcard { padding: 0; border-radius: 0; }
+.check .qarea { margin: 0 0 10px; color: var(--q-quiet); font-size: 16px; font-weight: 600; }
+.check .qtitle { color: var(--q-ink); font-size: clamp(28px, 3vw, 42px); line-height: 1.12; font-weight: 600; letter-spacing: -0.025em; }
+.check .qtext { margin: 16px 0 0; color: var(--q-body); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; text-wrap: pretty; }
+
+.check .answers { display: grid; gap: 12px; margin-top: clamp(20px, 4vh, 36px); }
+.check .answer { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; margin: 0; padding: 0 20px; border: 1px solid var(--q-line); border-radius: 16px; background: #fff; color: var(--q-ink); font-size: 18px; font-weight: 600; text-align: left; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05); -webkit-backdrop-filter: none; backdrop-filter: none; cursor: pointer; transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+.check .answer::before { content: ""; flex: none; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid #B9AF9F; border-radius: 50%; background: #fff; transition: border-color 0.2s ease, border-width 0.2s ease; }
+.check .answer:active { transform: scale(0.985); }
+.check .answer:focus-visible { outline: 3px solid var(--q-ink); outline-offset: 3px; }
+.check .answer.chosen, .check .answer.chosen:hover { border-color: var(--q-ink); background: var(--q-go); box-shadow: none; }
+.check .answer.chosen::before { border-color: var(--q-ink); border-width: 7px; }
+@media (hover: hover) and (pointer: fine) {
+  .check .answer:hover { border-color: var(--q-ink); background: #fff; }
+  .check .answer:hover::before { border-color: var(--q-ink); }
+}
+
+/* a short computer screen: the same parts, closer together */
+@media (min-width: 900px) and (max-height: 720px) {
+  .q-main { padding-top: 12px; padding-bottom: 12px; }
+  .check .qtitle { font-size: 28px; }
+  .check .qtext { margin-top: 10px; font-size: 17px; }
+  .check .answer { min-height: 52px; }
+  .check .answers { gap: 10px; }
+}
+
+@media (max-width: 899px) {
+  .check { display: flex; flex-direction: column; padding: 8px; }
+  .q-photo { flex: 1 1 0; min-height: 0; max-height: 34vh; max-height: 34svh; border-radius: 18px; }
+  .q-photo::after, .q-photo .how--meter { display: none; } /* the line of eight and the area's name say the same here */
+  .q-main { flex: 0 0 auto; padding: 18px 10px 12px; }
+  .qtop { margin-bottom: 10px; }
+  .check .qarea { margin-bottom: 6px; font-size: 15px; }
+  .check .qtitle { font-size: 25px; }
+  .check .qtext { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+  .check .answers { gap: 10px; margin-top: 18px; }
+  .check .answer { min-height: 52px; padding: 0 16px; font-size: 17px; border-radius: 14px; }
+}
+/* a tablet held upright: the room goes to the photograph and to larger words */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 900px) {
+  .q-photo { max-height: none; }
+  .q-main { padding: 36px 24px 40px; }
+  .check .qtitle { font-size: 36px; }
+  .check .qtext { font-size: 19px; }
+  .check .answer { min-height: 60px; font-size: 18px; }
+}
+@media (max-width: 899px) and (max-height: 620px) {
+  .q-main { padding-top: 8px; }
+  .qtop { margin-bottom: 6px; }
+  .check .qtitle { font-size: 22px; }
+  .check .qtext { font-size: 15px; line-height: 1.45; }
+  .check .answers { gap: 8px; margin-top: 12px; }
+  .check .answer { min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .q-photo .check-bg img, .check .answer, .check .answer::before, .check .progress i { transition: none; } .check .answer:active { transform: none; } }

@@ -1,4 +1,4 @@
-/* home_sections.css : the two redesigned bands of the home page (December 2026): "Days every owner knows." and
+/* home_sections.css : the redesigned bands of the home page (December 2026): "Days every owner knows.", "See it for yourself." and
    "How it starts.". Only the site's own tokens (css/site.css): ground, card, ink, line, quiet and the road yellow.
    The days: without scripts, seven cards in a grid; with js/home_days.js (.dy-on), a road of seven stops over one card.
    What reads it: index.html only, after css/home.css. */
@@ -157,3 +157,57 @@
   .how-home .hw-tiles b { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .how-home .hw-tiles svg { transition: none; } }
+
+/* ============================== The films ============================== */
+/* One dark card: a large screen on the left, the list of four on the right (under the screen on a phone). */
+.fm-head { max-width: 640px; margin-bottom: 36px; }
+.fm-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 16px; padding: 16px; border-radius: 28px; background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(35, 31, 32, 0.55); }
+.fm-stage { position: relative; align-self: center; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
+.fm-stage iframe, .fm-stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.fm-screen { position: absolute; inset: 0; display: block; color: #fff; text-decoration: none; }
+.fm-screen[hidden] { display: none; }
+.fm-poster { width: 100%; height: 100%; object-fit: cover; }
+.fm-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 17, 18, 0.86), rgba(20, 17, 18, 0.12) 58%, rgba(20, 17, 18, 0.12)); }
+.fm-play { position: absolute; z-index: 1; inset: 0; margin: auto; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--go); color: var(--ink); box-shadow: 0 0 0 12px rgba(246, 203, 21, 0.24); transition: box-shadow 0.45s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.25s ease; }
+.fm-play svg { width: 38px; height: 38px; fill: currentColor; }
+.fm-cap { position: absolute; z-index: 1; left: 28px; right: 28px; bottom: 24px; display: grid; gap: 4px; }
+.fm-k { color: var(--go); font-size: 13px; line-height: 1.4; font-weight: 600; }
+.fm-t { color: #fff; font-weight: 600; letter-spacing: -0.01em; }
+.fm-d { color: rgba(255, 255, 255, 0.78); font-size: 14px; line-height: 1.4; }
+.fm-cap .fm-k { font-size: 15px; }
+.fm-cap .fm-t { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -0.02em; }
+.fm-cap .fm-d { font-size: 16px; }
+.fm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 8px; }
+.fm-item { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; height: 100%; padding: 10px; border-radius: 16px; color: #fff; text-decoration: none; transition: background-color 0.25s ease; }
+.fm-item[aria-current] { background: rgba(255, 255, 255, 0.12); }
+.fm-thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #000; }
+.fm-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; transition: opacity 0.25s ease; }
+.fm-thumb svg { box-sizing: border-box; position: absolute; inset: 0; margin: auto; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); fill: var(--ink); transition: background-color 0.25s ease; }
+.fm-item[aria-current] .fm-thumb svg { background: var(--go); }
+.fm-item[aria-current] .fm-thumb img { opacity: 1; }
+.fm-text { display: grid; gap: 2px; }
+.fm-text .fm-t { font-size: 16px; line-height: 1.3; }
+.fm-screen:focus-visible, .fm-item:focus-visible { outline: 3px solid var(--go); outline-offset: -3px; border-radius: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .fm-screen:hover .fm-play { box-shadow: 0 0 0 20px rgba(246, 203, 21, 0.24); }
+  .fm-item:not([aria-current]):hover { background: rgba(255, 255, 255, 0.07); }
+  .fm-item:hover .fm-thumb img { opacity: 1; }
+}
+@media (max-width: 1000px) {
+  .fm-box { grid-template-columns: minmax(0, 1fr); }
+  .fm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .fm-head { margin-bottom: 24px; }
+  .fm-box { gap: 10px; padding: 8px; border-radius: 22px; }
+  .fm-stage { border-radius: 16px; }
+  .fm-list { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .fm-item { grid-template-columns: 108px minmax(0, 1fr); padding: 8px; }
+  .fm-play { width: 60px; height: 60px; box-shadow: 0 0 0 8px rgba(246, 203, 21, 0.24); bottom: 44px; }
+  .fm-play svg { width: 28px; height: 28px; }
+  .fm-cap { left: 16px; right: 16px; bottom: 14px; gap: 2px; }
+  .fm-cap .fm-k { font-size: 13px; }
+  .fm-cap .fm-t { font-size: 19px; }
+  .fm-cap .fm-d { display: none; } /* the same line stands in the list just below */
+}
+@media (prefers-reduced-motion: reduce) { .fm-play, .fm-item, .fm-thumb img, .fm-thumb svg { transition: none; } }

@@ -8,7 +8,7 @@
    parts, and the device memory only on "Forget what this site remembers". What calls it: audit/result/index.html. */
 (function () {
   "use strict";
-  var M = window.AuditMemory, C = window.CHECK, V = window.ResultView;
+  var M = window.AuditMemory, V = window.ResultView;
   var has = document.getElementById("rpHas"), none = document.getElementById("rpNone");
   function $(id) { return document.getElementById(id); }
 
@@ -16,13 +16,8 @@
     var r = M ? M.read() : null;
     has.hidden = !r; none.hidden = !!r;
     if (!r) return;
-    var band = null;
-    if (C) C.bands.forEach(function (b) { if (b.name === r.band) band = b; });
-    $("rpBand").textContent = r.band;
-    $("rpLine").textContent = band ? band.msg[1] : "";
-    $("rpDate").textContent = "Your Audit, taken on " + M.dateWords(r) + ".";
     if (window.Charts) window.Charts.ring($("ring")).set(r.score, 500);
-    if (V) { V.render($("lookFirst"), r, null); $("reviewBtn").href = V.reviewHref(r); }
+    if (V) { V.render(r, V.keptAnswers()); $("reviewBtn").href = V.reviewHref(r); }
   }
 
   var forget = $("forget");

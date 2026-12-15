@@ -19,9 +19,6 @@
     var first = (window.PRIME_VIDEOS || []).filter(function (v) { return v.file && v.ready !== false && v.place !== "advisory"; })[0];
     if (first && window.primeOpenFilm) { e.preventDefault(); window.primeOpenFilm(first); }
   });
-  /* question 1 on the first screen: its full text sits behind one tap, as in The Audit itself */
-  var more = document.querySelector(".q1-more"), qtext = document.getElementById("q1-q");
-  if (more && qtext) more.addEventListener("click", function () { qtext.hidden = false; more.hidden = true; more.setAttribute("aria-expanded", "true"); });
   var ASKS = {
     Company: ["Safety program and accountability", "Company records and renewals"],
     Drivers: ["Hiring and driver files", "Training and driving-hours checks"],

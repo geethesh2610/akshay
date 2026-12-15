@@ -31,11 +31,11 @@
   function $(id) { return document.getElementById(id); }
 
   var landing = $("landing"), check = $("check"), result = $("result");
-  if (!landing || !check || !result) return;
+  if (!check || !result) return;   /* the start screen is optional: audit/check/ opens on question 1 */
 
   var startBtn = $("startBtn");
   var answersEl = $("answers");
-  var qcount = $("qcount"), qarea = $("qarea"), qtitle = $("qtitle"), qtext = $("qtext"), qmore = $("qmore");
+  var qcount = $("qcount"), qarea = $("qarea"), qtitle = $("qtitle"), qtext = $("qtext");
   var progressFill = $("progressFill");
   var bandEl = $("band"), weakEl = $("weak"), waBtn = $("waBtn");
 
@@ -68,7 +68,7 @@
   function focusTitle() { if (qtitle) qtitle.focus({ preventScroll: true }); }
 
   function showScreen(el) {
-    landing.hidden = el !== landing;
+    if (landing) landing.hidden = el !== landing;
     check.hidden = el !== check;
     result.hidden = el !== result;
     window.scrollTo(0, 0);
@@ -88,8 +88,7 @@
     if (qcount) qcount.textContent = "Question " + (cur + 1) + " of " + Q.length;
     if (qarea) qarea.textContent = T.areas[q.area];
     if (qtitle) qtitle.textContent = q.title;
-    if (qtext) { qtext.textContent = q.text; qtext.hidden = true; }
-    if (qmore) qmore.hidden = false;
+    if (qtext) { qtext.textContent = q.text; qtext.hidden = false; }   /* the full question is always in sight */
     if (answersEl) {
       answersEl.innerHTML = "";
       CHOICES.forEach(function (choice, i) {
@@ -425,19 +424,14 @@
     transition(function () { showScreen(check); renderQuestion(); }, focusTitle);
   });
 
-  if (qmore) qmore.addEventListener("click", function () {
-    if (qtext) qtext.hidden = false;
-    qmore.hidden = true;
-    if (qtext) qtext.focus();
-  });
-
   if (E2) {
     initContact();
     initLandingFx();
   }
 
   /* The home page's first question (Nov 19, 2026): a link ending in #q1-0, #q1-1 or #q1-2 keeps that answer
-     to question 1 and opens The Audit at question 2. Any other address opens the landing as before. */
+     to question 1 and opens The Audit at question 2. Any other address opens the start screen
+     where the page has one (audit/check/end/), and question 1 where it has none (audit/check/). */
   var carried = /^#q1-([0-9])$/.exec(location.hash || "");
   if (carried && +carried[1] < CHOICES.length) {
     answers[0] = +carried[1];
@@ -446,7 +440,7 @@
     renderQuestion();
     focusTitle();
   } else {
-    showScreen(landing);
+    showScreen(landing || check);
     renderQuestion();
   }
 })();

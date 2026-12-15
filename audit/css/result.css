@@ -1,0 +1,97 @@
+/* result.css : the result of The Audit, one design for its three places (December 15, 2026).
+   What it does: (1) the result panel: the percent in a large ring, the band's name, what it means, the one yellow ask,
+   and the three bands with "You are here"; (2) the four areas as four cards, each with its percent, its state and what to
+   look at; (3) his fleet size beside the next steps; (4) the quiet line on what this device keeps.
+   What it reads: nothing. audit/js/result_view.js fills the parts. What calls it: audit/check/, audit/check/end/ and
+   audit/result/, after their other stylesheets. The colours are those of css/site.css. */
+.rz { --ink: #231F20; --body: #3D3936; --quiet: #6B655F; --line: #DDD3C2; --go: #F6CB15; --ok: #3E7254; --ok-bg: #E5F0E8; --soon: #8C5A12; --soon-bg: #FBF0D9; --gap: #A33A2C; --gap-bg: #FBE9E5;
+  box-sizing: border-box; width: min(1200px, 100% - 48px); margin: 0 auto; padding: 24px 0 72px; color: var(--body); font-size: 17px; line-height: 1.6; text-align: left; }
+.rz *, .rz *::before, .rz *::after { box-sizing: border-box; }
+.rz h1, .rz h2, .rz h3, .rz p, .rz ul, .rz ol { margin: 0; padding: 0; }
+.rz ul, .rz ol { list-style: none; }
+.rz h2 { color: var(--ink); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.rz a:focus-visible, .rz button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- the result ---------- */
+.rz-top { padding: clamp(24px, 4vw, 52px); border-radius: 28px; background: var(--ink); color: rgba(255, 255, 255, 0.82); }
+.rz-sum { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 72px); align-items: center; }
+.rz-top .ring { --ring-track: rgba(255, 255, 255, 0.14); --ring-fill: #F6CB15; --ring-text: #fff; --ring-cap: rgba(255, 255, 255, 0.78); width: clamp(220px, 24vw, 300px); max-width: none; margin: 0; }
+.rz-top .ring svg { display: block; width: 100%; height: auto; filter: none; }
+.rz-top .ring-num { font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.rz-k { color: rgba(255, 255, 255, 0.78); font-size: 16px; font-weight: 600; }
+.rz .rz-name, .rz #band { position: static; width: auto; height: auto; margin: 6px 0 14px; overflow: visible; clip: auto; clip-path: none; white-space: normal; color: #fff; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; text-align: left; text-wrap: balance; animation: none; }
+.rz-msg { max-width: 62ch; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.rz .rz-weak { margin-top: 14px; color: #fff; font-size: 17px; font-weight: 600; text-align: left; animation: none; }
+.rz-asks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.rz-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-size: 17px; line-height: 1.25; font-weight: 600; text-align: center; text-decoration: none; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.rz-btn--go { background: var(--go); color: var(--ink); }
+.rz-btn--go:hover { background: #E2B800; }
+.rz-btn--line { border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; }
+.rz-btn--line:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+.rz .rz-top a:focus-visible { outline-color: #fff; }
+
+/* the three bands, lowest to highest, his own lit */
+.rz-bands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: clamp(32px, 4vw, 48px) !important; }
+.rz-band { padding-top: 14px; border-top: 6px solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.72); font-size: 15px; line-height: 1.4; }
+.rz-band b { display: block; font-size: 16px; font-weight: 600; }
+.rz-band.here { border-color: var(--go); color: #fff; }
+.rz-here { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: var(--go); color: var(--ink); font-size: 14px; font-weight: 600; }
+.rz-note { margin: 14px 4px 0 !important; color: var(--quiet); font-size: 14px; line-height: 1.5; }
+
+/* ---------- the four areas ---------- */
+.rz-areas { margin-top: clamp(44px, 6vw, 72px); }
+.rz-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px !important; }
+.rz-area { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05); }
+.rz-area.first { border: 2px solid var(--ink); padding: 21px; }
+.rz-state { align-self: flex-start; padding: 3px 11px; border-radius: 999px; font-size: 14px; line-height: 1.5; font-weight: 600; background: var(--soon-bg); color: var(--soon); }
+.rz-area.ready .rz-state { background: var(--ok-bg); color: var(--ok); }
+.rz-area.gap .rz-state { background: var(--gap-bg); color: var(--gap); }
+.rz-area h3 { margin-top: 16px; color: var(--ink); font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.rz-pct { color: var(--ink); font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.rz-bar { height: 8px; margin: 10px 0 16px; border-radius: 4px; overflow: hidden; background: #EFECE5; }
+.rz-bar i { display: block; height: 100%; border-radius: 4px; background: var(--go); }
+.rz-area.ready .rz-bar i { background: var(--ok); }
+.rz-area.gap .rz-bar i { background: var(--gap); }
+.rz-look { display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+.rz-area a { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: auto; padding-top: 12px; color: var(--ink); font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+
+/* ---------- his fleet and the next steps ---------- */
+.rz-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.rz .fleet-card { margin: 0; padding: 28px; border-radius: 20px; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05); }
+.rz-steps { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(35, 31, 32, 0.05); }
+.rz-steps h2 { font-size: 22px; }
+.rz-steps a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; border-top: 1px solid #EFECE5; color: var(--ink); font-weight: 600; text-decoration: none; }
+.rz-steps ul { margin-top: 12px; }
+.rz-steps li:first-child a { border-top: 0; }
+.rz-steps a::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.rz-steps a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rz-kept { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 24px; color: var(--quiet); font-size: 15px; }
+.rz-kept button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* the engine's own WhatsApp link holds the result for js/remember.js; nobody needs to see it */
+.rz #waBtn { display: none; }
+/* audit/result/ : the page was one narrow column; now the result has the width and the empty state keeps its own */
+.rp .rp-wrap { width: 100%; padding: 0; }
+.rp .rp-none { box-sizing: border-box; width: min(640px, 100%); margin: 0 auto; padding: 40px 20px 72px; }
+.rp { overflow-x: clip; } /* the turn below is as wide as the window, scroll bar included */
+.rp .rp-turn { width: min(1200px, 100% - 48px); margin: 0 auto; padding-bottom: 72px; }
+
+@media (max-width: 1000px) { .rz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .rz { width: calc(100% - 16px); padding: 8px 0 48px; }
+  .rz-top { padding: 24px 20px 22px; border-radius: 22px; }
+  .rz-sum { grid-template-columns: minmax(0, 1fr); }
+  .rz-top .ring { width: 200px; margin: 0 auto; }
+  .rz-msg { font-size: 16px; }
+  .rz-asks { margin-top: 20px; }
+  .rz-btn { width: 100%; }
+  .rz-band { font-size: 13px; }
+  .rz-band b { font-size: 14px; line-height: 1.3; min-height: 2.6em; }
+  .rz-here { font-size: 12px; padding: 2px 8px; }
+  .rz-areas h2, .rz-kept { margin-left: 8px; margin-right: 8px; }
+  .rz-next { grid-template-columns: minmax(0, 1fr); }
+  .rz .fleet-card, .rz-steps { padding: 22px 18px; }
+  .rp .rp-turn { width: calc(100% - 16px); }
+}
+@media (max-width: 520px) { .rz-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .rz-btn { transition: none; } }

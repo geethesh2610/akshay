@@ -19,7 +19,6 @@
 /* ---------- 2. the rhythm, the margin and the heading size at a computer ---------- */
 @media (min-width: 1001px) {
   .areas, .how, .offers, .advisory, .services, .contact { padding-top: var(--rhythm); padding-bottom: var(--rhythm); }
-  .q1-band { padding-bottom: var(--rhythm); }
   main h2:not(.sr-only):not(.peace-big), .h-small { font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
   .how h2, .areas h2, .offers h2, .services h2 { margin-bottom: 48px; max-width: 22ch; }
   .services h2 { max-width: none; }
@@ -34,7 +33,6 @@
 }
 
 /* ---------- 3. the opening block: the heading on five columns, the words and the four ways on six ---------- */
-.q1-band .wrap.open-stmt { width: 100%; max-width: var(--wrap); box-sizing: border-box; }
 .open-stmt { display: grid; grid-template-columns: 466px 564px; justify-content: space-between; align-items: start; margin-top: 96px; }
 .open-h { margin: 0; }
 .open-body p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: #E2DED8; text-wrap: pretty; }
@@ -46,7 +44,6 @@
 .open-br { flex-basis: 100%; height: 0; }
 .open-link:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
 .open-link .wa-ico, .open-link .row-ico { width: 18px; height: 18px; }
-@media (min-width: 1001px) { .q1-band .wrap.open-stmt { display: grid; justify-content: space-between; } }
 
 /* ---------- 4. the Greenlight window, the signature ---------- */
 .gl-row { display: grid; grid-template-columns: 0.8fr 0.66fr 1.2fr; gap: 44px; align-items: start; margin-top: 48px; position: relative; z-index: 1; }

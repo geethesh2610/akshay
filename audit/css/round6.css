@@ -76,4 +76,4 @@
 /* ---------- the joins where two dark sections now meet (round six order) ----------
    One hairline in the page's own hair colour across the width, as the footer already has (css/home.css .foot), so each
    join reads as a deliberate edge and never as one long dark slab. Joins with a photo or a shift of ground keep theirs. */
-.q1-band + .areas, .how + .story, .offers + .advisory, .services + .videos, .services ~ .contact { border-top: 1px solid var(--hair); }
+.how + .story, .offers + .advisory, .services + .videos, .services ~ .contact { border-top: 1px solid var(--hair); }

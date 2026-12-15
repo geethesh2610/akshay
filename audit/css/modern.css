@@ -89,16 +89,6 @@ h3 { font-weight: 700; letter-spacing: -0.02em; }
 @keyframes failsafe { to { opacity: 1; } }
 
 /* ---------- Question 1, the first thing below the first screen ---------- */
-.q1-band { position: relative; padding: 72px 0 88px; background: var(--canvas); }
-.q1-band .wrap { display: flex; justify-content: center; }
-.q1 { margin: 0; width: 100%; max-width: 640px; padding: 28px 30px 26px; gap: 8px; border-radius: var(--r-card); background: var(--surface-hi); border: 1px solid var(--hair-strong); box-shadow: var(--inner), var(--soft); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.q1-head { font-size: 14px; letter-spacing: 0.06em; color: var(--mute); }
-.q1-t { font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
-.q1-q { font-size: 16px; line-height: 1.55; }
-.q1-more { font-weight: 500; }
-.q1-a { gap: 10px; margin-top: 12px; }
-.q1-b { min-height: 50px; padding: 0 22px; border-radius: 999px; font-weight: 600; background: rgba(255,255,255,0.04); border: 1px solid var(--hair-strong); box-shadow: var(--inner); transition: border-color 0.2s, background-color 0.2s; }
-.q1-b:hover, .q1-b:focus-visible { border-color: rgba(246, 202, 24, 0.75); background: rgba(246, 202, 24, 0.08); }
 
 /* ---------- Layered surfaces in place of flat boxes ---------- */
 .stat, .how-card, .vid, .area-ask, .row, .chip, .about-photo, .phone-shot img { border-radius: var(--r-card); }
@@ -169,10 +159,6 @@ h3 { font-weight: 700; letter-spacing: -0.02em; }
   .dial-big { font-size: 36px; }
   .dial-tag { font-size: 14px; padding: 5px 11px; }
   .t1 { top: 2%; right: -6%; } .t2 { bottom: 2%; right: -6%; } .t3 { bottom: 2%; left: -6%; } .t4 { top: 2%; left: -6%; }
-  .q1-band { padding: 52px 0 64px; }
-  .q1 { padding: 22px 20px 20px; }
-  .q1-more { order: 0; }
-  .q1-q { order: 0; }
   .audit, .how, .areas, .videos, .about, .contact { padding: 84px 0; }
   .services { padding: 84px 0; }
   .area-row { padding: 0 18px; }
