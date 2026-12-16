@@ -159,7 +159,7 @@
 @media (prefers-reduced-motion: reduce) { .how-home .hw-tiles svg { transition: none; } }
 
 /* ============================== The films ============================== */
-/* One dark card: a large screen on the left, the list of four on the right (under the screen on a phone). */
+/* One dark card: a large screen on the left, the list on the right (under the screen on a phone). */
 .fm-head { max-width: 640px; margin-bottom: 36px; }
 .fm-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 16px; padding: 16px; border-radius: 28px; background: var(--ink); color: #fff; box-shadow: 0 30px 60px -30px rgba(35, 31, 32, 0.55); }
 .fm-stage { position: relative; align-self: center; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; }
@@ -177,8 +177,9 @@
 .fm-cap .fm-k { font-size: 15px; }
 .fm-cap .fm-t { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.15; letter-spacing: -0.02em; }
 .fm-cap .fm-d { font-size: 16px; }
-.fm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; gap: 8px; }
-.fm-item { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; height: 100%; padding: 10px; border-radius: 16px; color: #fff; text-decoration: none; transition: background-color 0.25s ease; }
+/* the rows start at the top; the list is never taller than the screen beside it, so a long one scrolls */
+.fm-list { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 8px; height: 0; min-height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent; }
+.fm-item { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 16px; color: #fff; text-decoration: none; transition: background-color 0.25s ease; }
 .fm-item[aria-current] { background: rgba(255, 255, 255, 0.12); }
 .fm-thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #000; }
 .fm-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; transition: opacity 0.25s ease; }
@@ -195,7 +196,7 @@
 }
 @media (max-width: 1000px) {
   .fm-box { grid-template-columns: minmax(0, 1fr); }
-  .fm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fm-list { height: auto; min-height: 0; overflow: visible; }
 }
 @media (max-width: 700px) {
   .fm-head { margin-bottom: 24px; }

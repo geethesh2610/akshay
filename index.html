@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="css/how.css">
   <link rel="stylesheet" href="css/one_line.css">
   <link rel="stylesheet" href="css/home.css">
-  <link rel="stylesheet" href="css/home_sections.css?v=8">
+  <link rel="stylesheet" href="css/home_sections.css?v=10">
   <link rel="stylesheet" href="css/pages/how-it-works.css">
   <link rel="stylesheet" href="css/three.css">
   <link rel="preload" as="image" href="photos/hero_highway_1600.webp">
@@ -66,7 +66,7 @@
     integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous"
     defer></script>
   <script src="js/home_days.js?v=1" defer></script>
-  <script src="js/home_films.js?v=1" defer></script>
+  <script src="js/home_films.js?v=4" defer></script>
   <script src="js/home_motion.js?v=8" defer></script>
 </head>
 
@@ -1051,8 +1051,8 @@
       </div>
     </section>
 
-    <!-- Screen 13. The films: one large screen and a list of four.
-     PLACEHOLDERS: the four links, titles, lines and photographs below are dummy data. To put a real film in, edit its row
+    <!-- Screen 13. The films: one large screen and a list of two.
+     The films are on Prime's YouTube channel (December 16, 2026). To change or add a film, edit its row
      in the list only: href (a YouTube or Vimeo link, or an .mp4 file), data-poster, the img, and the three texts.
      js/home_films.js fills the large screen from the first row. If the first row changes, change the large screen's
      link, photograph and words too, for a visitor with scripts off. -->
@@ -1060,57 +1060,36 @@
       <div class="wrap">
         <div class="hook fm-head">
           <h2 id="fm-h">See it for yourself.</h2>
-          <p>Four short films on how we keep your fleet ready.</p>
+          <p>Two short films on how we keep your fleet ready.</p>
         </div>
         <div class="fm-box">
           <div class="fm-stage">
-            <a class="fm-screen" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener"
-              aria-label="Play: How The Audit works">
+            <a class="fm-screen" href="https://youtu.be/I5Re_R_vVkE" target="_blank" rel="noopener"
+              aria-label="Play: Is your trucking company audit ready?">
               <img class="fm-poster" src="photos/truck_open_road_1600.webp" alt="" width="1600" height="900"
                 loading="lazy" decoding="async">
               <span class="fm-play" aria-hidden="true"><svg viewBox="0 0 24 24">
                   <path d="M8 5.5v13l10.5-6.5z" />
                 </svg></span>
-              <span class="fm-cap"><span class="fm-k">The Audit</span><b class="fm-t">How The Audit works</b><span
-                  class="fm-d">Eight questions, and what your result tells you.</span></span>
+              <span class="fm-cap"><span class="fm-k">Audit ready</span><b class="fm-t">Is your trucking company audit ready?</b><span class="fm-d">What if a safety audit came tomorrow?</span></span>
             </a>
           </div>
           <ol class="fm-list" aria-label="Films">
-            <li><a class="fm-item" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener"
+            <li><a class="fm-item" href="https://youtu.be/I5Re_R_vVkE" target="_blank" rel="noopener"
                 data-poster="photos/truck_open_road_1600.webp">
-                <span class="fm-thumb"><img src="photos/truck_open_road_800.webp" alt="" width="800" height="450"
+                <span class="fm-thumb"><img src="photos/film_audit_ready.jpg" alt="" width="320" height="180"
                     loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l10.5-6.5z" />
                   </svg></span>
-                <span class="fm-text"><span class="fm-k">The Audit</span><b class="fm-t">How The Audit works</b><span
-                    class="fm-d">Eight questions, and what your result tells you.</span></span>
+                <span class="fm-text"><span class="fm-k">Audit ready</span><b class="fm-t">Is your trucking company audit ready?</b><span class="fm-d">What if a safety audit came tomorrow?</span></span>
               </a></li>
-            <li><a class="fm-item" href="https://www.youtube.com/watch?v=eRsGyueVLvQ" target="_blank" rel="noopener"
-                data-poster="photos/gl_phone_desk_1600.webp">
-                <span class="fm-thumb"><img src="photos/gl_phone_desk_800.webp" alt="" width="800" height="450"
+            <li><a class="fm-item" href="https://youtu.be/AbfCJtlT5DU" target="_blank" rel="noopener"
+                data-poster="photos/film_prime_ai.jpg">
+                <span class="fm-thumb"><img src="photos/film_prime_ai_small.jpg" alt="" width="320" height="180"
                     loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5.5v13l10.5-6.5z" />
                   </svg></span>
-                <span class="fm-text"><span class="fm-k">Greenlight</span><b class="fm-t">A week with
-                    Greenlight</b><span class="fm-d">Every paper in one place, checked every week.</span></span>
-              </a></li>
-            <li><a class="fm-item" href="https://www.youtube.com/watch?v=R6MlUcmOul8" target="_blank" rel="noopener"
-                data-poster="photos/dl_cargo_1600.webp">
-                <span class="fm-thumb"><img src="photos/dl_cargo_800.webp" alt="" width="800" height="450"
-                    loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5.5v13l10.5-6.5z" />
-                  </svg></span>
-                <span class="fm-text"><span class="fm-k">Driver lessons</span><b class="fm-t">Inside a driver
-                    lesson</b><span class="fm-d">One rule at a time, on the driver's phone.</span></span>
-              </a></li>
-            <li><a class="fm-item" href="https://www.youtube.com/watch?v=TLkA0RELQ1g" target="_blank" rel="noopener"
-                data-poster="photos/meeting_1600.webp">
-                <span class="fm-thumb"><img src="photos/meeting_800.webp" alt="" width="800" height="450" loading="lazy"
-                    decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5.5v13l10.5-6.5z" />
-                  </svg></span>
-                <span class="fm-text"><span class="fm-k">Our team</span><b class="fm-t">Meet the people behind
-                    Prime</b><span class="fm-d">Who picks up when you call.</span></span>
+                <span class="fm-text"><span class="fm-k">Prime AI</span><b class="fm-t">Stop repeating costly compliance mistakes</b><span class="fm-d">Stay ahead of papers that expire.</span></span>
               </a></li>
           </ol>
         </div>
