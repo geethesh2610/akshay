@@ -33,6 +33,7 @@
   var landing = $("landing"), check = $("check"), result = $("result");
   if (!check || !result) return;   /* the start screen is optional: audit/check/ opens on question 1 */
 
+  var lead = $("lead");   /* the details form before the result (audit/js/lead_form.js), where the page has one */
   var startBtn = $("startBtn");
   var answersEl = $("answers");
   var qcount = $("qcount"), qarea = $("qarea"), qtitle = $("qtitle"), qtext = $("qtext");
@@ -70,6 +71,7 @@
   function showScreen(el) {
     if (landing) landing.hidden = el !== landing;
     check.hidden = el !== check;
+    if (lead) lead.hidden = el !== lead;
     result.hidden = el !== result;
     window.scrollTo(0, 0);
   }
@@ -109,6 +111,21 @@
     window.Pixel.break(applyFn, after);
   }
 
+  function openLead() {
+    var r = compute();
+    document.dispatchEvent(new CustomEvent("audit:answered", { detail: { score: r.shown, band: r.band.name, areas: r.areaPcts } }));
+    transition(function () { showScreen(lead); }, function () { $("leadH").focus({ preventScroll: true }); });
+  }
+
+  function openResult() {
+    transition(function () { showScreen(result); renderResult(); }, function () {
+      if (bandEl) { bandEl.setAttribute("tabindex", "-1"); bandEl.focus({ preventScroll: true }); }
+    });
+  }
+  document.addEventListener("audit:show-result", function () {
+    if (answers.every(function (a) { return a !== null; })) openResult();
+  });
+
   function pick(i) {
     if (answers[cur] !== null) return;   /* one tap only; a fast second tap must not double-step */
     answers[cur] = i;
@@ -119,9 +136,8 @@
       if (cur < Q.length) {
         transition(renderQuestion, focusTitle);
       } else {
-        transition(function () { showScreen(result); renderResult(); }, function () {
-          if (waBtn) waBtn.focus({ preventScroll: true });
-        });
+        if (!lead) { openResult(); return; }
+        openLead();
       }
     }, reduce ? 0 : 230);
   }
@@ -442,5 +458,11 @@
   } else {
     showScreen(landing || check);
     renderQuestion();
+    /* To look at the details form without the eight questions, open this page from the folder or localhost with #form at
+       the end of its address. It uses sample answers. On the live site #form does nothing. */
+    if (lead && location.hash === "#form" && (location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+      answers = Q.map(function (q, i) { return i % 3; });
+      openLead();
+    }
   }
 })();

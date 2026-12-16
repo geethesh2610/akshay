@@ -19,6 +19,7 @@
 .rz-top .ring svg { display: block; width: 100%; height: auto; filter: none; }
 .rz-top .ring-num { font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
 .rz-k { color: rgba(255, 255, 255, 0.78); font-size: 16px; font-weight: 600; }
+.rz .rz-name:focus { outline: none; }
 .rz .rz-name, .rz #band { position: static; width: auto; height: auto; margin: 6px 0 14px; overflow: visible; clip: auto; clip-path: none; white-space: normal; color: #fff; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; text-align: left; text-wrap: balance; animation: none; }
 .rz-msg { max-width: 62ch; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
 .rz .rz-weak { margin-top: 14px; color: #fff; font-size: 17px; font-weight: 600; text-align: left; animation: none; }
